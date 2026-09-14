@@ -1057,9 +1057,11 @@ func TestBuildCredentialsWrapsDefaultSourceForAssumeRole(t *testing.T) {
 	}
 }
 
-// TestBuildCredentialsWrapsRamRoleArnProfile verifies a Profile that resolves its
+// TestBuildCredentialsWrapsIAMRoleTRNProfile verifies a Profile that resolves its
 // own role credentials remains a valid source for the Provider-level AssumeRole.
-func TestBuildCredentialsWrapsRamRoleArnProfile(t *testing.T) {
+func TestBuildCredentialsWrapsIAMRoleTRNProfile(t *testing.T) {
+	// SDK v1.2.36 requires the legacy mode value "ramrolearn" for IAM role Profiles;
+	// the Volcengine terminology "iamroletrn" is not yet accepted as a mode value.
 	profilePath := writeProfileConfig(t, `{
 		"profiles": {
 			"role-chain": {
@@ -1089,7 +1091,7 @@ func TestBuildCredentialsWrapsRamRoleArnProfile(t *testing.T) {
 		t.Fatalf("buildCredentialsWithFactory returned diagnostics: %v", diags)
 	}
 	if !factoryCalled || finalCredentials == nil {
-		t.Fatal("expected ramrolearn Profile to be wrapped for Provider AssumeRole")
+		t.Fatal("expected IAM role TRN Profile to be wrapped for Provider AssumeRole")
 	}
 }
 
