@@ -13,437 +13,146 @@ An accelerated domain name is the domain you want to speed up content delivery f
 
 ```terraform
 resource "volcenginecc_cdn_domain" "CDNDomainDemo" {
-  area_access_rule = {
-    rule_type = ""
-    switch    = false
-  }
+  domain         = "cdn-ve.example.com"
+  project        = "default"
+  service_type   = "web"
+  service_region = "outside_chinese_mainland"
+
+  origin = [{
+    origin_action = {
+      origin_lines = [
+        {
+          address       = "192.0.2.10"
+          instance_type = "ip"
+          origin_type   = "primary"
+          weight        = "1"
+        },
+        {
+          address       = "origin-ve.example.com"
+          instance_type = "domain"
+          origin_type   = "primary"
+          origin_host   = "origin-ve.example.com"
+          weight        = "1"
+        },
+        {
+          address               = "bucket-ve.example.com"
+          instance_type         = "tos"
+          origin_type           = "primary"
+          private_bucket_access = true
+          weight                = "1"
+        },
+        {
+          address       = "192.0.2.20"
+          instance_type = "ip"
+          origin_type   = "backup"
+          weight        = "1"
+        }
+      ]
+    }
+  }]
+
+  origin_protocol = "followclient"
+  follow_redirect = true
+  origin_range    = true
+
   cache = [
     {
-      cache_action = {
-        action         = "cache"
-        default_policy = "force_cache"
-        ttl            = 2
-      }
       condition = {
-        condition_rule = [
-          {
-            name     = ""
-            object   = "path"
-            operator = "match"
-            type     = "url"
-            value    = "/index.shtml;/index.html;/index.php;/index.aspx;/index.htm;/;/C"
-          }
-        ]
-        connective = "OR"
+        connective     = "OR"
+        condition_rule = [{ type = "url", object = "path", operator = "match", value = "/index.html;/" }]
       }
+      cache_action = { action = "cache", default_policy = "force_cache", ttl = 60 }
     },
     {
-      cache_action = {
-        action         = "cache"
-        default_policy = "default"
-        ttl            = 0
-      }
       condition = {
-        condition_rule = [
-          {
-            name     = ""
-            object   = "filetype"
-            operator = "match"
-            type     = "url"
-            value    = "php;jsp;asp;aspx"
-          }
-        ]
-        connective = "OR"
+        connective     = "OR"
+        condition_rule = [{ type = "url", object = "filetype", operator = "match", value = "php;jsp;asp;aspx" }]
       }
+      cache_action = { action = "cache", default_policy = "default", ttl = 0 }
     },
     {
-      cache_action = {
-        action         = "cache"
-        default_policy = "default"
-        ttl            = 2592000
-      }
       condition = {
-        condition_rule = [
-          {
-            name     = ""
-            object   = "directory"
-            operator = "match"
-            type     = "url"
-            value    = "/"
-          }
-        ]
-        connective = "OR"
+        connective     = "OR"
+        condition_rule = [{ type = "url", object = "directory", operator = "match", value = "/" }]
       }
+      cache_action = { action = "cache", default_policy = "default", ttl = 86400 }
     }
   ]
+
   cache_key = [
     {
-      cache_key_action = {
-        cache_key_components = [
-          {
-            action      = "exclude"
-            ignore_case = false
-            object      = "queryString"
-            subobject   = "*"
-          }
-        ]
-      }
       condition = {
-        condition_rule = [
-          {
-            name     = ""
-            object   = "path"
-            operator = "match"
-            type     = "url"
-            value    = "/A"
-          }
-        ]
-        connective = "OR"
+        connective     = "OR"
+        condition_rule = [{ type = "url", object = "directory", operator = "match", value = "/static/" }]
+      }
+      cache_key_action = {
+        cache_key_components = [{ action = "includePart", object = "queryString", subobject = "v" }]
       }
     },
     {
-      cache_key_action = {
-        cache_key_components = [
-          {
-            action      = "includePart"
-            ignore_case = true
-            object      = "queryString"
-            subobject   = "A"
-          }
-        ]
-      }
       condition = {
-        condition_rule = [
-          {
-            name     = ""
-            object   = "filetype"
-            operator = "match"
-            type     = "url"
-            value    = "jpg;jpeg;png;gif;webp;bmp;ico;tiff;htm;shtml;html;css;js;xml;json;bin;zip;rar;ipa;apk;sis;xap;msi;exe;cab;7z;txt;wmv;mp3;wma;ogg;flv;mp4;avi;mpg;mpeg;f4v;hlv;rmvb;rm;3pg;img;m3u8;ts;swf;A"
-          }
-        ]
-        connective = "OR"
+        connective     = "OR"
+        condition_rule = [{ type = "url", object = "directory", operator = "match", value = "/" }]
       }
-    },
-    {
       cache_key_action = {
-        cache_key_components = [
-          {
-            action      = "include"
-            ignore_case = false
-            object      = "queryString"
-            subobject   = "*"
-          }
-        ]
-      }
-      condition = {
-        condition_rule = [
-          {
-            name     = ""
-            object   = "directory"
-            operator = "match"
-            type     = "url"
-            value    = "/"
-          }
-        ]
-        connective = "OR"
+        cache_key_components = [{ action = "include", object = "queryString", subobject = "*" }]
       }
     }
   ]
-  compression = {
-    compression_rules = [
-      {
-        compression_action = {
-          compression_format = "all"
-          compression_target = "*"
-          compression_type   = ["gzip", "br"]
-          max_file_size_kb   = 2048
-          min_file_size_kb   = 0
-        }
-        condition = {
-          condition_rule = [
-            {
-              name     = ""
-              object   = "path"
-              operator = "match"
-              type     = "url"
-              value    = "/F"
-            }
-          ]
-          connective = "OR"
-        }
-      },
-      {
-        compression_action = {
-          compression_format = "all"
-          compression_target = "*"
-          compression_type   = ["gzip", "br"]
-          max_file_size_kb   = 2048
-          min_file_size_kb   = 0
-        }
 
-        condition = {
-          condition_rule = [
-            {
-              name     = ""
-              object   = "directory"
-              operator = "match"
-              type     = "url"
-              value    = "/E/"
-            }
-          ]
-          connective = "OR"
-        }
-      },
-      {
-        compression_action = {
-          compression_format = "all"
-          compression_target = "*"
-          compression_type   = ["gzip", "br"]
-          max_file_size_kb   = 2048
-          min_file_size_kb   = 0
-        }
-        condition = {
-          condition_rule = [
-            {
-              name     = ""
-              object   = "filetype"
-              operator = "match"
-              type     = "url"
-              value    = "D"
-            }
-          ]
-          connective = "OR"
-        }
-      },
-      {
-        compression_action = {
-          compression_format = "default"
-          compression_target = "*"
-          compression_type   = ["gzip"]
-          max_file_size_kb   = 2048
-          min_file_size_kb   = 0
-        }
-      }
-    ]
+  compression = {
     switch = true
-  }
-  conditional_origin = {
-    origin_rules = [
-      {
-        actions = {
-          origin_lines = [
-            {
-              address       = "192.168.0.4"
-              http_port     = "80"
-              https_port    = "443"
-              instance_type = "ip"
-              origin_host   = "192.168.0.5"
-            },
-            {
-              address       = "192.168.0.5"
-              http_port     = "80"
-              https_port    = "443"
-              instance_type = "ip"
-              origin_host   = "192.168.0.6"
-            }
-          ]
-        }
-        condition = {
-          condition_groups = [
-            {
-              condition = {
-                object   = "path"
-                operator = "equal"
-                value    = ["/a"]
-              }
-            },
-            {
-              condition = {
-                object   = "directory"
-                operator = "equal"
-                value    = ["/b/"]
-              }
-            },
-            {
-              condition = {
-                object   = "filetype"
-                operator = "equal"
-                value    = ["c"]
-              }
-            },
-            {
-              condition = {
-                object   = "client_ip"
-                operator = "equal"
-                value    = ["192.168.0.3"]
-              }
-            },
-            {
-              condition = {
-                object   = "client_ip_operator"
-                operator = "belong"
-                value    = ["CT", "CM", "CU", "CMTIETONG", "CBN", "CERNET", "DRPENG"]
-              }
-            }
-          ]
-          connective = "and"
-          is_group   = true
-        }
-      }
-    ]
-    switch = true
-  }
-  custom_error_page     = { switch = false }
-  customize_access_rule = { switch = false }
-  domain                = "ccapi-test-web.com"
-  download_speed_limit  = { switch = false }
-  follow_redirect       = true
-  https = {
-    disable_http = false
-    forced_redirect = {
-      enable_forced_redirect = false
-      status_code            = "301"
-    }
-    http2 = false
-    hsts = {
-      switch = false
-      ttl    = 0
-    }
-    ocsp   = false
-    switch = false
-  }
-  http_forced_redirect = {
-    enable_forced_redirect = false
-    status_code            = "301"
-  }
-  i_pv_6 = { switch = false }
-  method_denied_rule = {
-    methods = ""
-    switch  = false
-  }
-  multi_range = { switch = false }
-  offline_cache = {
-    object      = ""
-    status_code = ""
-    switch      = false
-  }
-  origin = [
-    {
-      origin_action = {
-        origin_lines = [
-          {
-            address               = "192.168.0.1"
-            http_port             = "80"
-            https_port            = "443"
-            instance_type         = "ip"
-            origin_host           = "a.com"
-            origin_type           = "primary"
-            private_bucket_access = false
-            weight                = "1"
-          },
-          {
-            address               = "b.com"
-            http_port             = "80"
-            https_port            = "443"
-            instance_type         = "domain"
-            origin_host           = "c.com"
-            origin_type           = "primary"
-            private_bucket_access = false
-            weight                = "1"
-          },
-          {
-            address               = "ccapi-test-red.tos-cn-beijing.volces.com"
-            http_port             = ""
-            https_port            = ""
-            instance_type         = "tos"
-            origin_host           = "ccapi-test-red.tos-cn-beijing.volces.com"
-            origin_type           = "primary"
-            private_bucket_access = true
-            private_bucket_auth = {
-              auth_type = "tos"
-              switch    = true
-            }
-            weight = "1"
-          },
-          {
-            address               = "192.168.0.2"
-            http_port             = "80"
-            https_port            = "443"
-            instance_type         = "ip"
-            origin_host           = "d.com"
-            origin_type           = "backup"
-            private_bucket_access = false
-            weight                = "1"
-          }
-        ]
-      }
-    }
-  ]
-  origin_arg = [
-    {
+    compression_rules = [{
       condition = {
-        condition_rule = [
-          {
-            name     = ""
-            object   = "directory"
-            operator = "match"
-            type     = "url"
-            value    = "/"
-          }
-        ]
-        connective = "OR"
+        connective     = "OR"
+        condition_rule = [{ type = "url", object = "directory", operator = "match", value = "/static/" }]
       }
-      origin_arg_action = {
-        origin_arg_components = [
-          {
-            action    = "include"
-            object    = "queryString"
-            subobject = "*"
-          }
-        ]
+      compression_action = {
+        compression_format = "all"
+        compression_target = "*"
+        compression_type   = ["gzip", "br"]
+        min_file_size_kb   = 0
+        max_file_size_kb   = 2048
       }
-    }
-  ]
-  origin_cert_check = { switch = false }
-  origin_host       = ""
-  origin_i_pv_6     = "followclient"
-  origin_protocol   = "followclient"
-  origin_range      = true
-  origin_retry = {
-    status_code = ""
-    switch      = false
+    }]
   }
-  origin_rewrite = { switch = false }
-  origin_sni = {
-    sni_domain = ""
-    switch     = false
-  }
-  page_optimization = {
-    optimization_type = [
-      "html", "js", "css"
-    ]
+
+  conditional_origin = {
     switch = true
+    origin_rules = [{
+      condition = {
+        connective = "and"
+        is_group   = true
+        condition_groups = [{
+          condition = { object = "directory", operator = "equal", value = ["/api/"] }
+        }]
+      }
+      actions = {
+        origin_lines = [{
+          address       = "api-origin-ve.example.com"
+          instance_type = "domain"
+          origin_host   = "api-origin-ve.example.com"
+        }]
+      }
+    }]
   }
-  project             = "default"
-  redirection_rewrite = { switch = false }
-  remote_auth         = { switch = false }
-  request_block_rule  = { switch = false }
-  rewrite_hls = {
-    sign_name = ""
-    switch    = false
-  }
-  service_region = "outside_chinese_mainland"
-  service_type   = "web"
-  tags = [
-    {
-      key   = "env"
-      value = "test"
+
+  origin_arg = [{
+    condition = {
+      connective     = "OR"
+      condition_rule = [{ type = "url", object = "directory", operator = "match", value = "/" }]
     }
-  ]
-  timeout       = { switch = false }
-  url_normalize = { switch = false }
-  video_drag    = { switch = false }
+    origin_arg_action = {
+      origin_arg_components = [{ action = "include", object = "queryString", subobject = "*" }]
+    }
+  }]
+
+  page_optimization = {
+    switch            = true
+    optimization_type = ["html", "js", "css"]
+  }
+
+  tags = [{ key = "env", value = "demo" }]
 }
 ```
 
@@ -453,16 +162,16 @@ resource "volcenginecc_cdn_domain" "CDNDomainDemo" {
 ### Required
 
 - `domain` (String) Indicates the acceleration domain name.
-- `origin` (Attributes Set) Indicates the basic origin configuration module.
+- `origin` (Attributes List) Indicates the basic origin configuration module.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--origin))
 - `service_type` (String) Indicates the business type of the domain name. This parameter has the following options: download: File download. web: Web page. video: Audio and video on demand.
 
 ### Optional
 
 - `area_access_rule` (Attributes) Indicates the configuration module for the 'regional access control' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--area_access_rule))
-- `browser_cache` (Attributes Set) Indicates the configuration module for the 'browser cache' feature. This feature is disabled by default. The parameter value is a list of rules, described as follows: Each list element is a cache rule configuration. You can create up to 50 rules. The order of elements in the list determines the priority of the corresponding rules. The rule at the top of the list has the highest priority. If you create multiple rules, pay attention to whether there are containment relationships between rules. If containment exists, rules with a broader scope should appear after those with a narrower scope.
+- `browser_cache` (Attributes List) Indicates the configuration module for the 'browser cache' feature. This feature is disabled by default. The parameter value is a list of rules, described as follows: Each list element is a cache rule configuration. You can create up to 50 rules. The order of elements in the list determines the priority of the corresponding rules. The rule at the top of the list has the highest priority. If you create multiple rules, pay attention to whether there are containment relationships between rules. If containment exists, rules with a broader scope should appear after those with a narrower scope.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--browser_cache))
-- `cache` (Attributes Set) Represents the configuration module for the 'Cache Rule' feature. This feature is disabled by default, meaning no custom rules are created. The list can contain up to 50 rules. The order of rules in the list defines their priority, with the first rule having the highest priority. The filter in each rule specifies the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope.
+- `cache` (Attributes List) Represents the configuration module for the 'Cache Rule' feature. This feature is disabled by default, meaning no custom rules are created. The list can contain up to 50 rules. The order of rules in the list defines their priority, with the first rule having the highest priority. The filter in each rule specifies the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--cache))
 - `cache_host` (Attributes) Specifies the configuration module for the 'shared cache' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--cache_host))
 - `cache_key` (Attributes List) Indicates the configuration module for the 'cache key' feature. This feature is disabled by default. The parameter value is a list of rules, described as follows: Each list element is a cache key rule configuration. You can create up to 50 rules. The order of elements in the list determines the priority of the corresponding rules. The rules in the list have the highest priority. If you create multiple rules, pay attention to whether there is any inclusion relationship between rules. If inclusion exists, rules with a broader scope should appear after those with a narrower scope.
@@ -479,11 +188,11 @@ resource "volcenginecc_cdn_domain" "CDNDomainDemo" {
 - `ip_access_rule` (Attributes) Specifies the configuration module for the 'IP allowlist and blocklist' feature. This feature is disabled by default. There are two configuration methods: Standard configuration: Specify RuleType and Ip to configure the current domain. Global configuration: Specify SharedConfig to use a global configuration. The global configuration is the allowlist feature. You can only choose one configuration method. (see [below for nested schema](#nestedatt--ip_access_rule))
 - `method_denied_rule` (Attributes) Represents the configuration module for the 'Disable HTTP Method' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--method_denied_rule))
 - `multi_range` (Attributes) Indicates the configuration module for the multi-range feature. This feature is disabled by default (see [below for nested schema](#nestedatt--multi_range))
-- `negative_cache` (Attributes Set) Indicates the configuration module for the 'status code cache' feature. This feature is disabled by default. The parameter value is a list, as explained below: Each list element is a cache rule configuration. You can create up to 50 rules. The order of elements in the list determines the priority of the corresponding rules. The first rule in the list has the highest priority. If you create multiple rules, pay attention to whether there is containment between rules. If containment exists, rules with a broader scope should appear after rules with a narrower scope.
+- `negative_cache` (Attributes List) Indicates the configuration module for the 'status code cache' feature. This feature is disabled by default. The parameter value is a list, as explained below: Each list element is a cache rule configuration. You can create up to 50 rules. The order of elements in the list determines the priority of the corresponding rules. The first rule in the list has the highest priority. If you create multiple rules, pay attention to whether there is containment between rules. If containment exists, rules with a broader scope should appear after rules with a narrower scope.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--negative_cache))
 - `offline_cache` (Attributes) Indicates the configuration module for the 'offline cache' feature. (see [below for nested schema](#nestedatt--offline_cache))
 - `origin_access_rule` (Attributes) Indicates the configuration module for the 'Origin allowlist and blacklist' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--origin_access_rule))
-- `origin_arg` (Attributes Set) Represents the rule list for the 'Origin Parameters' configuration module. The list can contain up to 50 rules. Each rule includes a filter (Condition) and an action performed by the CDN (OriginArgAction). The order of rules in the list defines their priority. The first rule in the list has the highest priority. The filter in each rule defines the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. When a user request is received, the CDN matches the request against the rules in order of priority, from highest to lowest. If the request matches a rule, the CDN stops processing the remaining rules. You must add the following preset rule at the end of the rule list. You cannot modify the Condition in this rule, but you can change the configuration in OriginArgAction.
+- `origin_arg` (Attributes List) Represents the rule list for the 'Origin Parameters' configuration module. The list can contain up to 50 rules. Each rule includes a filter (Condition) and an action performed by the CDN (OriginArgAction). The order of rules in the list defines their priority. The first rule in the list has the highest priority. The filter in each rule defines the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. When a user request is received, the CDN matches the request against the rules in order of priority, from highest to lowest. If the request matches a rule, the CDN stops processing the remaining rules. You must add the following preset rule at the end of the rule list. You cannot modify the Condition in this rule, but you can change the configuration in OriginArgAction.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--origin_arg))
 - `origin_cert_check` (Attributes) Origin certificate validation (see [below for nested schema](#nestedatt--origin_cert_check))
 - `origin_host` (String) If there are multiple sites on the origin server, this parameter specifies the domain name accessed by the origin request. This parameter applies to all origin configurations, but has lower priority than the OriginHost parameter in the origin configuration. The default value of this parameter is the same as Domain. If the origin is an object storage bucket, you do not need to specify this parameter. Its default value is the same as the Address in the origin configuration.
@@ -500,9 +209,9 @@ resource "volcenginecc_cdn_domain" "CDNDomainDemo" {
 - `referer_access_rule` (Attributes) Indicates the configuration module for the "Referer Allowlist and Denylist" feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--referer_access_rule))
 - `remote_auth` (Attributes) Indicates the configuration module for the 'remote authentication' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--remote_auth))
 - `request_block_rule` (Attributes) Indicates the configuration module for the 'Custom Interception' feature. This feature is disabled by default (see [below for nested schema](#nestedatt--request_block_rule))
-- `request_header` (Attributes Set) Indicates the configuration module for the 'origin HTTP request header' feature. This feature is disabled by default.
+- `request_header` (Attributes List) Indicates the configuration module for the 'origin HTTP request header' feature. This feature is disabled by default.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--request_header))
-- `response_header` (Attributes Set) Indicates the configuration module for the 'HTTP response header' feature. This feature is disabled by default.
+- `response_header` (Attributes List) Indicates the configuration module for the 'HTTP response header' feature. This feature is disabled by default.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--response_header))
 - `rewrite_hls` (Attributes) Indicates the configuration module for the "Standard HLS Encryption Rewrite" feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--rewrite_hls))
 - `rule_engine` (Attributes) Indicates the configuration module for the 'Rule Engine' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--rule_engine))
@@ -546,7 +255,7 @@ Optional:
 
 Required:
 
-- `origin_lines` (Attributes Set) Indicates a list of origin configurations. Each configuration can include one or more origins.
+- `origin_lines` (Attributes List) Indicates a list of origin configurations. Each configuration can include one or more origins.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--origin--origin_action--origin_lines))
 
 <a id="nestedatt--origin--origin_action--origin_lines"></a>
@@ -598,7 +307,7 @@ Optional:
 
 Optional:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--origin--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
@@ -650,7 +359,7 @@ Optional:
 
 Optional:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--browser_cache--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
@@ -692,7 +401,7 @@ Optional:
 
 Optional:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--cache--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
@@ -715,7 +424,7 @@ Optional:
 
 Optional:
 
-- `cache_host_rule` (Attributes Set) Indicates a set of shared cache HOST configurations. Currently, you can only create one configuration. When Switch is true, this parameter is required.
+- `cache_host_rule` (Attributes List) Indicates a set of shared cache HOST configurations. Currently, you can only create one configuration. When Switch is true, this parameter is required.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--cache_host--cache_host_rule))
 - `switch` (Boolean) Indicates whether to enable this feature. This parameter has the following values: true: enables the feature; false: disables the feature. The default value is false.
 
@@ -740,7 +449,7 @@ Optional:
 
 Optional:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--cache_host--cache_host_rule--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
@@ -772,7 +481,7 @@ Optional:
 
 Optional:
 
-- `cache_key_components` (Attributes Set) Indicates a list of operation configurations. Currently, you can only set one operation configuration.
+- `cache_key_components` (Attributes List) Indicates a list of operation configurations. Currently, you can only set one operation configuration.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--cache_key--cache_key_action--cache_key_components))
 
 <a id="nestedatt--cache_key--cache_key_action--cache_key_components"></a>
@@ -792,7 +501,7 @@ Optional:
 
 Optional:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--cache_key--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
@@ -815,7 +524,7 @@ Optional:
 
 Optional:
 
-- `compression_rules` (Attributes Set) Indicates a set of smart compression configuration rules. This parameter is required when Switch is true.
+- `compression_rules` (Attributes List) Indicates a set of smart compression configuration rules. This parameter is required when Switch is true.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--compression--compression_rules))
 - `switch` (Boolean) Smart compression configuration switch. This parameter has the following values: true: enables smart compression. false: disables smart compression.
 
@@ -844,7 +553,7 @@ Optional:
 
 Optional:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--compression--compression_rules--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
@@ -868,7 +577,7 @@ Optional:
 
 Optional:
 
-- `origin_rules` (Attributes Set) Indicates a list of rules. Each rule in the list defines a filter and the action the content delivery network performs on requests that meet the filter criteria.
+- `origin_rules` (Attributes List) Indicates a list of rules. Each rule in the list defines a filter and the action the content delivery network performs on requests that meet the filter criteria.
   
   The list can contain up to 50 rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--conditional_origin--origin_rules))
@@ -887,7 +596,7 @@ Optional:
 
 Optional:
 
-- `origin_lines` (Attributes Set) Indicates a list of origin configurations. Currently, the list can contain only one origin configuration.
+- `origin_lines` (Attributes List) Indicates a list of origin configurations. Currently, the list can contain only one origin configuration.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--conditional_origin--origin_rules--actions--origin_lines))
 
 <a id="nestedatt--conditional_origin--origin_rules--actions--origin_lines"></a>
@@ -908,7 +617,7 @@ Optional:
 
 Optional:
 
-- `condition_groups` (Attributes Set) ConditionGroups
+- `condition_groups` (Attributes List) ConditionGroups
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--conditional_origin--origin_rules--condition--condition_groups))
 - `connective` (String) Specifies the relationship between these condition groups. This parameter has the following values: or: Indicates an 'or' relationship. In this case, if any condition group is met, the user request matches the rule. and: Indicates an 'and' relationship. In this case, all condition groups must be met for the user request to match the rule. The default value is or.
 - `is_group` (Boolean) Indicates whether each filter condition is a condition group. The value of this parameter is always true, meaning each filter condition is a condition group. Currently, each condition group can only contain one filter condition.
@@ -939,7 +648,7 @@ Optional:
 
 Optional:
 
-- `error_page_rule` (Attributes Set) Indicates a set of configuration rules. You can add up to 50 rules.
+- `error_page_rule` (Attributes List) Indicates a set of configuration rules. You can add up to 50 rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--custom_error_page--error_page_rule))
 - `switch` (Boolean) Indicates whether this feature is enabled. The parameter values are: true: Enabled. false: Disabled. The default value is false.
 
@@ -968,7 +677,7 @@ Optional:
 
 Optional:
 
-- `customize_instances` (Attributes Set) Describes a rule list. Each rule in the list defines a Denylist or Allowlist configuration. The list can contain up to 10 rules.
+- `customize_instances` (Attributes List) Describes a rule list. Each rule in the list defines a Denylist or Allowlist configuration. The list can contain up to 10 rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--customize_access_rule--customize_instances))
 - `switch` (Boolean) Indicates whether this feature is enabled. This parameter has the following options: true: Enable this feature. false: Disable this feature. The default value for this parameter is false.
 
@@ -1003,7 +712,7 @@ Optional:
 
 Optional:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--customize_access_rule--customize_instances--customize_rule--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
@@ -1028,7 +737,7 @@ Optional:
 
 Optional:
 
-- `download_speed_limit_rules` (Attributes Set) Indicates the rule for download rate limiting. This parameter is required when Switch is true.
+- `download_speed_limit_rules` (Attributes List) Indicates the rule for download rate limiting. This parameter is required when Switch is true.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--download_speed_limit--download_speed_limit_rules))
 - `switch` (Boolean) Indicates whether this feature is enabled. The parameter has the following values: true: enables the feature. false: disables the feature. The default value is false.
 
@@ -1045,7 +754,7 @@ Optional:
 
 Optional:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--download_speed_limit--download_speed_limit_rules--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
@@ -1100,7 +809,7 @@ Optional:
 
 - `cert_check` (Attributes) Indicates the configuration module for the 'mutual authentication' feature. To configure 'mutual authentication'. (see [below for nested schema](#nestedatt--https--cert_check))
 - `cert_info` (Attributes) Indicates the single certificate to be associated with the acceleration domain name. (see [below for nested schema](#nestedatt--https--cert_info))
-- `cert_info_list` (Attributes Set) Indicates the dual certificate to be associated with the acceleration domain name.
+- `cert_info_list` (Attributes List) Indicates the dual certificate to be associated with the acceleration domain name.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--https--cert_info_list))
 - `disable_http` (Boolean) Indicates whether to allow requests where the URL scheme is HTTP. The parameter values are: true: allows requests with HTTP scheme. false: does not allow requests with HTTP scheme. The default value is false.
 - `forced_redirect` (Attributes) Indicates the configuration module for the 'HTTP Forced Redirect to HTTPS' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--https--forced_redirect))
@@ -1115,7 +824,7 @@ Optional:
 
 Optional:
 
-- `cert_info_list` (Attributes Set) Specifies a list of CA certificates to associate with the accelerated domain name. The list can contain up to two CA certificates. These CA certificates can be already hosted on the content delivery network or pending upload. The encryption algorithm for CA certificates can be RSA, ECC, or SM2. If a CA certificate is hosted on the content delivery network, you need to specify its ID in CertId. If the certificate is pending upload, you need to specify the Certificate structure and define the certificate within it. After you upload the certificate, it will be hosted on the content delivery network.
+- `cert_info_list` (Attributes List) Specifies a list of CA certificates to associate with the accelerated domain name. The list can contain up to two CA certificates. These CA certificates can be already hosted on the content delivery network or pending upload. The encryption algorithm for CA certificates can be RSA, ECC, or SM2. If a CA certificate is hosted on the content delivery network, you need to specify its ID in CertId. If the certificate is pending upload, you need to specify the Certificate structure and define the certificate within it. After you upload the certificate, it will be hosted on the content delivery network.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--https--cert_check--cert_info_list))
 - `switch` (Boolean) Indicates whether to enable this feature. This parameter has the following values: true: enables the feature; false: disables the feature. The default value is false.
 
@@ -1125,12 +834,15 @@ Optional:
 Optional:
 
 - `cert_id` (String) Indicates the ID of a CA certificate hosted on the content delivery network. The ID starts with cert_hosting-.
-- `cert_name` (String) Represents the content of the Common Name (CN) field in the CA certificate.
 - `certificate` (Attributes) Indicates a CA certificate to be uploaded. The uploaded certificate is hosted on the content delivery network. (see [below for nested schema](#nestedatt--https--cert_check--cert_info_list--certificate))
-- `effective_time` (Number) Indicates the issuance time of the certificate, in Unix timestamp.
 - `encry_type` (String) Indicates the encryption algorithm used by the certificate. The parameter has the following values: inter_cert: RSA or ECC encryption algorithm. sm_cert: SM2 encryption algorithm.
-- `expire_time` (Number) Indicates the expiration time of the certificate, as a Unix timestamp.
 - `source` (String) Specifies the certificate hosting location. The parameter values are: volc_cert_center: certificate center; cdn_cert_hosting: content delivery network.
+
+Read-Only:
+
+- `cert_name` (String) Represents the content of the Common Name (CN) field in the CA certificate.
+- `effective_time` (Number) Indicates the issuance time of the certificate, in Unix timestamp.
+- `expire_time` (Number) Indicates the expiration time of the certificate, as a Unix timestamp.
 
 <a id="nestedatt--https--cert_check--cert_info_list--certificate"></a>
 ### Nested Schema for `https.cert_check.cert_info_list.certificate`
@@ -1153,12 +865,15 @@ Optional:
 Optional:
 
 - `cert_id` (String) Represents the ID of a CA certificate hosted on the content delivery network. The ID starts with cert_hosting-.
-- `cert_name` (String) Indicates the content of the Common Name (CN) field in the CA certificate.
 - `certificate` (Attributes) Indicates a CA certificate to be uploaded. The uploaded certificate is hosted on the CDN. (see [below for nested schema](#nestedatt--https--cert_info--certificate))
-- `effective_time` (Number) Indicates the issuance time of the certificate, in Unix timestamp.
 - `encry_type` (String) Indicates the encryption algorithm used by the certificate. The parameter has the following values: inter_cert: RSA or ECC encryption algorithm. sm_cert: SM2 encryption algorithm.
-- `expire_time` (Number) Indicates the expiration time of the certificate, in Unix timestamp.
 - `source` (String) Indicates the location where the certificate is hosted. This parameter has the following values: volc_cert_center: Certificate Center. cdn_cert_hosting: Content Delivery Network.
+
+Read-Only:
+
+- `cert_name` (String) Indicates the content of the Common Name (CN) field in the CA certificate.
+- `effective_time` (Number) Indicates the issuance time of the certificate, in Unix timestamp.
+- `expire_time` (Number) Indicates the expiration time of the certificate, in Unix timestamp.
 
 <a id="nestedatt--https--cert_info--certificate"></a>
 ### Nested Schema for `https.cert_info.certificate`
@@ -1180,12 +895,15 @@ Optional:
 Optional:
 
 - `cert_id` (String) Indicates the ID of a CA certificate hosted on the content delivery network. The ID starts with cert_hosting-.
-- `cert_name` (String) Represents the content of the Common Name (CN) field in the CA certificate.
 - `certificate` (Attributes) Indicates a CA certificate to be uploaded. The uploaded certificate is hosted on the content delivery network. (see [below for nested schema](#nestedatt--https--cert_info_list--certificate))
-- `effective_time` (Number) Indicates the issuance time of the certificate, in Unix timestamp.
 - `encry_type` (String) Indicates the encryption algorithm used by the certificate. The parameter has the following values: inter_cert: RSA or ECC encryption algorithm. sm_cert: SM2 encryption algorithm.
-- `expire_time` (Number) Indicates the expiration time of the certificate, as a Unix timestamp.
 - `source` (String) Specifies the certificate hosting location. The parameter values are: volc_cert_center: certificate center; cdn_cert_hosting: content delivery network.
+
+Read-Only:
+
+- `cert_name` (String) Represents the content of the Common Name (CN) field in the CA certificate.
+- `effective_time` (Number) Indicates the issuance time of the certificate, in Unix timestamp.
+- `expire_time` (Number) Indicates the expiration time of the certificate, as a Unix timestamp.
 
 <a id="nestedatt--https--cert_info_list--certificate"></a>
 ### Nested Schema for `https.cert_info_list.certificate`
@@ -1278,7 +996,7 @@ Optional:
 
 Optional:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--negative_cache--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
@@ -1342,7 +1060,7 @@ Optional:
 
 Optional:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--origin_arg--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
@@ -1364,7 +1082,7 @@ Optional:
 
 Optional:
 
-- `origin_arg_components` (Attributes Set) Indicates a list of operations. These operations define how the CDN sets query parameters in origin requests. Currently, only one operation can be included in the list.
+- `origin_arg_components` (Attributes List) Indicates a list of operations. These operations define how the CDN sets query parameters in origin requests. Currently, only one operation can be included in the list.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--origin_arg--origin_arg_action--origin_arg_components))
 
 <a id="nestedatt--origin_arg--origin_arg_action--origin_arg_components"></a>
@@ -1384,7 +1102,7 @@ Optional:
 
 Optional:
 
-- `cert_info_list` (Attributes Set) Indicates the list of certificates used for origin certificate validation. The list can contain up to 20 certificates.
+- `cert_info_list` (Attributes List) Indicates the list of certificates used for origin certificate validation. The list can contain up to 20 certificates.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--origin_cert_check--cert_info_list))
 - `switch` (Boolean) Switch
 
@@ -1394,12 +1112,15 @@ Optional:
 Optional:
 
 - `cert_id` (String) Indicates the ID of a CA certificate hosted on the content delivery network. The ID starts with cert_hosting-.
-- `cert_name` (String) Represents the content of the Common Name (CN) field in the CA certificate.
 - `certificate` (Attributes) Indicates a CA certificate to be uploaded. The uploaded certificate is hosted on the content delivery network. (see [below for nested schema](#nestedatt--origin_cert_check--cert_info_list--certificate))
-- `effective_time` (Number) Indicates the issuance time of the certificate, in Unix timestamp.
 - `encry_type` (String) Indicates the encryption algorithm used by the certificate. The parameter has the following values: inter_cert: RSA or ECC encryption algorithm. sm_cert: SM2 encryption algorithm.
-- `expire_time` (Number) Indicates the expiration time of the certificate, as a Unix timestamp.
 - `source` (String) Specifies the certificate hosting location. The parameter values are: volc_cert_center: certificate center; cdn_cert_hosting: content delivery network.
+
+Read-Only:
+
+- `cert_name` (String) Represents the content of the Common Name (CN) field in the CA certificate.
+- `effective_time` (Number) Indicates the issuance time of the certificate, in Unix timestamp.
+- `expire_time` (Number) Indicates the expiration time of the certificate, as a Unix timestamp.
 
 <a id="nestedatt--origin_cert_check--cert_info_list--certificate"></a>
 ### Nested Schema for `origin_cert_check.cert_info_list.certificate`
@@ -1430,7 +1151,7 @@ Optional:
 
 Optional:
 
-- `origin_rewrite_rule` (Attributes Set) Represents a list of rules. This parameter is required when Switch is true. The list can contain up to 50 rules. The order of rules in the list defines their priority, with the first rule having the highest priority. The SourcePath in each rule specifies the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. When a user request is received, the CDN matches the request against the rules in order of priority, from highest to lowest. If the request matches a rule, the CDN stops processing the remaining rules.
+- `origin_rewrite_rule` (Attributes List) Represents a list of rules. This parameter is required when Switch is true. The list can contain up to 50 rules. The order of rules in the list defines their priority, with the first rule having the highest priority. The SourcePath in each rule specifies the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. When a user request is received, the CDN matches the request against the rules in order of priority, from highest to lowest. If the request matches a rule, the CDN stops processing the remaining rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--origin_rewrite--origin_rewrite_rule))
 - `switch` (Boolean) Indicates whether to enable this module. The parameter has the following values: true: enables the module. false: disables the module. The default value is false.
 
@@ -1447,7 +1168,7 @@ Optional:
 
 Optional:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--origin_rewrite--origin_rewrite_rule--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
@@ -1507,7 +1228,7 @@ Optional:
 
 Optional:
 
-- `redirection_rule` (Attributes Set) Indicates a list of URL redirect rewrite rules. When Switch is true, this parameter is required. The list can contain up to 50 rules.
+- `redirection_rule` (Attributes List) Indicates a list of URL redirect rewrite rules. When Switch is true, this parameter is required. The list can contain up to 50 rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--redirection_rewrite--redirection_rule))
 - `switch` (Boolean) Indicates whether this configuration is enabled. This parameter has the following values: true: enables URL redirect rewrite. false: disables URL redirect rewrite.
 
@@ -1595,7 +1316,7 @@ Optional:
 
 Optional:
 
-- `remote_auth_rules` (Attributes Set) Specifies the list of remote authentication configuration rules. When Switch is true, this parameter is required. You can add only one configuration rule.
+- `remote_auth_rules` (Attributes List) Specifies the list of remote authentication configuration rules. When Switch is true, this parameter is required. You can add only one configuration rule.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--remote_auth--remote_auth_rules))
 - `switch` (Boolean) Indicates whether this feature is enabled. The parameter values are as follows: true: enables the feature. false: disables the feature.
 
@@ -1612,7 +1333,7 @@ Optional:
 
 Optional:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--remote_auth--remote_auth_rules--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
@@ -1706,7 +1427,7 @@ Optional:
 Optional:
 
 - `query_string_components` (Attributes) Indicates the strategy for setting authentication request parameters. (see [below for nested schema](#nestedatt--remote_auth--remote_auth_rules--remote_auth_rule_action--query_string_rules--query_string_components))
-- `query_string_instances` (Attributes Set) Indicates additional parameter settings in the authentication request. You can set up to 50 parameters.
+- `query_string_instances` (Attributes List) Indicates additional parameter settings in the authentication request. You can set up to 50 parameters.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--remote_auth--remote_auth_rules--remote_auth_rule_action--query_string_rules--query_string_instances))
 
 <a id="nestedatt--remote_auth--remote_auth_rules--remote_auth_rule_action--query_string_rules--query_string_components"></a>
@@ -1736,7 +1457,7 @@ Optional:
 Optional:
 
 - `request_header_components` (Attributes) Indicates the configuration policy for authentication request headers. (see [below for nested schema](#nestedatt--remote_auth--remote_auth_rules--remote_auth_rule_action--request_header_rules--request_header_components))
-- `request_header_instances` (Attributes Set) Specifies a set of authentication request header settings Note that when the content delivery network initiates an authentication request, the following headers may already be included in the request: X-Forwarded-Protocol, X-Forwarded-Proto, X-Client-Scheme: all three headers indicate the protocol used by the user request and are equivalent X-Real-IP: indicates the user's real IP address This header value is not affected by proxy servers X-Forwarded-For: indicates the user's IP address If the user's request passes through a proxy server, this header value becomes the proxy server's IP address It is not recommended to configure these headers in this parameter If you set these headers, their original values will be overwritten
+- `request_header_instances` (Attributes List) Specifies a set of authentication request header settings Note that when the content delivery network initiates an authentication request, the following headers may already be included in the request: X-Forwarded-Protocol, X-Forwarded-Proto, X-Client-Scheme: all three headers indicate the protocol used by the user request and are equivalent X-Real-IP: indicates the user's real IP address This header value is not affected by proxy servers X-Forwarded-For: indicates the user's IP address If the user's request passes through a proxy server, this header value becomes the proxy server's IP address It is not recommended to configure these headers in this parameter If you set these headers, their original values will be overwritten
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--remote_auth--remote_auth_rules--remote_auth_rule_action--request_header_rules--request_header_instances))
 - `request_host` (String) Indicates the value of the HOST header in authentication requests. The default value for this parameter is default, meaning the HOST header matches your acceleration domain name.
 
@@ -1769,7 +1490,7 @@ Optional:
 
 Optional:
 
-- `block_rule` (Attributes Set) Represents a list of interception rules. The list can contain up to 10 rules. When Switch is true, this parameter is required.
+- `block_rule` (Attributes List) Represents a list of interception rules. The list can contain up to 10 rules. When Switch is true, this parameter is required.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--request_block_rule--block_rule))
 - `switch` (Boolean) Indicates the configuration switch for this module. This parameter has the following values: true: enables the module. false: disables the module. The default value is false.
 
@@ -1798,7 +1519,7 @@ Optional:
 
 Optional:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--request_block_rule--block_rule--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
@@ -1830,7 +1551,7 @@ Optional:
 
 Optional:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--request_header--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
@@ -1852,7 +1573,7 @@ Optional:
 
 Optional:
 
-- `request_header_instances` (Attributes Set) Indicates a list of configuration rules for request headers. Each rule includes settings for header-related operations. You can add up to 50 rules.
+- `request_header_instances` (Attributes List) Indicates a list of configuration rules for request headers. Each rule includes settings for header-related operations. You can add up to 50 rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--request_header--request_header_action--request_header_instances))
 
 <a id="nestedatt--request_header--request_header_action--request_header_instances"></a>
@@ -1881,7 +1602,7 @@ Optional:
 
 Optional:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--response_header--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
@@ -1903,7 +1624,7 @@ Optional:
 
 Optional:
 
-- `response_header_instances` (Attributes Set) Specifies a list of configuration rules for response headers Each rule includes settings for header-related operations You can add up to 50 rules
+- `response_header_instances` (Attributes List) Specifies a list of configuration rules for response headers Each rule includes settings for header-related operations You can add up to 50 rules
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--response_header--response_header_action--response_header_instances))
 
 <a id="nestedatt--response_header--response_header_action--response_header_instances"></a>
@@ -1956,7 +1677,7 @@ Optional:
 
 Optional:
 
-- `signed_url_auth_rules` (Attributes Set) Represents the configuration module for the 'URL authentication' feature. This feature is disabled by default.
+- `signed_url_auth_rules` (Attributes List) Represents the configuration module for the 'URL authentication' feature. This feature is disabled by default.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--signed_url_auth--signed_url_auth_rules))
 - `switch` (Boolean) Indicates whether to enable this feature. This parameter has the following values: true: Enables this feature. false: Disables this feature.
 
@@ -1973,7 +1694,7 @@ Optional:
 
 Optional:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--signed_url_auth--signed_url_auth_rules--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
@@ -2014,7 +1735,7 @@ Optional:
 
 Optional:
 
-- `custom_variable_instances` (Attributes Set) Indicates a variable list
+- `custom_variable_instances` (Attributes List) Indicates a variable list
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--signed_url_auth--signed_url_auth_rules--signed_url_auth_action--custom_variable_rules--custom_variable_instances))
 
 <a id="nestedatt--signed_url_auth--signed_url_auth_rules--signed_url_auth_action--custom_variable_rules--custom_variable_instances"></a>
@@ -2055,7 +1776,7 @@ Optional:
 Optional:
 
 - `switch` (Boolean) Specify whether to enable origin timeout configuration. This parameter has the following values: true: enables origin timeout configuration. false: disables origin timeout configuration. In this case, the system default timeout values are used for TCP and HTTP requests, which are 2 seconds and 60 seconds respectively.
-- `timeout_rules` (Attributes Set) Represents a set of timeout configurations. Currently, you can specify only one configuration. This parameter is required when Switch is true.
+- `timeout_rules` (Attributes List) Represents a set of timeout configurations. Currently, you can specify only one configuration. This parameter is required when Switch is true.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--timeout--timeout_rules))
 
 <a id="nestedatt--timeout--timeout_rules"></a>
@@ -2071,7 +1792,7 @@ Optional:
 
 Optional:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--timeout--timeout_rules--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 

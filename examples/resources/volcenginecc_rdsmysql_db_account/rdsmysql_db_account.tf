@@ -4,16 +4,16 @@ resource "volcenginecc_rdsmysql_db_account" "RDSMySQLDBAccountDemo" {
   account_name     = "RDSMySQLDBAccountDemo"
   account_password = "********"
   account_type     = "Normal"
+
   account_privileges = [
     {
+      db_name                  = "test"
       account_privilege        = "Custom"
       account_privilege_detail = ["CREATE", "DROP", "REFERENCES", "INDEX"]
-    db_name = "test" },
-    {
-      account_privilege        = "Global"
-      account_privilege_detail = ["PROCESS", "REPLICATION SLAVE", "REPLICATION CLIENT", "DROP", "ALTER"]
-    db_name = "" }
+    }
   ]
-  host                    = "%"
-  table_column_privileges = []
+
+  global_account_privileges = ["PROCESS", "REPLICATION SLAVE", "REPLICATION CLIENT", "DROP", "ALTER"]
+  host                      = "%"
+  table_column_privileges   = []
 }

@@ -93,7 +93,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//
 		//	{
 		//	  "description": "Indicates the configuration module for the 'browser cache' feature. This feature is disabled by default. The parameter value is a list of rules, described as follows: Each list element is a cache rule configuration. You can create up to 50 rules. The order of elements in the list determines the priority of the corresponding rules. The rule at the top of the list has the highest priority. If you create multiple rules, pay attention to whether there are containment relationships between rules. If containment exists, rules with a broader scope should appear after those with a narrower scope.",
-		//	  "insertionOrder": false,
+		//	  "insertionOrder": true,
 		//	  "items": {
 		//	    "description": "Indicates the conditions under which the 'browser cache' feature takes effect, consisting of a set of rules.",
 		//	    "properties": {
@@ -125,7 +125,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "properties": {
 		//	          "ConditionRule": {
 		//	            "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	              "properties": {
@@ -168,7 +168,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "type": "array",
 		//	  "uniqueItems": true
 		//	}
-		"browser_cache": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+		"browser_cache": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 					// Property: CacheAction
@@ -202,7 +202,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 					"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ConditionRule
-							"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Name
@@ -254,7 +254,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//
 		//	{
 		//	  "description": "Represents the configuration module for the 'Cache Rule' feature. This feature is disabled by default, meaning no custom rules are created. The list can contain up to 50 rules. The order of rules in the list defines their priority, with the first rule having the highest priority. The filter in each rule specifies the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope.",
-		//	  "insertionOrder": false,
+		//	  "insertionOrder": true,
 		//	  "items": {
 		//	    "description": "Indicates the configuration module for the \"Cache Rules\" feature. This feature is disabled by default, meaning no custom rules are created.",
 		//	    "properties": {
@@ -286,7 +286,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "properties": {
 		//	          "ConditionRule": {
 		//	            "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	              "properties": {
@@ -329,7 +329,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "type": "array",
 		//	  "uniqueItems": true
 		//	}
-		"cache": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+		"cache": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 					// Property: CacheAction
@@ -363,7 +363,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 					"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ConditionRule
-							"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Name
@@ -418,7 +418,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "properties": {
 		//	    "CacheHostRule": {
 		//	      "description": "Indicates a set of shared cache HOST configurations. Currently, you can only create one configuration. When Switch is true, this parameter is required.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates the specific configuration for caching HOST.",
 		//	        "properties": {
@@ -437,7 +437,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	            "properties": {
 		//	              "ConditionRule": {
 		//	                "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	                  "properties": {
@@ -490,7 +490,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"cache_host": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: CacheHostRule
-				"cache_host_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"cache_host_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: CacheHostAction
@@ -509,7 +509,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 							"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: ConditionRule
-									"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Name
@@ -579,7 +579,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "properties": {
 		//	          "CacheKeyComponents": {
 		//	            "description": "Indicates a list of operation configurations. Currently, you can only set one operation configuration.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a list of operation configurations. Currently, you can set only one operation configuration.",
 		//	              "properties": {
@@ -613,7 +613,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "properties": {
 		//	          "ConditionRule": {
 		//	            "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	              "properties": {
@@ -663,7 +663,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 					"cache_key_action": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: CacheKeyComponents
-							"cache_key_components": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"cache_key_components": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Action
@@ -699,7 +699,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 					"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ConditionRule
-							"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Name
@@ -787,7 +787,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "properties": {
 		//	    "CompressionRules": {
 		//	      "description": "Indicates a set of smart compression configuration rules. This parameter is required when Switch is true.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates a set of smart compression configuration rules. This parameter is required when Switch is true.",
 		//	        "properties": {
@@ -829,7 +829,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	            "properties": {
 		//	              "ConditionRule": {
 		//	                "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	                  "properties": {
@@ -882,7 +882,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"compression": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: CompressionRules
-				"compression_rules": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"compression_rules": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: CompressionAction
@@ -922,7 +922,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 							"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: ConditionRule
-									"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Name
@@ -986,7 +986,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "properties": {
 		//	    "OriginRules": {
 		//	      "description": "Indicates a list of rules. Each rule in the list defines a filter and the action the content delivery network performs on requests that meet the filter criteria.\n\nThe list can contain up to 50 rules.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates a rule. Each rule defines a filter and the action the content delivery network takes for requests that meet the filter criteria.",
 		//	        "properties": {
@@ -995,7 +995,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	            "properties": {
 		//	              "OriginLines": {
 		//	                "description": "Indicates a list of origin configurations. Currently, the list can contain only one origin configuration.",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "Indicates an origin configuration.",
 		//	                  "properties": {
@@ -1033,7 +1033,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	            "properties": {
 		//	              "ConditionGroups": {
 		//	                "description": "ConditionGroups",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "ConditionGroups",
 		//	                  "properties": {
@@ -1093,14 +1093,14 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"conditional_origin": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: OriginRules
-				"origin_rules": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"origin_rules": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: Actions
 							"actions": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: OriginLines
-									"origin_lines": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"origin_lines": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Address
@@ -1141,7 +1141,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 							"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: ConditionGroups
-									"condition_groups": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"condition_groups": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Condition
@@ -1220,7 +1220,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "properties": {
 		//	    "ErrorPageRule": {
 		//	      "description": "Indicates a set of configuration rules. You can add up to 50 rules.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates an error page configuration rule",
 		//	        "properties": {
@@ -1262,7 +1262,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"custom_error_page": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: ErrorPageRule
-				"error_page_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"error_page_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ErrorPageAction
@@ -1314,7 +1314,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "properties": {
 		//	    "CustomizeInstances": {
 		//	      "description": "Describes a rule list. Each rule in the list defines a Denylist or Allowlist configuration. The list can contain up to 10 rules.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates a rule configuration.",
 		//	        "properties": {
@@ -1353,7 +1353,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	                "properties": {
 		//	                  "ConditionRule": {
 		//	                    "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	                    "insertionOrder": false,
+		//	                    "insertionOrder": true,
 		//	                    "items": {
 		//	                      "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	                      "properties": {
@@ -1409,7 +1409,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"customize_access_rule": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: CustomizeInstances
-				"customize_instances": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"customize_instances": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: CustomizeRule
@@ -1447,7 +1447,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 									"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 										Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 											// Property: ConditionRule
-											"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+											"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 												NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 													Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 														// Property: Name
@@ -1559,7 +1559,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "properties": {
 		//	    "DownloadSpeedLimitRules": {
 		//	      "description": "Indicates the rule for download rate limiting. This parameter is required when Switch is true.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates the rules for download speed limiting.",
 		//	        "properties": {
@@ -1568,7 +1568,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	            "properties": {
 		//	              "ConditionRule": {
 		//	                "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	                  "properties": {
@@ -1655,14 +1655,14 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"download_speed_limit": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: DownloadSpeedLimitRules
-				"download_speed_limit_rules": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"download_speed_limit_rules": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: Condition
 							"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: ConditionRule
-									"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Name
@@ -1779,7 +1779,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	      "properties": {
 		//	        "CertInfoList": {
 		//	          "description": "Specifies a list of CA certificates to associate with the accelerated domain name. The list can contain up to two CA certificates. These CA certificates can be already hosted on the content delivery network or pending upload. The encryption algorithm for CA certificates can be RSA, ECC, or SM2. If a CA certificate is hosted on the content delivery network, you need to specify its ID in CertId. If the certificate is pending upload, you need to specify the Certificate structure and define the certificate within it. After you upload the certificate, it will be hosted on the content delivery network.",
-		//	          "insertionOrder": false,
+		//	          "insertionOrder": true,
 		//	          "items": {
 		//	            "description": "Indicates the single certificate to be associated with the acceleration domain.",
 		//	            "properties": {
@@ -1900,7 +1900,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	    },
 		//	    "CertInfoList": {
 		//	      "description": "Indicates the dual certificate to be associated with the acceleration domain name.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates the single certificate to be associated with the acceleration domain.",
 		//	        "properties": {
@@ -2025,7 +2025,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 				"cert_check": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 					Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 						// Property: CertInfoList
-						"cert_info_list": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+						"cert_info_list": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 							NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: CertId
@@ -2164,7 +2164,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 					Computed:    true,
 				}, /*END ATTRIBUTE*/
 				// Property: CertInfoList
-				"cert_info_list": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"cert_info_list": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: CertId
@@ -2509,7 +2509,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//
 		//	{
 		//	  "description": "Indicates the configuration module for the 'status code cache' feature. This feature is disabled by default. The parameter value is a list, as explained below: Each list element is a cache rule configuration. You can create up to 50 rules. The order of elements in the list determines the priority of the corresponding rules. The first rule in the list has the highest priority. If you create multiple rules, pay attention to whether there is containment between rules. If containment exists, rules with a broader scope should appear after rules with a narrower scope.",
-		//	  "insertionOrder": false,
+		//	  "insertionOrder": true,
 		//	  "items": {
 		//	    "description": "Indicates the configuration module for the 'status code cache' feature. This feature is disabled by default.",
 		//	    "properties": {
@@ -2518,7 +2518,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "properties": {
 		//	          "ConditionRule": {
 		//	            "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	              "properties": {
@@ -2584,14 +2584,14 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "type": "array",
 		//	  "uniqueItems": true
 		//	}
-		"negative_cache": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+		"negative_cache": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 					// Property: Condition
 					"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ConditionRule
-							"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Name
@@ -2712,7 +2712,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//
 		//	{
 		//	  "description": "Indicates the basic origin configuration module.",
-		//	  "insertionOrder": false,
+		//	  "insertionOrder": true,
 		//	  "items": {
 		//	    "description": "Represents the configuration module for the 'Origin' feature. This feature is disabled by default.",
 		//	    "properties": {
@@ -2721,7 +2721,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "properties": {
 		//	          "ConditionRule": {
 		//	            "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	              "properties": {
@@ -2763,7 +2763,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "properties": {
 		//	          "OriginLines": {
 		//	            "description": "Indicates a list of origin configurations. Each configuration can include one or more origins.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Indicates a list of origin server configurations. Each configuration can include one or more origin servers.",
 		//	              "properties": {
@@ -2862,14 +2862,14 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "type": "array",
 		//	  "uniqueItems": true
 		//	}
-		"origin": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+		"origin": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 					// Property: Condition
 					"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ConditionRule
-							"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Name
@@ -2915,7 +2915,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 					"origin_action": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: OriginLines
-							"origin_lines": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"origin_lines": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Address
@@ -3082,7 +3082,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//
 		//	{
 		//	  "description": "Represents the rule list for the 'Origin Parameters' configuration module. The list can contain up to 50 rules. Each rule includes a filter (Condition) and an action performed by the CDN (OriginArgAction). The order of rules in the list defines their priority. The first rule in the list has the highest priority. The filter in each rule defines the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. When a user request is received, the CDN matches the request against the rules in order of priority, from highest to lowest. If the request matches a rule, the CDN stops processing the remaining rules. You must add the following preset rule at the end of the rule list. You cannot modify the Condition in this rule, but you can change the configuration in OriginArgAction.",
-		//	  "insertionOrder": false,
+		//	  "insertionOrder": true,
 		//	  "items": {
 		//	    "description": "Indicates the rule list for the 'origin parameter' configuration module.",
 		//	    "properties": {
@@ -3091,7 +3091,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "properties": {
 		//	          "ConditionRule": {
 		//	            "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	              "properties": {
@@ -3133,7 +3133,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "properties": {
 		//	          "OriginArgComponents": {
 		//	            "description": "Indicates a list of operations. These operations define how the CDN sets query parameters in origin requests. Currently, only one operation can be included in the list.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Represents a configuration item for an origin parameter.",
 		//	              "properties": {
@@ -3164,14 +3164,14 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "type": "array",
 		//	  "uniqueItems": true
 		//	}
-		"origin_arg": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+		"origin_arg": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 					// Property: Condition
 					"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ConditionRule
-							"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Name
@@ -3217,7 +3217,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 					"origin_arg_action": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: OriginArgComponents
-							"origin_arg_components": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"origin_arg_components": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Action
@@ -3257,7 +3257,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "properties": {
 		//	    "CertInfoList": {
 		//	      "description": "Indicates the list of certificates used for origin certificate validation. The list can contain up to 20 certificates.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates the single certificate to be associated with the acceleration domain.",
 		//	        "properties": {
@@ -3325,7 +3325,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"origin_cert_check": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: CertInfoList
-				"cert_info_list": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"cert_info_list": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: CertId
@@ -3484,7 +3484,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "properties": {
 		//	    "OriginRewriteRule": {
 		//	      "description": "Represents a list of rules. This parameter is required when Switch is true. The list can contain up to 50 rules. The order of rules in the list defines their priority, with the first rule having the highest priority. The SourcePath in each rule specifies the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. When a user request is received, the CDN matches the request against the rules in order of priority, from highest to lowest. If the request matches a rule, the CDN stops processing the remaining rules.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Represents a list of rules. When Switch is true, this parameter is required. The list can contain up to 50 rules. The order of rules in the list defines their priority. The first rule in the list has the highest priority. SourcePath in each rule defines the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. When a user request is received, the CDN matches the request against the rules in order of priority, from highest to lowest. If the request matches a rule, the CDN stops processing the remaining rules.",
 		//	        "properties": {
@@ -3493,7 +3493,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	            "properties": {
 		//	              "ConditionRule": {
 		//	                "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	                  "properties": {
@@ -3564,14 +3564,14 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"origin_rewrite": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: OriginRewriteRule
-				"origin_rewrite_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"origin_rewrite_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: Condition
 							"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: ConditionRule
-									"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Name
@@ -3781,7 +3781,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "properties": {
 		//	    "RedirectionRule": {
 		//	      "description": "Indicates a list of URL redirect rewrite rules. When Switch is true, this parameter is required. The list can contain up to 50 rules.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates a list of rules for URL redirect and rewrite.",
 		//	        "properties": {
@@ -3841,7 +3841,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"redirection_rewrite": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: RedirectionRule
-				"redirection_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"redirection_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: RedirectionAction
@@ -4081,7 +4081,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "properties": {
 		//	    "RemoteAuthRules": {
 		//	      "description": "Specifies the list of remote authentication configuration rules. When Switch is true, this parameter is required. You can add only one configuration rule.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates the list of configuration rules for remote authentication. When Switch is true, this parameter is required. You can add only one configuration rule.",
 		//	        "properties": {
@@ -4090,7 +4090,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	            "properties": {
 		//	              "ConditionRule": {
 		//	                "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	                  "properties": {
@@ -4248,7 +4248,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	                  },
 		//	                  "QueryStringInstances": {
 		//	                    "description": "Indicates additional parameter settings in the authentication request. You can set up to 50 parameters.",
-		//	                    "insertionOrder": false,
+		//	                    "insertionOrder": true,
 		//	                    "items": {
 		//	                      "description": "Represents additional parameter settings for authentication requests. You can set up to 50 parameters.",
 		//	                      "properties": {
@@ -4300,7 +4300,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	                  },
 		//	                  "RequestHeaderInstances": {
 		//	                    "description": "Specifies a set of authentication request header settings Note that when the content delivery network initiates an authentication request, the following headers may already be included in the request: X-Forwarded-Protocol, X-Forwarded-Proto, X-Client-Scheme: all three headers indicate the protocol used by the user request and are equivalent X-Real-IP: indicates the user's real IP address This header value is not affected by proxy servers X-Forwarded-For: indicates the user's IP address If the user's request passes through a proxy server, this header value becomes the proxy server's IP address It is not recommended to configure these headers in this parameter If you set these headers, their original values will be overwritten",
-		//	                    "insertionOrder": false,
+		//	                    "insertionOrder": true,
 		//	                    "items": {
 		//	                      "description": "Indicates the settings for a group of authentication request headers. Note that when the content delivery network initiates an authentication request, the request may already include the following headers: X-Forwarded-Protocol, X-Forwarded-Proto, X-Client-Scheme: these three headers all indicate the protocol used by the user request and are equivalent. X-Real-IP: indicates the user's real IP address. The value of this header is not affected by proxy servers. X-Forwarded-For: indicates the user's IP address. If the user's request passes through a proxy server, the value of this header becomes the proxy server's IP address. It is not recommended to configure these headers in this parameter. If you set these headers, their original values will be overwritten.",
 		//	                      "properties": {
@@ -4352,14 +4352,14 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"remote_auth": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: RemoteAuthRules
-				"remote_auth_rules": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"remote_auth_rules": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: Condition
 							"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: ConditionRule
-									"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Name
@@ -4538,7 +4538,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 												Computed:    true,
 											}, /*END ATTRIBUTE*/
 											// Property: QueryStringInstances
-											"query_string_instances": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+											"query_string_instances": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 												NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 													Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 														// Property: Action
@@ -4596,7 +4596,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 												Computed:    true,
 											}, /*END ATTRIBUTE*/
 											// Property: RequestHeaderInstances
-											"request_header_instances": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+											"request_header_instances": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 												NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 													Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 														// Property: Action
@@ -4659,7 +4659,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "properties": {
 		//	    "BlockRule": {
 		//	      "description": "Represents a list of interception rules. The list can contain up to 10 rules. When Switch is true, this parameter is required.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates a list of interception rules. The list can contain up to 10 rules. This parameter is required when Switch is true",
 		//	        "properties": {
@@ -4690,7 +4690,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	            "properties": {
 		//	              "ConditionRule": {
 		//	                "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	                  "properties": {
@@ -4747,7 +4747,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"request_block_rule": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: BlockRule
-				"block_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"block_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: BlockAction
@@ -4781,7 +4781,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 							"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: ConditionRule
-									"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Name
@@ -4847,7 +4847,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//
 		//	{
 		//	  "description": "Indicates the configuration module for the 'origin HTTP request header' feature. This feature is disabled by default.",
-		//	  "insertionOrder": false,
+		//	  "insertionOrder": true,
 		//	  "items": {
 		//	    "description": "Represents the configuration module for the 'Origin HTTP Request Header' feature. This feature is disabled by default.",
 		//	    "properties": {
@@ -4856,7 +4856,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "properties": {
 		//	          "ConditionRule": {
 		//	            "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	              "properties": {
@@ -4898,7 +4898,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "properties": {
 		//	          "RequestHeaderInstances": {
 		//	            "description": "Indicates a list of configuration rules for request headers. Each rule includes settings for header-related operations. You can add up to 50 rules.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Indicates the settings for a group of authentication request headers. Note that when the content delivery network initiates an authentication request, the request may already include the following headers: X-Forwarded-Protocol, X-Forwarded-Proto, X-Client-Scheme: these three headers all indicate the protocol used by the user request and are equivalent. X-Real-IP: indicates the user's real IP address. The value of this header is not affected by proxy servers. X-Forwarded-For: indicates the user's IP address. If the user's request passes through a proxy server, the value of this header becomes the proxy server's IP address. It is not recommended to configure these headers in this parameter. If you set these headers, their original values will be overwritten.",
 		//	              "properties": {
@@ -4933,14 +4933,14 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "type": "array",
 		//	  "uniqueItems": true
 		//	}
-		"request_header": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+		"request_header": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 					// Property: Condition
 					"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ConditionRule
-							"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Name
@@ -4986,7 +4986,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 					"request_header_action": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: RequestHeaderInstances
-							"request_header_instances": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"request_header_instances": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Action
@@ -5028,7 +5028,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//
 		//	{
 		//	  "description": "Indicates the configuration module for the 'HTTP response header' feature. This feature is disabled by default.",
-		//	  "insertionOrder": false,
+		//	  "insertionOrder": true,
 		//	  "items": {
 		//	    "description": "Specifies the configuration module for the 'HTTP response header' feature. This feature is disabled by default.",
 		//	    "properties": {
@@ -5037,7 +5037,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "properties": {
 		//	          "ConditionRule": {
 		//	            "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	              "properties": {
@@ -5079,7 +5079,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "properties": {
 		//	          "ResponseHeaderInstances": {
 		//	            "description": "Specifies a list of configuration rules for response headers Each rule includes settings for header-related operations You can add up to 50 rules",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a list of configuration rules for response headers Each rule includes settings for header-related operations You can add up to 50 rules",
 		//	              "properties": {
@@ -5118,14 +5118,14 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "type": "array",
 		//	  "uniqueItems": true
 		//	}
-		"response_header": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+		"response_header": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 					// Property: Condition
 					"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ConditionRule
-							"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Name
@@ -5171,7 +5171,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 					"response_header_action": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ResponseHeaderInstances
-							"response_header_instances": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"response_header_instances": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: AccessOriginControl
@@ -5366,7 +5366,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "properties": {
 		//	    "SignedUrlAuthRules": {
 		//	      "description": "Represents the configuration module for the 'URL authentication' feature. This feature is disabled by default.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates the configuration rule for authentication. Currently, only one rule can be configured. This parameter is required when Switch is true.",
 		//	        "properties": {
@@ -5375,7 +5375,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	            "properties": {
 		//	              "ConditionRule": {
 		//	                "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	                  "properties": {
@@ -5428,7 +5428,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	                "properties": {
 		//	                  "CustomVariableInstances": {
 		//	                    "description": "Indicates a variable list",
-		//	                    "insertionOrder": false,
+		//	                    "insertionOrder": true,
 		//	                    "items": {
 		//	                      "description": "Indicates a variable list.",
 		//	                      "properties": {
@@ -5528,14 +5528,14 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"signed_url_auth": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: SignedUrlAuthRules
-				"signed_url_auth_rules": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"signed_url_auth_rules": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: Condition
 							"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: ConditionRule
-									"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Name
@@ -5594,7 +5594,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 									"custom_variable_rules": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 										Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 											// Property: CustomVariableInstances
-											"custom_variable_instances": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+											"custom_variable_instances": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 												NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 													Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 														// Property: Operator
@@ -5766,7 +5766,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	    },
 		//	    "TimeoutRules": {
 		//	      "description": "Represents a set of timeout configurations. Currently, you can specify only one configuration. This parameter is required when Switch is true.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates a set of timeout configurations. Currently, you can specify only one configuration.",
 		//	        "properties": {
@@ -5775,7 +5775,7 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	            "properties": {
 		//	              "ConditionRule": {
 		//	                "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	                  "properties": {
@@ -5845,14 +5845,14 @@ func domainDataSource(ctx context.Context) (datasource.DataSource, error) {
 					Computed:    true,
 				}, /*END ATTRIBUTE*/
 				// Property: TimeoutRules
-				"timeout_rules": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"timeout_rules": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: Condition
 							"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: ConditionRule
-									"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Name

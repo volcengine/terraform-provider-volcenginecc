@@ -69,6 +69,7 @@
     },
     "BackupId": {
       "description": "Backup ID",
+      "semantic": "resourceId",
       "type": "string"
     },
     "BackupMethod": {
@@ -113,7 +114,6 @@
     },
     "InstanceId": {
       "description": "Instance ID",
-      "semantic": "resourceId",
       "type": "string"
     }
   },

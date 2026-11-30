@@ -58,6 +58,7 @@
     },
     "AccountName": {
       "description": "Account Name",
+      "semantic": "resourceId",
       "type": "string"
     },
     "AccountPassword": {
@@ -70,7 +71,6 @@
     },
     "InstanceId": {
       "description": "Instance ID",
-      "semantic": "resourceId",
       "type": "string"
     },
     "ResetPrivilege": {

@@ -85,6 +85,7 @@
     },
     "DBName": {
       "description": "Database name. Naming rules: Must be unique within the current instance; length 2–64 characters; starts with a letter, ends with a letter or number; can contain letters, numbers, underscores (_), and hyphens (-); reserved words are not allowed",
+      "semantic": "resourceId",
       "type": "string"
     },
     "DatabasesPrivileges": {
@@ -98,7 +99,6 @@
     },
     "InstanceId": {
       "description": "Instance ID",
-      "semantic": "resourceId",
       "type": "string"
     }
   },

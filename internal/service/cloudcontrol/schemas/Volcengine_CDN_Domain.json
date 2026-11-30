@@ -1,56 +1,9 @@
 {
   "additionalProperties": false,
   "createOnlyProperties": [
-    "/properties/AreaAccessRule",
-    "/properties/BrowserCache",
-    "/properties/Cache",
-    "/properties/CacheHost",
-    "/properties/CacheKey",
-    "/properties/Compression",
-    "/properties/ConditionalOrigin",
-    "/properties/CustomErrorPage",
-    "/properties/CustomizeAccessRule",
     "/properties/Domain",
-    "/properties/DownloadSpeedLimit",
-    "/properties/FollowRedirect",
-    "/properties/HTTPS",
-    "/properties/HttpForcedRedirect",
-    "/properties/IPv6",
-    "/properties/IpAccessRule",
-    "/properties/MethodDeniedRule",
-    "/properties/MultiRange",
-    "/properties/NegativeCache",
-    "/properties/OfflineCache",
-    "/properties/Origin",
-    "/properties/OriginAccessRule",
-    "/properties/OriginArg",
-    "/properties/OriginCertCheck",
-    "/properties/OriginHost",
-    "/properties/OriginIPv6",
-    "/properties/OriginProtocol",
-    "/properties/OriginRange",
-    "/properties/OriginRetry",
-    "/properties/OriginRewrite",
-    "/properties/OriginSni",
-    "/properties/PageOptimization",
     "/properties/Project",
-    "/properties/Quic",
-    "/properties/RedirectionRewrite",
-    "/properties/RefererAccessRule",
-    "/properties/RemoteAuth",
-    "/properties/RequestBlockRule",
-    "/properties/RequestHeader",
-    "/properties/Tags",
-    "/properties/ResponseHeader",
-    "/properties/RewriteHLS",
-    "/properties/RuleEngine",
-    "/properties/ServiceRegion",
-    "/properties/ServiceType",
-    "/properties/SignedUrlAuth",
-    "/properties/Timeout",
-    "/properties/UaAccessRule",
-    "/properties/UrlNormalize",
-    "/properties/VideoDrag"
+    "/properties/ServiceType"
   ],
   "definitions": {
     "AccessAction": {
@@ -85,7 +38,7 @@
       "properties": {
         "OriginLines": {
           "description": "Indicates a list of origin configurations. Currently, the list can contain only one origin configuration.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/OriginLine"
           },
@@ -272,7 +225,7 @@
       "properties": {
         "CacheHostRule": {
           "description": "Indicates a set of shared cache HOST configurations. Currently, you can only create one configuration. When Switch is true, this parameter is required.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/CacheHostRule"
           },
@@ -333,7 +286,7 @@
       "properties": {
         "CacheKeyComponents": {
           "description": "Indicates a list of operation configurations. Currently, you can only set one operation configuration.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/CacheKeyComponent"
           },
@@ -370,7 +323,7 @@
       "properties": {
         "CertInfoList": {
           "description": "Specifies a list of CA certificates to associate with the accelerated domain name. The list can contain up to two CA certificates. These CA certificates can be already hosted on the content delivery network or pending upload. The encryption algorithm for CA certificates can be RSA, ECC, or SM2. If a CA certificate is hosted on the content delivery network, you need to specify its ID in CertId. If the certificate is pending upload, you need to specify the Certificate structure and define the certificate within it. After you upload the certificate, it will be hosted on the content delivery network.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/CertInfoList"
           },
@@ -508,7 +461,7 @@
       "properties": {
         "CompressionRules": {
           "description": "Indicates a set of smart compression configuration rules. This parameter is required when Switch is true.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/CompressionRule"
           },
@@ -576,7 +529,7 @@
       "properties": {
         "ConditionRule": {
           "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/ConditionRule"
           },
@@ -632,7 +585,7 @@
       "properties": {
         "OriginRules": {
           "description": "Indicates a list of rules. Each rule in the list defines a filter and the action the content delivery network performs on requests that meet the filter criteria.\n\nThe list can contain up to 50 rules.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/OriginRule"
           },
@@ -698,7 +651,7 @@
       "properties": {
         "ConditionGroups": {
           "description": "ConditionGroups",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/ConditionGroup",
             "type": "object"
@@ -795,7 +748,7 @@
       "properties": {
         "ErrorPageRule": {
           "description": "Indicates a set of configuration rules. You can add up to 50 rules.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/ErrorPageRule"
           },
@@ -832,7 +785,7 @@
       "properties": {
         "CustomVariableInstances": {
           "description": "Indicates a variable list",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/CustomVariableInstance",
             "type": "object"
@@ -848,7 +801,7 @@
       "properties": {
         "CustomizeInstances": {
           "description": "Describes a rule list. Each rule in the list defines a Denylist or Allowlist configuration. The list can contain up to 10 rules.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/CustomizeInstance"
           },
@@ -908,7 +861,7 @@
       "properties": {
         "DownloadSpeedLimitRules": {
           "description": "Indicates the rule for download rate limiting. This parameter is required when Switch is true.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/DownloadSpeedLimitRule"
           },
@@ -1021,7 +974,7 @@
         },
         "CertInfoList": {
           "description": "Indicates the dual certificate to be associated with the acceleration domain name.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/CertInfoList"
           },
@@ -1273,7 +1226,7 @@
       "properties": {
         "OriginLines": {
           "description": "Indicates a list of origin configurations. Each configuration can include one or more origins.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/ConvertOriginLine"
           },
@@ -1307,7 +1260,7 @@
       "properties": {
         "OriginArgComponents": {
           "description": "Indicates a list of operations. These operations define how the CDN sets query parameters in origin requests. Currently, only one operation can be included in the list.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/OriginArgComponent"
           },
@@ -1340,7 +1293,7 @@
       "properties": {
         "CertInfoList": {
           "description": "Indicates the list of certificates used for origin certificate validation. The list can contain up to 20 certificates.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/CertInfoList"
           },
@@ -1399,7 +1352,7 @@
       "properties": {
         "OriginRewriteRule": {
           "description": "Represents a list of rules. This parameter is required when Switch is true. The list can contain up to 50 rules. The order of rules in the list defines their priority, with the first rule having the highest priority. The SourcePath in each rule specifies the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. When a user request is received, the CDN matches the request against the rules in order of priority, from highest to lowest. If the request matches a rule, the CDN stops processing the remaining rules.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/OriginRewriteRule"
           },
@@ -1561,7 +1514,7 @@
         },
         "QueryStringInstances": {
           "description": "Indicates additional parameter settings in the authentication request. You can set up to 50 parameters.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/QueryStringInstance"
           },
@@ -1617,7 +1570,7 @@
       "properties": {
         "RedirectionRule": {
           "description": "Indicates a list of URL redirect rewrite rules. When Switch is true, this parameter is required. The list can contain up to 50 rules.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/RedirectionRule"
           },
@@ -1714,7 +1667,7 @@
       "properties": {
         "RemoteAuthRules": {
           "description": "Specifies the list of remote authentication configuration rules. When Switch is true, this parameter is required. You can add only one configuration rule.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/RemoteAuthRule"
           },
@@ -1779,7 +1732,7 @@
       "properties": {
         "BlockRule": {
           "description": "Represents a list of interception rules. The list can contain up to 10 rules. When Switch is true, this parameter is required.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/BlockRule"
           },
@@ -1814,7 +1767,7 @@
       "properties": {
         "RequestHeaderInstances": {
           "description": "Indicates a list of configuration rules for request headers. Each rule includes settings for header-related operations. You can add up to 50 rules.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/RequestHeaderInstance"
           },
@@ -1870,7 +1823,7 @@
         },
         "RequestHeaderInstances": {
           "description": "Specifies a set of authentication request header settings Note that when the content delivery network initiates an authentication request, the following headers may already be included in the request: X-Forwarded-Protocol, X-Forwarded-Proto, X-Client-Scheme: all three headers indicate the protocol used by the user request and are equivalent X-Real-IP: indicates the user's real IP address This header value is not affected by proxy servers X-Forwarded-For: indicates the user's IP address If the user's request passes through a proxy server, this header value becomes the proxy server's IP address It is not recommended to configure these headers in this parameter If you set these headers, their original values will be overwritten",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/RequestHeaderInstance"
           },
@@ -1915,7 +1868,7 @@
       "properties": {
         "ResponseHeaderInstances": {
           "description": "Specifies a list of configuration rules for response headers Each rule includes settings for header-related operations You can add up to 50 rules",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/ResponseHeaderInstance"
           },
@@ -2039,7 +1992,7 @@
       "properties": {
         "SignedUrlAuthRules": {
           "description": "Represents the configuration module for the 'URL authentication' feature. This feature is disabled by default.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/SignedUrlAuthRule",
             "type": "object"
@@ -2223,7 +2176,7 @@
         },
         "TimeoutRules": {
           "description": "Represents a set of timeout configurations. Currently, you can specify only one configuration. This parameter is required when Switch is true.",
-          "insertionOrder": false,
+          "insertionOrder": true,
           "items": {
             "$ref": "#/definitions/TimeoutRule",
             "type": "object"
@@ -2367,6 +2320,14 @@
         "CDN:DescribeCdnConfig",
         "CDN:ListCdnDomains"
       ]
+    },
+    "update": {
+      "permissions": [
+        "CDN:UpdateCdnConfig",
+        "CDN:UpdateResourceTags",
+        "CDN:DescribeCdnConfig",
+        "CDN:ListCdnDomains"
+      ]
     }
   },
   "primaryIdentifier": [
@@ -2389,7 +2350,7 @@
     },
     "BrowserCache": {
       "description": "Indicates the configuration module for the 'browser cache' feature. This feature is disabled by default. The parameter value is a list of rules, described as follows: Each list element is a cache rule configuration. You can create up to 50 rules. The order of elements in the list determines the priority of the corresponding rules. The rule at the top of the list has the highest priority. If you create multiple rules, pay attention to whether there are containment relationships between rules. If containment exists, rules with a broader scope should appear after those with a narrower scope.",
-      "insertionOrder": false,
+      "insertionOrder": true,
       "items": {
         "$ref": "#/definitions/BrowserCache"
       },
@@ -2398,7 +2359,7 @@
     },
     "Cache": {
       "description": "Represents the configuration module for the 'Cache Rule' feature. This feature is disabled by default, meaning no custom rules are created. The list can contain up to 50 rules. The order of rules in the list defines their priority, with the first rule having the highest priority. The filter in each rule specifies the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope.",
-      "insertionOrder": false,
+      "insertionOrder": true,
       "items": {
         "$ref": "#/definitions/Cache"
       },
@@ -2516,7 +2477,7 @@
     },
     "NegativeCache": {
       "description": "Indicates the configuration module for the 'status code cache' feature. This feature is disabled by default. The parameter value is a list, as explained below: Each list element is a cache rule configuration. You can create up to 50 rules. The order of elements in the list determines the priority of the corresponding rules. The first rule in the list has the highest priority. If you create multiple rules, pay attention to whether there is containment between rules. If containment exists, rules with a broader scope should appear after rules with a narrower scope.",
-      "insertionOrder": false,
+      "insertionOrder": true,
       "items": {
         "$ref": "#/definitions/NegativeCache"
       },
@@ -2530,7 +2491,7 @@
     },
     "Origin": {
       "description": "Indicates the basic origin configuration module.",
-      "insertionOrder": false,
+      "insertionOrder": true,
       "items": {
         "$ref": "#/definitions/Origin"
       },
@@ -2544,7 +2505,7 @@
     },
     "OriginArg": {
       "description": "Represents the rule list for the 'Origin Parameters' configuration module. The list can contain up to 50 rules. Each rule includes a filter (Condition) and an action performed by the CDN (OriginArgAction). The order of rules in the list defines their priority. The first rule in the list has the highest priority. The filter in each rule defines the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. When a user request is received, the CDN matches the request against the rules in order of priority, from highest to lowest. If the request matches a rule, the CDN stops processing the remaining rules. You must add the following preset rule at the end of the rule list. You cannot modify the Condition in this rule, but you can change the configuration in OriginArgAction.",
-      "insertionOrder": false,
+      "insertionOrder": true,
       "items": {
         "$ref": "#/definitions/OriginArg"
       },
@@ -2633,7 +2594,7 @@
     },
     "RequestHeader": {
       "description": "Indicates the configuration module for the 'origin HTTP request header' feature. This feature is disabled by default.",
-      "insertionOrder": false,
+      "insertionOrder": true,
       "items": {
         "$ref": "#/definitions/RequestHeader"
       },
@@ -2642,7 +2603,7 @@
     },
     "ResponseHeader": {
       "description": "Indicates the configuration module for the 'HTTP response header' feature. This feature is disabled by default.",
-      "insertionOrder": false,
+      "insertionOrder": true,
       "items": {
         "$ref": "#/definitions/ResponseHeader"
       },
@@ -2725,7 +2686,19 @@
     "/properties/CreatedTime",
     "/properties/LockStatus",
     "/properties/Status",
-    "/properties/UpdatedTime"
+    "/properties/UpdatedTime",
+    "/properties/HTTPS/CertInfo/CertName",
+    "/properties/HTTPS/CertInfo/EffectiveTime",
+    "/properties/HTTPS/CertInfo/ExpireTime",
+    "/properties/HTTPS/CertInfoList/*/CertName",
+    "/properties/HTTPS/CertInfoList/*/EffectiveTime",
+    "/properties/HTTPS/CertInfoList/*/ExpireTime",
+    "/properties/HTTPS/CertCheck/CertInfoList/*/CertName",
+    "/properties/HTTPS/CertCheck/CertInfoList/*/EffectiveTime",
+    "/properties/HTTPS/CertCheck/CertInfoList/*/ExpireTime",
+    "/properties/OriginCertCheck/CertInfoList/*/CertName",
+    "/properties/OriginCertCheck/CertInfoList/*/EffectiveTime",
+    "/properties/OriginCertCheck/CertInfoList/*/ExpireTime"
   ],
   "required": [
     "Domain",
@@ -2734,7 +2707,14 @@
   ],
   "tagging": {
     "tagOnCreate": true,
+    "tagUpdatable": true,
     "taggable": true
   },
-  "typeName": "Volcengine::CDN::Domain"
+  "typeName": "Volcengine::CDN::Domain",
+  "writeOnlyProperties": [
+    "/properties/HTTPS/CertInfo/Certificate",
+    "/properties/HTTPS/CertInfoList/*/Certificate",
+    "/properties/HTTPS/CertCheck/CertInfoList/*/Certificate",
+    "/properties/OriginCertCheck/CertInfoList/*/Certificate"
+  ]
 }
