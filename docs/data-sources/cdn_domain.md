@@ -23,8 +23,8 @@ Data Source schema for Volcengine::CDN::Domain
 
 - `area_access_rule` (Attributes) Indicates the configuration module for the 'regional access control' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--area_access_rule))
 - `backup_origin` (Set of String) Indicates the backup origin server list configured for this domain. If no backup origin server is configured for this domain, the parameter value is null.
-- `browser_cache` (Attributes Set) Indicates the configuration module for the 'browser cache' feature. This feature is disabled by default. The parameter value is a list of rules, described as follows: Each list element is a cache rule configuration. You can create up to 50 rules. The order of elements in the list determines the priority of the corresponding rules. The rule at the top of the list has the highest priority. If you create multiple rules, pay attention to whether there are containment relationships between rules. If containment exists, rules with a broader scope should appear after those with a narrower scope. (see [below for nested schema](#nestedatt--browser_cache))
-- `cache` (Attributes Set) Represents the configuration module for the 'Cache Rule' feature. This feature is disabled by default, meaning no custom rules are created. The list can contain up to 50 rules. The order of rules in the list defines their priority, with the first rule having the highest priority. The filter in each rule specifies the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. (see [below for nested schema](#nestedatt--cache))
+- `browser_cache` (Attributes List) Indicates the configuration module for the 'browser cache' feature. This feature is disabled by default. The parameter value is a list of rules, described as follows: Each list element is a cache rule configuration. You can create up to 50 rules. The order of elements in the list determines the priority of the corresponding rules. The rule at the top of the list has the highest priority. If you create multiple rules, pay attention to whether there are containment relationships between rules. If containment exists, rules with a broader scope should appear after those with a narrower scope. (see [below for nested schema](#nestedatt--browser_cache))
+- `cache` (Attributes List) Represents the configuration module for the 'Cache Rule' feature. This feature is disabled by default, meaning no custom rules are created. The list can contain up to 50 rules. The order of rules in the list defines their priority, with the first rule having the highest priority. The filter in each rule specifies the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. (see [below for nested schema](#nestedatt--cache))
 - `cache_host` (Attributes) Specifies the configuration module for the 'shared cache' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--cache_host))
 - `cache_key` (Attributes List) Indicates the configuration module for the 'cache key' feature. This feature is disabled by default. The parameter value is a list of rules, described as follows: Each list element is a cache key rule configuration. You can create up to 50 rules. The order of elements in the list determines the priority of the corresponding rules. The rules in the list have the highest priority. If you create multiple rules, pay attention to whether there is any inclusion relationship between rules. If inclusion exists, rules with a broader scope should appear after those with a narrower scope. (see [below for nested schema](#nestedatt--cache_key))
 - `cache_shared` (String) Indicates the role of this domain in the 'shared cache' configuration. The parameter has the following values: target_host: indicates the 'target domain'. cache_shared_on: indicates the 'configured domain'. If this domain is not included in any 'shared cache' configuration, the parameter value is an empty string ('').
@@ -47,11 +47,11 @@ Data Source schema for Volcengine::CDN::Domain
 - `lock_status` (String) Indicates whether the configuration for this domain name can be changed. The parameter values are: on: Allowed. off: Not allowed.
 - `method_denied_rule` (Attributes) Represents the configuration module for the 'Disable HTTP Method' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--method_denied_rule))
 - `multi_range` (Attributes) Indicates the configuration module for the multi-range feature. This feature is disabled by default (see [below for nested schema](#nestedatt--multi_range))
-- `negative_cache` (Attributes Set) Indicates the configuration module for the 'status code cache' feature. This feature is disabled by default. The parameter value is a list, as explained below: Each list element is a cache rule configuration. You can create up to 50 rules. The order of elements in the list determines the priority of the corresponding rules. The first rule in the list has the highest priority. If you create multiple rules, pay attention to whether there is containment between rules. If containment exists, rules with a broader scope should appear after rules with a narrower scope. (see [below for nested schema](#nestedatt--negative_cache))
+- `negative_cache` (Attributes List) Indicates the configuration module for the 'status code cache' feature. This feature is disabled by default. The parameter value is a list, as explained below: Each list element is a cache rule configuration. You can create up to 50 rules. The order of elements in the list determines the priority of the corresponding rules. The first rule in the list has the highest priority. If you create multiple rules, pay attention to whether there is containment between rules. If containment exists, rules with a broader scope should appear after rules with a narrower scope. (see [below for nested schema](#nestedatt--negative_cache))
 - `offline_cache` (Attributes) Indicates the configuration module for the 'offline cache' feature. (see [below for nested schema](#nestedatt--offline_cache))
-- `origin` (Attributes Set) Indicates the basic origin configuration module. (see [below for nested schema](#nestedatt--origin))
+- `origin` (Attributes List) Indicates the basic origin configuration module. (see [below for nested schema](#nestedatt--origin))
 - `origin_access_rule` (Attributes) Indicates the configuration module for the 'Origin allowlist and blacklist' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--origin_access_rule))
-- `origin_arg` (Attributes Set) Represents the rule list for the 'Origin Parameters' configuration module. The list can contain up to 50 rules. Each rule includes a filter (Condition) and an action performed by the CDN (OriginArgAction). The order of rules in the list defines their priority. The first rule in the list has the highest priority. The filter in each rule defines the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. When a user request is received, the CDN matches the request against the rules in order of priority, from highest to lowest. If the request matches a rule, the CDN stops processing the remaining rules. You must add the following preset rule at the end of the rule list. You cannot modify the Condition in this rule, but you can change the configuration in OriginArgAction. (see [below for nested schema](#nestedatt--origin_arg))
+- `origin_arg` (Attributes List) Represents the rule list for the 'Origin Parameters' configuration module. The list can contain up to 50 rules. Each rule includes a filter (Condition) and an action performed by the CDN (OriginArgAction). The order of rules in the list defines their priority. The first rule in the list has the highest priority. The filter in each rule defines the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. When a user request is received, the CDN matches the request against the rules in order of priority, from highest to lowest. If the request matches a rule, the CDN stops processing the remaining rules. You must add the following preset rule at the end of the rule list. You cannot modify the Condition in this rule, but you can change the configuration in OriginArgAction. (see [below for nested schema](#nestedatt--origin_arg))
 - `origin_cert_check` (Attributes) Origin certificate validation (see [below for nested schema](#nestedatt--origin_cert_check))
 - `origin_host` (String) If there are multiple sites on the origin server, this parameter specifies the domain name accessed by the origin request. This parameter applies to all origin configurations, but has lower priority than the OriginHost parameter in the origin configuration. The default value of this parameter is the same as Domain. If the origin is an object storage bucket, you do not need to specify this parameter. Its default value is the same as the Address in the origin configuration.
 - `origin_i_pv_6` (String) Indicates the configuration for "IPv6 origin fetch." This parameter has the following values: ipv6_first: The content delivery network always tries to obtain the IPv6 address of the origin domain. If it cannot obtain the IPv6 address, the content delivery network then tries to obtain the IPv4 address of the origin domain. ipv4_first: The content delivery network always tries to obtain the IPv4 address of the origin domain. If it cannot obtain the IPv4 address, the content delivery network then tries to obtain the IPv6 address of the origin domain. followclient: The content delivery network tries to obtain the same type of IP address as the user's request. The default value for this parameter is followclient. Since some overseas origin fetch nodes do not support sending origin fetch requests to IPv6 addresses, this feature is only available for origin fetch nodes located in mainland China.
@@ -68,8 +68,8 @@ Data Source schema for Volcengine::CDN::Domain
 - `referer_access_rule` (Attributes) Indicates the configuration module for the "Referer Allowlist and Denylist" feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--referer_access_rule))
 - `remote_auth` (Attributes) Indicates the configuration module for the 'remote authentication' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--remote_auth))
 - `request_block_rule` (Attributes) Indicates the configuration module for the 'Custom Interception' feature. This feature is disabled by default (see [below for nested schema](#nestedatt--request_block_rule))
-- `request_header` (Attributes Set) Indicates the configuration module for the 'origin HTTP request header' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--request_header))
-- `response_header` (Attributes Set) Indicates the configuration module for the 'HTTP response header' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--response_header))
+- `request_header` (Attributes List) Indicates the configuration module for the 'origin HTTP request header' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--request_header))
+- `response_header` (Attributes List) Indicates the configuration module for the 'HTTP response header' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--response_header))
 - `rewrite_hls` (Attributes) Indicates the configuration module for the "Standard HLS Encryption Rewrite" feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--rewrite_hls))
 - `rule_engine` (Attributes) Indicates the configuration module for the 'Rule Engine' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--rule_engine))
 - `service_region` (String) Indicates the acceleration region for this accelerated domain name. The parameter values are: chinese_mainland: Chinese Mainland. global: Global. outside_chinese_mainland: Global (excluding Chinese Mainland).
@@ -117,7 +117,7 @@ Read-Only:
 
 Read-Only:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--browser_cache--condition--condition_rule))
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--browser_cache--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
 <a id="nestedatt--browser_cache--condition--condition_rule"></a>
@@ -158,7 +158,7 @@ Read-Only:
 
 Read-Only:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--cache--condition--condition_rule))
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--cache--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
 <a id="nestedatt--cache--condition--condition_rule"></a>
@@ -180,7 +180,7 @@ Read-Only:
 
 Read-Only:
 
-- `cache_host_rule` (Attributes Set) Indicates a set of shared cache HOST configurations. Currently, you can only create one configuration. When Switch is true, this parameter is required. (see [below for nested schema](#nestedatt--cache_host--cache_host_rule))
+- `cache_host_rule` (Attributes List) Indicates a set of shared cache HOST configurations. Currently, you can only create one configuration. When Switch is true, this parameter is required. (see [below for nested schema](#nestedatt--cache_host--cache_host_rule))
 - `switch` (Boolean) Indicates whether to enable this feature. This parameter has the following values: true: enables the feature; false: disables the feature. The default value is false.
 
 <a id="nestedatt--cache_host--cache_host_rule"></a>
@@ -204,7 +204,7 @@ Read-Only:
 
 Read-Only:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--cache_host--cache_host_rule--condition--condition_rule))
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--cache_host--cache_host_rule--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
 <a id="nestedatt--cache_host--cache_host_rule--condition--condition_rule"></a>
@@ -235,7 +235,7 @@ Read-Only:
 
 Read-Only:
 
-- `cache_key_components` (Attributes Set) Indicates a list of operation configurations. Currently, you can only set one operation configuration. (see [below for nested schema](#nestedatt--cache_key--cache_key_action--cache_key_components))
+- `cache_key_components` (Attributes List) Indicates a list of operation configurations. Currently, you can only set one operation configuration. (see [below for nested schema](#nestedatt--cache_key--cache_key_action--cache_key_components))
 
 <a id="nestedatt--cache_key--cache_key_action--cache_key_components"></a>
 ### Nested Schema for `cache_key.cache_key_action.cache_key_components`
@@ -254,7 +254,7 @@ Read-Only:
 
 Read-Only:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--cache_key--condition--condition_rule))
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--cache_key--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
 <a id="nestedatt--cache_key--condition--condition_rule"></a>
@@ -276,7 +276,7 @@ Read-Only:
 
 Read-Only:
 
-- `compression_rules` (Attributes Set) Indicates a set of smart compression configuration rules. This parameter is required when Switch is true. (see [below for nested schema](#nestedatt--compression--compression_rules))
+- `compression_rules` (Attributes List) Indicates a set of smart compression configuration rules. This parameter is required when Switch is true. (see [below for nested schema](#nestedatt--compression--compression_rules))
 - `switch` (Boolean) Smart compression configuration switch. This parameter has the following values: true: enables smart compression. false: disables smart compression.
 
 <a id="nestedatt--compression--compression_rules"></a>
@@ -304,7 +304,7 @@ Read-Only:
 
 Read-Only:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--compression--compression_rules--condition--condition_rule))
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--compression--compression_rules--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
 <a id="nestedatt--compression--compression_rules--condition--condition_rule"></a>
@@ -327,7 +327,7 @@ Read-Only:
 
 Read-Only:
 
-- `origin_rules` (Attributes Set) Indicates a list of rules. Each rule in the list defines a filter and the action the content delivery network performs on requests that meet the filter criteria.
+- `origin_rules` (Attributes List) Indicates a list of rules. Each rule in the list defines a filter and the action the content delivery network performs on requests that meet the filter criteria.
   
   The list can contain up to 50 rules. (see [below for nested schema](#nestedatt--conditional_origin--origin_rules))
 - `switch` (Boolean) Indicates whether this feature is enabled. The parameter has the following values: true: enables the feature. false: disables the feature. The default value is false.
@@ -345,7 +345,7 @@ Read-Only:
 
 Read-Only:
 
-- `origin_lines` (Attributes Set) Indicates a list of origin configurations. Currently, the list can contain only one origin configuration. (see [below for nested schema](#nestedatt--conditional_origin--origin_rules--actions--origin_lines))
+- `origin_lines` (Attributes List) Indicates a list of origin configurations. Currently, the list can contain only one origin configuration. (see [below for nested schema](#nestedatt--conditional_origin--origin_rules--actions--origin_lines))
 
 <a id="nestedatt--conditional_origin--origin_rules--actions--origin_lines"></a>
 ### Nested Schema for `conditional_origin.origin_rules.actions.origin_lines`
@@ -365,7 +365,7 @@ Read-Only:
 
 Read-Only:
 
-- `condition_groups` (Attributes Set) ConditionGroups (see [below for nested schema](#nestedatt--conditional_origin--origin_rules--condition--condition_groups))
+- `condition_groups` (Attributes List) ConditionGroups (see [below for nested schema](#nestedatt--conditional_origin--origin_rules--condition--condition_groups))
 - `connective` (String) Specifies the relationship between these condition groups. This parameter has the following values: or: Indicates an 'or' relationship. In this case, if any condition group is met, the user request matches the rule. and: Indicates an 'and' relationship. In this case, all condition groups must be met for the user request to match the rule. The default value is or.
 - `is_group` (Boolean) Indicates whether each filter condition is a condition group. The value of this parameter is always true, meaning each filter condition is a condition group. Currently, each condition group can only contain one filter condition.
 
@@ -395,7 +395,7 @@ Read-Only:
 
 Read-Only:
 
-- `error_page_rule` (Attributes Set) Indicates a set of configuration rules. You can add up to 50 rules. (see [below for nested schema](#nestedatt--custom_error_page--error_page_rule))
+- `error_page_rule` (Attributes List) Indicates a set of configuration rules. You can add up to 50 rules. (see [below for nested schema](#nestedatt--custom_error_page--error_page_rule))
 - `switch` (Boolean) Indicates whether this feature is enabled. The parameter values are: true: Enabled. false: Disabled. The default value is false.
 
 <a id="nestedatt--custom_error_page--error_page_rule"></a>
@@ -423,7 +423,7 @@ Read-Only:
 
 Read-Only:
 
-- `customize_instances` (Attributes Set) Describes a rule list. Each rule in the list defines a Denylist or Allowlist configuration. The list can contain up to 10 rules. (see [below for nested schema](#nestedatt--customize_access_rule--customize_instances))
+- `customize_instances` (Attributes List) Describes a rule list. Each rule in the list defines a Denylist or Allowlist configuration. The list can contain up to 10 rules. (see [below for nested schema](#nestedatt--customize_access_rule--customize_instances))
 - `switch` (Boolean) Indicates whether this feature is enabled. This parameter has the following options: true: Enable this feature. false: Disable this feature. The default value for this parameter is false.
 
 <a id="nestedatt--customize_access_rule--customize_instances"></a>
@@ -457,7 +457,7 @@ Read-Only:
 
 Read-Only:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--customize_access_rule--customize_instances--customize_rule--condition--condition_rule))
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--customize_access_rule--customize_instances--customize_rule--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
 <a id="nestedatt--customize_access_rule--customize_instances--customize_rule--condition--condition_rule"></a>
@@ -490,7 +490,7 @@ Read-Only:
 
 Read-Only:
 
-- `download_speed_limit_rules` (Attributes Set) Indicates the rule for download rate limiting. This parameter is required when Switch is true. (see [below for nested schema](#nestedatt--download_speed_limit--download_speed_limit_rules))
+- `download_speed_limit_rules` (Attributes List) Indicates the rule for download rate limiting. This parameter is required when Switch is true. (see [below for nested schema](#nestedatt--download_speed_limit--download_speed_limit_rules))
 - `switch` (Boolean) Indicates whether this feature is enabled. The parameter has the following values: true: enables the feature. false: disables the feature. The default value is false.
 
 <a id="nestedatt--download_speed_limit--download_speed_limit_rules"></a>
@@ -506,7 +506,7 @@ Read-Only:
 
 Read-Only:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--download_speed_limit--download_speed_limit_rules--condition--condition_rule))
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--download_speed_limit--download_speed_limit_rules--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
 <a id="nestedatt--download_speed_limit--download_speed_limit_rules--condition--condition_rule"></a>
@@ -560,7 +560,7 @@ Read-Only:
 
 - `cert_check` (Attributes) Indicates the configuration module for the 'mutual authentication' feature. To configure 'mutual authentication'. (see [below for nested schema](#nestedatt--https--cert_check))
 - `cert_info` (Attributes) Indicates the single certificate to be associated with the acceleration domain name. (see [below for nested schema](#nestedatt--https--cert_info))
-- `cert_info_list` (Attributes Set) Indicates the dual certificate to be associated with the acceleration domain name. (see [below for nested schema](#nestedatt--https--cert_info_list))
+- `cert_info_list` (Attributes List) Indicates the dual certificate to be associated with the acceleration domain name. (see [below for nested schema](#nestedatt--https--cert_info_list))
 - `disable_http` (Boolean) Indicates whether to allow requests where the URL scheme is HTTP. The parameter values are: true: allows requests with HTTP scheme. false: does not allow requests with HTTP scheme. The default value is false.
 - `forced_redirect` (Attributes) Indicates the configuration module for the 'HTTP Forced Redirect to HTTPS' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--https--forced_redirect))
 - `hsts` (Attributes) Indicates the configuration module for the HSTS feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--https--hsts))
@@ -574,7 +574,7 @@ Read-Only:
 
 Read-Only:
 
-- `cert_info_list` (Attributes Set) Specifies a list of CA certificates to associate with the accelerated domain name. The list can contain up to two CA certificates. These CA certificates can be already hosted on the content delivery network or pending upload. The encryption algorithm for CA certificates can be RSA, ECC, or SM2. If a CA certificate is hosted on the content delivery network, you need to specify its ID in CertId. If the certificate is pending upload, you need to specify the Certificate structure and define the certificate within it. After you upload the certificate, it will be hosted on the content delivery network. (see [below for nested schema](#nestedatt--https--cert_check--cert_info_list))
+- `cert_info_list` (Attributes List) Specifies a list of CA certificates to associate with the accelerated domain name. The list can contain up to two CA certificates. These CA certificates can be already hosted on the content delivery network or pending upload. The encryption algorithm for CA certificates can be RSA, ECC, or SM2. If a CA certificate is hosted on the content delivery network, you need to specify its ID in CertId. If the certificate is pending upload, you need to specify the Certificate structure and define the certificate within it. After you upload the certificate, it will be hosted on the content delivery network. (see [below for nested schema](#nestedatt--https--cert_check--cert_info_list))
 - `switch` (Boolean) Indicates whether to enable this feature. This parameter has the following values: true: enables the feature; false: disables the feature. The default value is false.
 
 <a id="nestedatt--https--cert_check--cert_info_list"></a>
@@ -736,7 +736,7 @@ Read-Only:
 
 Read-Only:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--negative_cache--condition--condition_rule))
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--negative_cache--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
 <a id="nestedatt--negative_cache--condition--condition_rule"></a>
@@ -787,7 +787,7 @@ Read-Only:
 
 Read-Only:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--origin--condition--condition_rule))
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--origin--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
 <a id="nestedatt--origin--condition--condition_rule"></a>
@@ -808,7 +808,7 @@ Read-Only:
 
 Read-Only:
 
-- `origin_lines` (Attributes Set) Indicates a list of origin configurations. Each configuration can include one or more origins. (see [below for nested schema](#nestedatt--origin--origin_action--origin_lines))
+- `origin_lines` (Attributes List) Indicates a list of origin configurations. Each configuration can include one or more origins. (see [below for nested schema](#nestedatt--origin--origin_action--origin_lines))
 
 <a id="nestedatt--origin--origin_action--origin_lines"></a>
 ### Nested Schema for `origin.origin_action.origin_lines`
@@ -877,7 +877,7 @@ Read-Only:
 
 Read-Only:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--origin_arg--condition--condition_rule))
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--origin_arg--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
 <a id="nestedatt--origin_arg--condition--condition_rule"></a>
@@ -898,7 +898,7 @@ Read-Only:
 
 Read-Only:
 
-- `origin_arg_components` (Attributes Set) Indicates a list of operations. These operations define how the CDN sets query parameters in origin requests. Currently, only one operation can be included in the list. (see [below for nested schema](#nestedatt--origin_arg--origin_arg_action--origin_arg_components))
+- `origin_arg_components` (Attributes List) Indicates a list of operations. These operations define how the CDN sets query parameters in origin requests. Currently, only one operation can be included in the list. (see [below for nested schema](#nestedatt--origin_arg--origin_arg_action--origin_arg_components))
 
 <a id="nestedatt--origin_arg--origin_arg_action--origin_arg_components"></a>
 ### Nested Schema for `origin_arg.origin_arg_action.origin_arg_components`
@@ -917,7 +917,7 @@ Read-Only:
 
 Read-Only:
 
-- `cert_info_list` (Attributes Set) Indicates the list of certificates used for origin certificate validation. The list can contain up to 20 certificates. (see [below for nested schema](#nestedatt--origin_cert_check--cert_info_list))
+- `cert_info_list` (Attributes List) Indicates the list of certificates used for origin certificate validation. The list can contain up to 20 certificates. (see [below for nested schema](#nestedatt--origin_cert_check--cert_info_list))
 - `switch` (Boolean) Switch
 
 <a id="nestedatt--origin_cert_check--cert_info_list"></a>
@@ -962,7 +962,7 @@ Read-Only:
 
 Read-Only:
 
-- `origin_rewrite_rule` (Attributes Set) Represents a list of rules. This parameter is required when Switch is true. The list can contain up to 50 rules. The order of rules in the list defines their priority, with the first rule having the highest priority. The SourcePath in each rule specifies the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. When a user request is received, the CDN matches the request against the rules in order of priority, from highest to lowest. If the request matches a rule, the CDN stops processing the remaining rules. (see [below for nested schema](#nestedatt--origin_rewrite--origin_rewrite_rule))
+- `origin_rewrite_rule` (Attributes List) Represents a list of rules. This parameter is required when Switch is true. The list can contain up to 50 rules. The order of rules in the list defines their priority, with the first rule having the highest priority. The SourcePath in each rule specifies the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. When a user request is received, the CDN matches the request against the rules in order of priority, from highest to lowest. If the request matches a rule, the CDN stops processing the remaining rules. (see [below for nested schema](#nestedatt--origin_rewrite--origin_rewrite_rule))
 - `switch` (Boolean) Indicates whether to enable this module. The parameter has the following values: true: enables the module. false: disables the module. The default value is false.
 
 <a id="nestedatt--origin_rewrite--origin_rewrite_rule"></a>
@@ -978,7 +978,7 @@ Read-Only:
 
 Read-Only:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--origin_rewrite--origin_rewrite_rule--condition--condition_rule))
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--origin_rewrite--origin_rewrite_rule--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
 <a id="nestedatt--origin_rewrite--origin_rewrite_rule--condition--condition_rule"></a>
@@ -1037,7 +1037,7 @@ Read-Only:
 
 Read-Only:
 
-- `redirection_rule` (Attributes Set) Indicates a list of URL redirect rewrite rules. When Switch is true, this parameter is required. The list can contain up to 50 rules. (see [below for nested schema](#nestedatt--redirection_rewrite--redirection_rule))
+- `redirection_rule` (Attributes List) Indicates a list of URL redirect rewrite rules. When Switch is true, this parameter is required. The list can contain up to 50 rules. (see [below for nested schema](#nestedatt--redirection_rewrite--redirection_rule))
 - `switch` (Boolean) Indicates whether this configuration is enabled. This parameter has the following values: true: enables URL redirect rewrite. false: disables URL redirect rewrite.
 
 <a id="nestedatt--redirection_rewrite--redirection_rule"></a>
@@ -1124,7 +1124,7 @@ Read-Only:
 
 Read-Only:
 
-- `remote_auth_rules` (Attributes Set) Specifies the list of remote authentication configuration rules. When Switch is true, this parameter is required. You can add only one configuration rule. (see [below for nested schema](#nestedatt--remote_auth--remote_auth_rules))
+- `remote_auth_rules` (Attributes List) Specifies the list of remote authentication configuration rules. When Switch is true, this parameter is required. You can add only one configuration rule. (see [below for nested schema](#nestedatt--remote_auth--remote_auth_rules))
 - `switch` (Boolean) Indicates whether this feature is enabled. The parameter values are as follows: true: enables the feature. false: disables the feature.
 
 <a id="nestedatt--remote_auth--remote_auth_rules"></a>
@@ -1140,7 +1140,7 @@ Read-Only:
 
 Read-Only:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--remote_auth--remote_auth_rules--condition--condition_rule))
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--remote_auth--remote_auth_rules--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
 <a id="nestedatt--remote_auth--remote_auth_rules--condition--condition_rule"></a>
@@ -1233,7 +1233,7 @@ Read-Only:
 Read-Only:
 
 - `query_string_components` (Attributes) Indicates the strategy for setting authentication request parameters. (see [below for nested schema](#nestedatt--remote_auth--remote_auth_rules--remote_auth_rule_action--query_string_rules--query_string_components))
-- `query_string_instances` (Attributes Set) Indicates additional parameter settings in the authentication request. You can set up to 50 parameters. (see [below for nested schema](#nestedatt--remote_auth--remote_auth_rules--remote_auth_rule_action--query_string_rules--query_string_instances))
+- `query_string_instances` (Attributes List) Indicates additional parameter settings in the authentication request. You can set up to 50 parameters. (see [below for nested schema](#nestedatt--remote_auth--remote_auth_rules--remote_auth_rule_action--query_string_rules--query_string_instances))
 
 <a id="nestedatt--remote_auth--remote_auth_rules--remote_auth_rule_action--query_string_rules--query_string_components"></a>
 ### Nested Schema for `remote_auth.remote_auth_rules.remote_auth_rule_action.query_string_rules.query_string_components`
@@ -1262,7 +1262,7 @@ Read-Only:
 Read-Only:
 
 - `request_header_components` (Attributes) Indicates the configuration policy for authentication request headers. (see [below for nested schema](#nestedatt--remote_auth--remote_auth_rules--remote_auth_rule_action--request_header_rules--request_header_components))
-- `request_header_instances` (Attributes Set) Specifies a set of authentication request header settings Note that when the content delivery network initiates an authentication request, the following headers may already be included in the request: X-Forwarded-Protocol, X-Forwarded-Proto, X-Client-Scheme: all three headers indicate the protocol used by the user request and are equivalent X-Real-IP: indicates the user's real IP address This header value is not affected by proxy servers X-Forwarded-For: indicates the user's IP address If the user's request passes through a proxy server, this header value becomes the proxy server's IP address It is not recommended to configure these headers in this parameter If you set these headers, their original values will be overwritten (see [below for nested schema](#nestedatt--remote_auth--remote_auth_rules--remote_auth_rule_action--request_header_rules--request_header_instances))
+- `request_header_instances` (Attributes List) Specifies a set of authentication request header settings Note that when the content delivery network initiates an authentication request, the following headers may already be included in the request: X-Forwarded-Protocol, X-Forwarded-Proto, X-Client-Scheme: all three headers indicate the protocol used by the user request and are equivalent X-Real-IP: indicates the user's real IP address This header value is not affected by proxy servers X-Forwarded-For: indicates the user's IP address If the user's request passes through a proxy server, this header value becomes the proxy server's IP address It is not recommended to configure these headers in this parameter If you set these headers, their original values will be overwritten (see [below for nested schema](#nestedatt--remote_auth--remote_auth_rules--remote_auth_rule_action--request_header_rules--request_header_instances))
 - `request_host` (String) Indicates the value of the HOST header in authentication requests. The default value for this parameter is default, meaning the HOST header matches your acceleration domain name.
 
 <a id="nestedatt--remote_auth--remote_auth_rules--remote_auth_rule_action--request_header_rules--request_header_components"></a>
@@ -1294,7 +1294,7 @@ Read-Only:
 
 Read-Only:
 
-- `block_rule` (Attributes Set) Represents a list of interception rules. The list can contain up to 10 rules. When Switch is true, this parameter is required. (see [below for nested schema](#nestedatt--request_block_rule--block_rule))
+- `block_rule` (Attributes List) Represents a list of interception rules. The list can contain up to 10 rules. When Switch is true, this parameter is required. (see [below for nested schema](#nestedatt--request_block_rule--block_rule))
 - `switch` (Boolean) Indicates the configuration switch for this module. This parameter has the following values: true: enables the module. false: disables the module. The default value is false.
 
 <a id="nestedatt--request_block_rule--block_rule"></a>
@@ -1322,7 +1322,7 @@ Read-Only:
 
 Read-Only:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--request_block_rule--block_rule--condition--condition_rule))
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--request_block_rule--block_rule--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
 <a id="nestedatt--request_block_rule--block_rule--condition--condition_rule"></a>
@@ -1353,7 +1353,7 @@ Read-Only:
 
 Read-Only:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--request_header--condition--condition_rule))
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--request_header--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
 <a id="nestedatt--request_header--condition--condition_rule"></a>
@@ -1374,7 +1374,7 @@ Read-Only:
 
 Read-Only:
 
-- `request_header_instances` (Attributes Set) Indicates a list of configuration rules for request headers. Each rule includes settings for header-related operations. You can add up to 50 rules. (see [below for nested schema](#nestedatt--request_header--request_header_action--request_header_instances))
+- `request_header_instances` (Attributes List) Indicates a list of configuration rules for request headers. Each rule includes settings for header-related operations. You can add up to 50 rules. (see [below for nested schema](#nestedatt--request_header--request_header_action--request_header_instances))
 
 <a id="nestedatt--request_header--request_header_action--request_header_instances"></a>
 ### Nested Schema for `request_header.request_header_action.request_header_instances`
@@ -1402,7 +1402,7 @@ Read-Only:
 
 Read-Only:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--response_header--condition--condition_rule))
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--response_header--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
 <a id="nestedatt--response_header--condition--condition_rule"></a>
@@ -1423,7 +1423,7 @@ Read-Only:
 
 Read-Only:
 
-- `response_header_instances` (Attributes Set) Specifies a list of configuration rules for response headers Each rule includes settings for header-related operations You can add up to 50 rules (see [below for nested schema](#nestedatt--response_header--response_header_action--response_header_instances))
+- `response_header_instances` (Attributes List) Specifies a list of configuration rules for response headers Each rule includes settings for header-related operations You can add up to 50 rules (see [below for nested schema](#nestedatt--response_header--response_header_action--response_header_instances))
 
 <a id="nestedatt--response_header--response_header_action--response_header_instances"></a>
 ### Nested Schema for `response_header.response_header_action.response_header_instances`
@@ -1474,7 +1474,7 @@ Read-Only:
 
 Read-Only:
 
-- `signed_url_auth_rules` (Attributes Set) Represents the configuration module for the 'URL authentication' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--signed_url_auth--signed_url_auth_rules))
+- `signed_url_auth_rules` (Attributes List) Represents the configuration module for the 'URL authentication' feature. This feature is disabled by default. (see [below for nested schema](#nestedatt--signed_url_auth--signed_url_auth_rules))
 - `switch` (Boolean) Indicates whether to enable this feature. This parameter has the following values: true: Enables this feature. false: Disables this feature.
 
 <a id="nestedatt--signed_url_auth--signed_url_auth_rules"></a>
@@ -1490,7 +1490,7 @@ Read-Only:
 
 Read-Only:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--signed_url_auth--signed_url_auth_rules--condition--condition_rule))
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--signed_url_auth--signed_url_auth_rules--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
 <a id="nestedatt--signed_url_auth--signed_url_auth_rules--condition--condition_rule"></a>
@@ -1530,7 +1530,7 @@ Read-Only:
 
 Read-Only:
 
-- `custom_variable_instances` (Attributes Set) Indicates a variable list (see [below for nested schema](#nestedatt--signed_url_auth--signed_url_auth_rules--signed_url_auth_action--custom_variable_rules--custom_variable_instances))
+- `custom_variable_instances` (Attributes List) Indicates a variable list (see [below for nested schema](#nestedatt--signed_url_auth--signed_url_auth_rules--signed_url_auth_action--custom_variable_rules--custom_variable_instances))
 
 <a id="nestedatt--signed_url_auth--signed_url_auth_rules--signed_url_auth_action--custom_variable_rules--custom_variable_instances"></a>
 ### Nested Schema for `signed_url_auth.signed_url_auth_rules.signed_url_auth_action.custom_variable_rules.custom_variable_instances`
@@ -1570,7 +1570,7 @@ Read-Only:
 Read-Only:
 
 - `switch` (Boolean) Specify whether to enable origin timeout configuration. This parameter has the following values: true: enables origin timeout configuration. false: disables origin timeout configuration. In this case, the system default timeout values are used for TCP and HTTP requests, which are 2 seconds and 60 seconds respectively.
-- `timeout_rules` (Attributes Set) Represents a set of timeout configurations. Currently, you can specify only one configuration. This parameter is required when Switch is true. (see [below for nested schema](#nestedatt--timeout--timeout_rules))
+- `timeout_rules` (Attributes List) Represents a set of timeout configurations. Currently, you can specify only one configuration. This parameter is required when Switch is true. (see [below for nested schema](#nestedatt--timeout--timeout_rules))
 
 <a id="nestedatt--timeout--timeout_rules"></a>
 ### Nested Schema for `timeout.timeout_rules`
@@ -1585,7 +1585,7 @@ Read-Only:
 
 Read-Only:
 
-- `condition_rule` (Attributes Set) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--timeout--timeout_rules--condition--condition_rule))
+- `condition_rule` (Attributes List) Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules. (see [below for nested schema](#nestedatt--timeout--timeout_rules--condition--condition_rule))
 - `connective` (String) Represents the logical relationship between multiple ConditionRule entries. This parameter has the following values: AND: indicates the logical relationship is 'AND'. OR: indicates the logical relationship is 'OR'. The default value is OR.
 
 <a id="nestedatt--timeout--timeout_rules--condition--condition_rule"></a>

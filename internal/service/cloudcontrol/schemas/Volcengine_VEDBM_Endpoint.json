@@ -117,6 +117,7 @@
     },
     "EndpointId": {
       "description": "ID of the created connection terminal",
+      "semantic": "resourceId",
       "type": "string"
     },
     "EndpointName": {
@@ -130,7 +131,6 @@
     },
     "InstanceId": {
       "description": "Instance ID",
-      "semantic": "resourceId",
       "type": "string"
     },
     "MasterAcceptReadRequests": {

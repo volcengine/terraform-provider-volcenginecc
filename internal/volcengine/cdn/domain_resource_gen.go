@@ -96,7 +96,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: BackupOrigin
@@ -124,7 +123,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//
 		//	{
 		//	  "description": "Indicates the configuration module for the 'browser cache' feature. This feature is disabled by default. The parameter value is a list of rules, described as follows: Each list element is a cache rule configuration. You can create up to 50 rules. The order of elements in the list determines the priority of the corresponding rules. The rule at the top of the list has the highest priority. If you create multiple rules, pay attention to whether there are containment relationships between rules. If containment exists, rules with a broader scope should appear after those with a narrower scope.",
-		//	  "insertionOrder": false,
+		//	  "insertionOrder": true,
 		//	  "items": {
 		//	    "description": "Indicates the conditions under which the 'browser cache' feature takes effect, consisting of a set of rules.",
 		//	    "properties": {
@@ -156,7 +155,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	        "properties": {
 		//	          "ConditionRule": {
 		//	            "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	              "properties": {
@@ -199,7 +198,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "type": "array",
 		//	  "uniqueItems": true
 		//	}
-		"browser_cache": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+		"browser_cache": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 					// Property: CacheAction
@@ -253,7 +252,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ConditionRule
-							"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Name
@@ -306,8 +305,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 								Description: "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 								Optional:    true,
 								Computed:    true,
-								PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-									setplanmodifier.UseNonNullStateForUnknown(),
+								Validators: []validator.List{ /*START VALIDATORS*/
+									listvalidator.UniqueValues(),
+								}, /*END VALIDATORS*/
+								PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+									listplanmodifier.UseNonNullStateForUnknown(),
 								}, /*END PLAN MODIFIERS*/
 							}, /*END ATTRIBUTE*/
 							// Property: Connective
@@ -332,9 +334,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Description: "Indicates the configuration module for the 'browser cache' feature. This feature is disabled by default. The parameter value is a list of rules, described as follows: Each list element is a cache rule configuration. You can create up to 50 rules. The order of elements in the list determines the priority of the corresponding rules. The rule at the top of the list has the highest priority. If you create multiple rules, pay attention to whether there are containment relationships between rules. If containment exists, rules with a broader scope should appear after those with a narrower scope.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 			Optional:    true,
 			Computed:    true,
-			PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-				setplanmodifier.UseStateForUnknown(),
-				setplanmodifier.RequiresReplaceIfConfigured(),
+			Validators: []validator.List{ /*START VALIDATORS*/
+				listvalidator.UniqueValues(),
+			}, /*END VALIDATORS*/
+			PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+				listplanmodifier.UseStateForUnknown(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: Cache
@@ -342,7 +346,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//
 		//	{
 		//	  "description": "Represents the configuration module for the 'Cache Rule' feature. This feature is disabled by default, meaning no custom rules are created. The list can contain up to 50 rules. The order of rules in the list defines their priority, with the first rule having the highest priority. The filter in each rule specifies the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope.",
-		//	  "insertionOrder": false,
+		//	  "insertionOrder": true,
 		//	  "items": {
 		//	    "description": "Indicates the configuration module for the \"Cache Rules\" feature. This feature is disabled by default, meaning no custom rules are created.",
 		//	    "properties": {
@@ -374,7 +378,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	        "properties": {
 		//	          "ConditionRule": {
 		//	            "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	              "properties": {
@@ -417,7 +421,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "type": "array",
 		//	  "uniqueItems": true
 		//	}
-		"cache": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+		"cache": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 					// Property: CacheAction
@@ -471,7 +475,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ConditionRule
-							"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Name
@@ -524,8 +528,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 								Description: "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 								Optional:    true,
 								Computed:    true,
-								PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-									setplanmodifier.UseNonNullStateForUnknown(),
+								Validators: []validator.List{ /*START VALIDATORS*/
+									listvalidator.UniqueValues(),
+								}, /*END VALIDATORS*/
+								PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+									listplanmodifier.UseNonNullStateForUnknown(),
 								}, /*END PLAN MODIFIERS*/
 							}, /*END ATTRIBUTE*/
 							// Property: Connective
@@ -550,9 +557,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Description: "Represents the configuration module for the 'Cache Rule' feature. This feature is disabled by default, meaning no custom rules are created. The list can contain up to 50 rules. The order of rules in the list defines their priority, with the first rule having the highest priority. The filter in each rule specifies the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 			Optional:    true,
 			Computed:    true,
-			PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-				setplanmodifier.UseStateForUnknown(),
-				setplanmodifier.RequiresReplaceIfConfigured(),
+			Validators: []validator.List{ /*START VALIDATORS*/
+				listvalidator.UniqueValues(),
+			}, /*END VALIDATORS*/
+			PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+				listplanmodifier.UseStateForUnknown(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: CacheHost
@@ -563,7 +572,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "properties": {
 		//	    "CacheHostRule": {
 		//	      "description": "Indicates a set of shared cache HOST configurations. Currently, you can only create one configuration. When Switch is true, this parameter is required.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates the specific configuration for caching HOST.",
 		//	        "properties": {
@@ -582,7 +591,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	            "properties": {
 		//	              "ConditionRule": {
 		//	                "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	                  "properties": {
@@ -635,7 +644,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		"cache_host": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: CacheHostRule
-				"cache_host_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"cache_host_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: CacheHostAction
@@ -662,7 +671,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 							"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: ConditionRule
-									"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Name
@@ -715,8 +724,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 										Description: "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 										Optional:    true,
 										Computed:    true,
-										PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-											setplanmodifier.UseNonNullStateForUnknown(),
+										Validators: []validator.List{ /*START VALIDATORS*/
+											listvalidator.UniqueValues(),
+										}, /*END VALIDATORS*/
+										PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+											listplanmodifier.UseNonNullStateForUnknown(),
 										}, /*END PLAN MODIFIERS*/
 									}, /*END ATTRIBUTE*/
 									// Property: Connective
@@ -741,8 +753,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					Description: "Indicates a set of shared cache HOST configurations. Currently, you can only create one configuration. When Switch is true, this parameter is required.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 					Optional:    true,
 					Computed:    true,
-					PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-						setplanmodifier.UseNonNullStateForUnknown(),
+					Validators: []validator.List{ /*START VALIDATORS*/
+						listvalidator.UniqueValues(),
+					}, /*END VALIDATORS*/
+					PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+						listplanmodifier.UseNonNullStateForUnknown(),
 					}, /*END PLAN MODIFIERS*/
 				}, /*END ATTRIBUTE*/
 				// Property: Switch
@@ -760,7 +775,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: CacheKey
@@ -777,7 +791,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	        "properties": {
 		//	          "CacheKeyComponents": {
 		//	            "description": "Indicates a list of operation configurations. Currently, you can only set one operation configuration.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a list of operation configurations. Currently, you can set only one operation configuration.",
 		//	              "properties": {
@@ -811,7 +825,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	        "properties": {
 		//	          "ConditionRule": {
 		//	            "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	              "properties": {
@@ -861,7 +875,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					"cache_key_action": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: CacheKeyComponents
-							"cache_key_components": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"cache_key_components": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Action
@@ -905,8 +919,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 								Description: "Indicates a list of operation configurations. Currently, you can only set one operation configuration.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 								Optional:    true,
 								Computed:    true,
-								PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-									setplanmodifier.UseNonNullStateForUnknown(),
+								Validators: []validator.List{ /*START VALIDATORS*/
+									listvalidator.UniqueValues(),
+								}, /*END VALIDATORS*/
+								PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+									listplanmodifier.UseNonNullStateForUnknown(),
 								}, /*END PLAN MODIFIERS*/
 							}, /*END ATTRIBUTE*/
 						}, /*END SCHEMA*/
@@ -921,7 +938,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ConditionRule
-							"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Name
@@ -974,8 +991,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 								Description: "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 								Optional:    true,
 								Computed:    true,
-								PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-									setplanmodifier.UseNonNullStateForUnknown(),
+								Validators: []validator.List{ /*START VALIDATORS*/
+									listvalidator.UniqueValues(),
+								}, /*END VALIDATORS*/
+								PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+									listplanmodifier.UseNonNullStateForUnknown(),
 								}, /*END PLAN MODIFIERS*/
 							}, /*END ATTRIBUTE*/
 							// Property: Connective
@@ -1005,7 +1025,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			}, /*END VALIDATORS*/
 			PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
 				listplanmodifier.UseStateForUnknown(),
-				listplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: CacheShared
@@ -1058,7 +1077,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "properties": {
 		//	    "CompressionRules": {
 		//	      "description": "Indicates a set of smart compression configuration rules. This parameter is required when Switch is true.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates a set of smart compression configuration rules. This parameter is required when Switch is true.",
 		//	        "properties": {
@@ -1100,7 +1119,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	            "properties": {
 		//	              "ConditionRule": {
 		//	                "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	                  "properties": {
@@ -1153,7 +1172,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		"compression": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: CompressionRules
-				"compression_rules": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"compression_rules": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: CompressionAction
@@ -1217,7 +1236,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 							"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: ConditionRule
-									"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Name
@@ -1270,8 +1289,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 										Description: "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 										Optional:    true,
 										Computed:    true,
-										PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-											setplanmodifier.UseNonNullStateForUnknown(),
+										Validators: []validator.List{ /*START VALIDATORS*/
+											listvalidator.UniqueValues(),
+										}, /*END VALIDATORS*/
+										PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+											listplanmodifier.UseNonNullStateForUnknown(),
 										}, /*END PLAN MODIFIERS*/
 									}, /*END ATTRIBUTE*/
 									// Property: Connective
@@ -1296,8 +1318,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					Description: "Indicates a set of smart compression configuration rules. This parameter is required when Switch is true.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 					Optional:    true,
 					Computed:    true,
-					PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-						setplanmodifier.UseNonNullStateForUnknown(),
+					Validators: []validator.List{ /*START VALIDATORS*/
+						listvalidator.UniqueValues(),
+					}, /*END VALIDATORS*/
+					PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+						listplanmodifier.UseNonNullStateForUnknown(),
 					}, /*END PLAN MODIFIERS*/
 				}, /*END ATTRIBUTE*/
 				// Property: Switch
@@ -1315,7 +1340,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: ConditionalOrigin
@@ -1326,7 +1350,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "properties": {
 		//	    "OriginRules": {
 		//	      "description": "Indicates a list of rules. Each rule in the list defines a filter and the action the content delivery network performs on requests that meet the filter criteria.\n\nThe list can contain up to 50 rules.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates a rule. Each rule defines a filter and the action the content delivery network takes for requests that meet the filter criteria.",
 		//	        "properties": {
@@ -1335,7 +1359,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	            "properties": {
 		//	              "OriginLines": {
 		//	                "description": "Indicates a list of origin configurations. Currently, the list can contain only one origin configuration.",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "Indicates an origin configuration.",
 		//	                  "properties": {
@@ -1373,7 +1397,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	            "properties": {
 		//	              "ConditionGroups": {
 		//	                "description": "ConditionGroups",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "ConditionGroups",
 		//	                  "properties": {
@@ -1433,14 +1457,14 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		"conditional_origin": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: OriginRules
-				"origin_rules": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"origin_rules": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: Actions
 							"actions": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: OriginLines
-									"origin_lines": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"origin_lines": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Address
@@ -1493,8 +1517,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 										Description: "Indicates a list of origin configurations. Currently, the list can contain only one origin configuration.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 										Optional:    true,
 										Computed:    true,
-										PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-											setplanmodifier.UseNonNullStateForUnknown(),
+										Validators: []validator.List{ /*START VALIDATORS*/
+											listvalidator.UniqueValues(),
+										}, /*END VALIDATORS*/
+										PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+											listplanmodifier.UseNonNullStateForUnknown(),
 										}, /*END PLAN MODIFIERS*/
 									}, /*END ATTRIBUTE*/
 								}, /*END SCHEMA*/
@@ -1509,7 +1536,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 							"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: ConditionGroups
-									"condition_groups": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"condition_groups": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Condition
@@ -1556,8 +1583,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 										Description: "ConditionGroups\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 										Optional:    true,
 										Computed:    true,
-										PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-											setplanmodifier.UseNonNullStateForUnknown(),
+										Validators: []validator.List{ /*START VALIDATORS*/
+											listvalidator.UniqueValues(),
+										}, /*END VALIDATORS*/
+										PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+											listplanmodifier.UseNonNullStateForUnknown(),
 										}, /*END PLAN MODIFIERS*/
 									}, /*END ATTRIBUTE*/
 									// Property: Connective
@@ -1591,8 +1621,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					Description: "Indicates a list of rules. Each rule in the list defines a filter and the action the content delivery network performs on requests that meet the filter criteria.\n  \n  The list can contain up to 50 rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 					Optional:    true,
 					Computed:    true,
-					PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-						setplanmodifier.UseNonNullStateForUnknown(),
+					Validators: []validator.List{ /*START VALIDATORS*/
+						listvalidator.UniqueValues(),
+					}, /*END VALIDATORS*/
+					PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+						listplanmodifier.UseNonNullStateForUnknown(),
 					}, /*END PLAN MODIFIERS*/
 				}, /*END ATTRIBUTE*/
 				// Property: Switch
@@ -1610,7 +1643,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: CreatedTime
@@ -1636,7 +1668,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "properties": {
 		//	    "ErrorPageRule": {
 		//	      "description": "Indicates a set of configuration rules. You can add up to 50 rules.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates an error page configuration rule",
 		//	        "properties": {
@@ -1678,7 +1710,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		"custom_error_page": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: ErrorPageRule
-				"error_page_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"error_page_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ErrorPageAction
@@ -1733,8 +1765,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					Description: "Indicates a set of configuration rules. You can add up to 50 rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 					Optional:    true,
 					Computed:    true,
-					PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-						setplanmodifier.UseNonNullStateForUnknown(),
+					Validators: []validator.List{ /*START VALIDATORS*/
+						listvalidator.UniqueValues(),
+					}, /*END VALIDATORS*/
+					PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+						listplanmodifier.UseNonNullStateForUnknown(),
 					}, /*END PLAN MODIFIERS*/
 				}, /*END ATTRIBUTE*/
 				// Property: Switch
@@ -1752,7 +1787,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: CustomizeAccessRule
@@ -1763,7 +1797,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "properties": {
 		//	    "CustomizeInstances": {
 		//	      "description": "Describes a rule list. Each rule in the list defines a Denylist or Allowlist configuration. The list can contain up to 10 rules.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates a rule configuration.",
 		//	        "properties": {
@@ -1802,7 +1836,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	                "properties": {
 		//	                  "ConditionRule": {
 		//	                    "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	                    "insertionOrder": false,
+		//	                    "insertionOrder": true,
 		//	                    "items": {
 		//	                      "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	                      "properties": {
@@ -1858,7 +1892,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		"customize_access_rule": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: CustomizeInstances
-				"customize_instances": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"customize_instances": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: CustomizeRule
@@ -1916,7 +1950,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 									"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 										Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 											// Property: ConditionRule
-											"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+											"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 												NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 													Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 														// Property: Name
@@ -1969,8 +2003,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 												Description: "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 												Optional:    true,
 												Computed:    true,
-												PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-													setplanmodifier.UseNonNullStateForUnknown(),
+												Validators: []validator.List{ /*START VALIDATORS*/
+													listvalidator.UniqueValues(),
+												}, /*END VALIDATORS*/
+												PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+													listplanmodifier.UseNonNullStateForUnknown(),
 												}, /*END PLAN MODIFIERS*/
 											}, /*END ATTRIBUTE*/
 											// Property: Connective
@@ -2003,8 +2040,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					Description: "Describes a rule list. Each rule in the list defines a Denylist or Allowlist configuration. The list can contain up to 10 rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 					Optional:    true,
 					Computed:    true,
-					PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-						setplanmodifier.UseNonNullStateForUnknown(),
+					Validators: []validator.List{ /*START VALIDATORS*/
+						listvalidator.UniqueValues(),
+					}, /*END VALIDATORS*/
+					PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+						listplanmodifier.UseNonNullStateForUnknown(),
 					}, /*END PLAN MODIFIERS*/
 				}, /*END ATTRIBUTE*/
 				// Property: Switch
@@ -2022,7 +2062,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: Domain
@@ -2083,7 +2122,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "properties": {
 		//	    "DownloadSpeedLimitRules": {
 		//	      "description": "Indicates the rule for download rate limiting. This parameter is required when Switch is true.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates the rules for download speed limiting.",
 		//	        "properties": {
@@ -2092,7 +2131,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	            "properties": {
 		//	              "ConditionRule": {
 		//	                "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	                  "properties": {
@@ -2179,14 +2218,14 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		"download_speed_limit": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: DownloadSpeedLimitRules
-				"download_speed_limit_rules": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"download_speed_limit_rules": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: Condition
 							"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: ConditionRule
-									"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Name
@@ -2239,8 +2278,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 										Description: "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 										Optional:    true,
 										Computed:    true,
-										PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-											setplanmodifier.UseNonNullStateForUnknown(),
+										Validators: []validator.List{ /*START VALIDATORS*/
+											listvalidator.UniqueValues(),
+										}, /*END VALIDATORS*/
+										PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+											listplanmodifier.UseNonNullStateForUnknown(),
 										}, /*END PLAN MODIFIERS*/
 									}, /*END ATTRIBUTE*/
 									// Property: Connective
@@ -2332,8 +2374,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					Description: "Indicates the rule for download rate limiting. This parameter is required when Switch is true.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 					Optional:    true,
 					Computed:    true,
-					PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-						setplanmodifier.UseNonNullStateForUnknown(),
+					Validators: []validator.List{ /*START VALIDATORS*/
+						listvalidator.UniqueValues(),
+					}, /*END VALIDATORS*/
+					PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+						listplanmodifier.UseNonNullStateForUnknown(),
 					}, /*END PLAN MODIFIERS*/
 				}, /*END ATTRIBUTE*/
 				// Property: Switch
@@ -2351,7 +2396,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: FollowRedirect
@@ -2367,7 +2411,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Bool{ /*START PLAN MODIFIERS*/
 				boolplanmodifier.UseStateForUnknown(),
-				boolplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: HTTPS
@@ -2381,7 +2424,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	      "properties": {
 		//	        "CertInfoList": {
 		//	          "description": "Specifies a list of CA certificates to associate with the accelerated domain name. The list can contain up to two CA certificates. These CA certificates can be already hosted on the content delivery network or pending upload. The encryption algorithm for CA certificates can be RSA, ECC, or SM2. If a CA certificate is hosted on the content delivery network, you need to specify its ID in CertId. If the certificate is pending upload, you need to specify the Certificate structure and define the certificate within it. After you upload the certificate, it will be hosted on the content delivery network.",
-		//	          "insertionOrder": false,
+		//	          "insertionOrder": true,
 		//	          "items": {
 		//	            "description": "Indicates the single certificate to be associated with the acceleration domain.",
 		//	            "properties": {
@@ -2502,7 +2545,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	    },
 		//	    "CertInfoList": {
 		//	      "description": "Indicates the dual certificate to be associated with the acceleration domain name.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates the single certificate to be associated with the acceleration domain.",
 		//	        "properties": {
@@ -2627,7 +2670,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 				"cert_check": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 					Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 						// Property: CertInfoList
-						"cert_info_list": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+						"cert_info_list": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 							NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: CertId
@@ -2642,7 +2685,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 									// Property: CertName
 									"cert_name": schema.StringAttribute{ /*START ATTRIBUTE*/
 										Description: "Represents the content of the Common Name (CN) field in the CA certificate.",
-										Optional:    true,
 										Computed:    true,
 										PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 											stringplanmodifier.UseNonNullStateForUnknown(),
@@ -2694,11 +2736,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 										PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 											objectplanmodifier.UseNonNullStateForUnknown(),
 										}, /*END PLAN MODIFIERS*/
+										// Certificate is a write-only property.
 									}, /*END ATTRIBUTE*/
 									// Property: EffectiveTime
 									"effective_time": schema.Int64Attribute{ /*START ATTRIBUTE*/
 										Description: "Indicates the issuance time of the certificate, in Unix timestamp.",
-										Optional:    true,
 										Computed:    true,
 										PlanModifiers: []planmodifier.Int64{ /*START PLAN MODIFIERS*/
 											int64planmodifier.UseNonNullStateForUnknown(),
@@ -2716,7 +2758,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 									// Property: ExpireTime
 									"expire_time": schema.Int64Attribute{ /*START ATTRIBUTE*/
 										Description: "Indicates the expiration time of the certificate, as a Unix timestamp.",
-										Optional:    true,
 										Computed:    true,
 										PlanModifiers: []planmodifier.Int64{ /*START PLAN MODIFIERS*/
 											int64planmodifier.UseNonNullStateForUnknown(),
@@ -2736,8 +2777,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 							Description: "Specifies a list of CA certificates to associate with the accelerated domain name. The list can contain up to two CA certificates. These CA certificates can be already hosted on the content delivery network or pending upload. The encryption algorithm for CA certificates can be RSA, ECC, or SM2. If a CA certificate is hosted on the content delivery network, you need to specify its ID in CertId. If the certificate is pending upload, you need to specify the Certificate structure and define the certificate within it. After you upload the certificate, it will be hosted on the content delivery network.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 							Optional:    true,
 							Computed:    true,
-							PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-								setplanmodifier.UseNonNullStateForUnknown(),
+							Validators: []validator.List{ /*START VALIDATORS*/
+								listvalidator.UniqueValues(),
+							}, /*END VALIDATORS*/
+							PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+								listplanmodifier.UseNonNullStateForUnknown(),
 							}, /*END PLAN MODIFIERS*/
 						}, /*END ATTRIBUTE*/
 						// Property: Switch
@@ -2772,7 +2816,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 						// Property: CertName
 						"cert_name": schema.StringAttribute{ /*START ATTRIBUTE*/
 							Description: "Indicates the content of the Common Name (CN) field in the CA certificate.",
-							Optional:    true,
 							Computed:    true,
 							PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 								stringplanmodifier.UseNonNullStateForUnknown(),
@@ -2824,11 +2867,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 							PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 								objectplanmodifier.UseNonNullStateForUnknown(),
 							}, /*END PLAN MODIFIERS*/
+							// Certificate is a write-only property.
 						}, /*END ATTRIBUTE*/
 						// Property: EffectiveTime
 						"effective_time": schema.Int64Attribute{ /*START ATTRIBUTE*/
 							Description: "Indicates the issuance time of the certificate, in Unix timestamp.",
-							Optional:    true,
 							Computed:    true,
 							PlanModifiers: []planmodifier.Int64{ /*START PLAN MODIFIERS*/
 								int64planmodifier.UseNonNullStateForUnknown(),
@@ -2846,7 +2889,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 						// Property: ExpireTime
 						"expire_time": schema.Int64Attribute{ /*START ATTRIBUTE*/
 							Description: "Indicates the expiration time of the certificate, in Unix timestamp.",
-							Optional:    true,
 							Computed:    true,
 							PlanModifiers: []planmodifier.Int64{ /*START PLAN MODIFIERS*/
 								int64planmodifier.UseNonNullStateForUnknown(),
@@ -2870,7 +2912,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					}, /*END PLAN MODIFIERS*/
 				}, /*END ATTRIBUTE*/
 				// Property: CertInfoList
-				"cert_info_list": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"cert_info_list": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: CertId
@@ -2885,7 +2927,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 							// Property: CertName
 							"cert_name": schema.StringAttribute{ /*START ATTRIBUTE*/
 								Description: "Represents the content of the Common Name (CN) field in the CA certificate.",
-								Optional:    true,
 								Computed:    true,
 								PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 									stringplanmodifier.UseNonNullStateForUnknown(),
@@ -2937,11 +2978,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 								PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 									objectplanmodifier.UseNonNullStateForUnknown(),
 								}, /*END PLAN MODIFIERS*/
+								// Certificate is a write-only property.
 							}, /*END ATTRIBUTE*/
 							// Property: EffectiveTime
 							"effective_time": schema.Int64Attribute{ /*START ATTRIBUTE*/
 								Description: "Indicates the issuance time of the certificate, in Unix timestamp.",
-								Optional:    true,
 								Computed:    true,
 								PlanModifiers: []planmodifier.Int64{ /*START PLAN MODIFIERS*/
 									int64planmodifier.UseNonNullStateForUnknown(),
@@ -2959,7 +3000,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 							// Property: ExpireTime
 							"expire_time": schema.Int64Attribute{ /*START ATTRIBUTE*/
 								Description: "Indicates the expiration time of the certificate, as a Unix timestamp.",
-								Optional:    true,
 								Computed:    true,
 								PlanModifiers: []planmodifier.Int64{ /*START PLAN MODIFIERS*/
 									int64planmodifier.UseNonNullStateForUnknown(),
@@ -2979,8 +3019,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					Description: "Indicates the dual certificate to be associated with the acceleration domain name.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 					Optional:    true,
 					Computed:    true,
-					PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-						setplanmodifier.UseNonNullStateForUnknown(),
+					Validators: []validator.List{ /*START VALIDATORS*/
+						listvalidator.UniqueValues(),
+					}, /*END VALIDATORS*/
+					PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+						listplanmodifier.UseNonNullStateForUnknown(),
 					}, /*END PLAN MODIFIERS*/
 				}, /*END ATTRIBUTE*/
 				// Property: DisableHttp
@@ -3102,7 +3145,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: HttpForcedRedirect
@@ -3148,7 +3190,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: IPv6
@@ -3181,7 +3222,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: IpAccessRule
@@ -3276,7 +3316,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: IsConflictDomain
@@ -3350,7 +3389,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: MultiRange
@@ -3383,7 +3421,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: NegativeCache
@@ -3391,7 +3428,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//
 		//	{
 		//	  "description": "Indicates the configuration module for the 'status code cache' feature. This feature is disabled by default. The parameter value is a list, as explained below: Each list element is a cache rule configuration. You can create up to 50 rules. The order of elements in the list determines the priority of the corresponding rules. The first rule in the list has the highest priority. If you create multiple rules, pay attention to whether there is containment between rules. If containment exists, rules with a broader scope should appear after rules with a narrower scope.",
-		//	  "insertionOrder": false,
+		//	  "insertionOrder": true,
 		//	  "items": {
 		//	    "description": "Indicates the configuration module for the 'status code cache' feature. This feature is disabled by default.",
 		//	    "properties": {
@@ -3400,7 +3437,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	        "properties": {
 		//	          "ConditionRule": {
 		//	            "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	              "properties": {
@@ -3466,14 +3503,14 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "type": "array",
 		//	  "uniqueItems": true
 		//	}
-		"negative_cache": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+		"negative_cache": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 					// Property: Condition
 					"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ConditionRule
-							"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Name
@@ -3526,8 +3563,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 								Description: "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 								Optional:    true,
 								Computed:    true,
-								PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-									setplanmodifier.UseNonNullStateForUnknown(),
+								Validators: []validator.List{ /*START VALIDATORS*/
+									listvalidator.UniqueValues(),
+								}, /*END VALIDATORS*/
+								PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+									listplanmodifier.UseNonNullStateForUnknown(),
 								}, /*END PLAN MODIFIERS*/
 							}, /*END ATTRIBUTE*/
 							// Property: Connective
@@ -3599,9 +3639,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Description: "Indicates the configuration module for the 'status code cache' feature. This feature is disabled by default. The parameter value is a list, as explained below: Each list element is a cache rule configuration. You can create up to 50 rules. The order of elements in the list determines the priority of the corresponding rules. The first rule in the list has the highest priority. If you create multiple rules, pay attention to whether there is containment between rules. If containment exists, rules with a broader scope should appear after rules with a narrower scope.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 			Optional:    true,
 			Computed:    true,
-			PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-				setplanmodifier.UseStateForUnknown(),
-				setplanmodifier.RequiresReplaceIfConfigured(),
+			Validators: []validator.List{ /*START VALIDATORS*/
+				listvalidator.UniqueValues(),
+			}, /*END VALIDATORS*/
+			PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+				listplanmodifier.UseStateForUnknown(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: OfflineCache
@@ -3660,7 +3702,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: Origin
@@ -3668,7 +3709,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//
 		//	{
 		//	  "description": "Indicates the basic origin configuration module.",
-		//	  "insertionOrder": false,
+		//	  "insertionOrder": true,
 		//	  "items": {
 		//	    "description": "Represents the configuration module for the 'Origin' feature. This feature is disabled by default.",
 		//	    "properties": {
@@ -3677,7 +3718,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	        "properties": {
 		//	          "ConditionRule": {
 		//	            "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	              "properties": {
@@ -3719,7 +3760,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	        "properties": {
 		//	          "OriginLines": {
 		//	            "description": "Indicates a list of origin configurations. Each configuration can include one or more origins.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Indicates a list of origin server configurations. Each configuration can include one or more origin servers.",
 		//	              "properties": {
@@ -3818,14 +3859,14 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "type": "array",
 		//	  "uniqueItems": true
 		//	}
-		"origin": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+		"origin": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 					// Property: Condition
 					"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ConditionRule
-							"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Name
@@ -3878,8 +3919,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 								Description: "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 								Optional:    true,
 								Computed:    true,
-								PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-									setplanmodifier.UseNonNullStateForUnknown(),
+								Validators: []validator.List{ /*START VALIDATORS*/
+									listvalidator.UniqueValues(),
+								}, /*END VALIDATORS*/
+								PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+									listplanmodifier.UseNonNullStateForUnknown(),
 								}, /*END PLAN MODIFIERS*/
 							}, /*END ATTRIBUTE*/
 							// Property: Connective
@@ -3903,7 +3947,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					"origin_action": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: OriginLines
-							"origin_lines": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"origin_lines": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Address
@@ -4042,6 +4086,9 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 								}, /*END NESTED OBJECT*/
 								Description: "Indicates a list of origin configurations. Each configuration can include one or more origins.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 								Required:    true,
+								Validators: []validator.List{ /*START VALIDATORS*/
+									listvalidator.UniqueValues(),
+								}, /*END VALIDATORS*/
 							}, /*END ATTRIBUTE*/
 						}, /*END SCHEMA*/
 						Description: "Indicates origin configuration.",
@@ -4051,9 +4098,9 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			}, /*END NESTED OBJECT*/
 			Description: "Indicates the basic origin configuration module.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 			Required:    true,
-			PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-				setplanmodifier.RequiresReplace(),
-			}, /*END PLAN MODIFIERS*/
+			Validators: []validator.List{ /*START VALIDATORS*/
+				listvalidator.UniqueValues(),
+			}, /*END VALIDATORS*/
 		}, /*END ATTRIBUTE*/
 		// Property: OriginAccessRule
 		// Cloud Control resource type schema:
@@ -4143,7 +4190,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: OriginArg
@@ -4151,7 +4197,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//
 		//	{
 		//	  "description": "Represents the rule list for the 'Origin Parameters' configuration module. The list can contain up to 50 rules. Each rule includes a filter (Condition) and an action performed by the CDN (OriginArgAction). The order of rules in the list defines their priority. The first rule in the list has the highest priority. The filter in each rule defines the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. When a user request is received, the CDN matches the request against the rules in order of priority, from highest to lowest. If the request matches a rule, the CDN stops processing the remaining rules. You must add the following preset rule at the end of the rule list. You cannot modify the Condition in this rule, but you can change the configuration in OriginArgAction.",
-		//	  "insertionOrder": false,
+		//	  "insertionOrder": true,
 		//	  "items": {
 		//	    "description": "Indicates the rule list for the 'origin parameter' configuration module.",
 		//	    "properties": {
@@ -4160,7 +4206,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	        "properties": {
 		//	          "ConditionRule": {
 		//	            "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	              "properties": {
@@ -4202,7 +4248,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	        "properties": {
 		//	          "OriginArgComponents": {
 		//	            "description": "Indicates a list of operations. These operations define how the CDN sets query parameters in origin requests. Currently, only one operation can be included in the list.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Represents a configuration item for an origin parameter.",
 		//	              "properties": {
@@ -4233,14 +4279,14 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "type": "array",
 		//	  "uniqueItems": true
 		//	}
-		"origin_arg": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+		"origin_arg": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 					// Property: Condition
 					"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ConditionRule
-							"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Name
@@ -4293,8 +4339,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 								Description: "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 								Optional:    true,
 								Computed:    true,
-								PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-									setplanmodifier.UseNonNullStateForUnknown(),
+								Validators: []validator.List{ /*START VALIDATORS*/
+									listvalidator.UniqueValues(),
+								}, /*END VALIDATORS*/
+								PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+									listplanmodifier.UseNonNullStateForUnknown(),
 								}, /*END PLAN MODIFIERS*/
 							}, /*END ATTRIBUTE*/
 							// Property: Connective
@@ -4318,7 +4367,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					"origin_arg_action": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: OriginArgComponents
-							"origin_arg_components": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"origin_arg_components": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Action
@@ -4353,8 +4402,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 								Description: "Indicates a list of operations. These operations define how the CDN sets query parameters in origin requests. Currently, only one operation can be included in the list.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 								Optional:    true,
 								Computed:    true,
-								PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-									setplanmodifier.UseNonNullStateForUnknown(),
+								Validators: []validator.List{ /*START VALIDATORS*/
+									listvalidator.UniqueValues(),
+								}, /*END VALIDATORS*/
+								PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+									listplanmodifier.UseNonNullStateForUnknown(),
 								}, /*END PLAN MODIFIERS*/
 							}, /*END ATTRIBUTE*/
 						}, /*END SCHEMA*/
@@ -4370,9 +4422,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Description: "Represents the rule list for the 'Origin Parameters' configuration module. The list can contain up to 50 rules. Each rule includes a filter (Condition) and an action performed by the CDN (OriginArgAction). The order of rules in the list defines their priority. The first rule in the list has the highest priority. The filter in each rule defines the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. When a user request is received, the CDN matches the request against the rules in order of priority, from highest to lowest. If the request matches a rule, the CDN stops processing the remaining rules. You must add the following preset rule at the end of the rule list. You cannot modify the Condition in this rule, but you can change the configuration in OriginArgAction.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 			Optional:    true,
 			Computed:    true,
-			PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-				setplanmodifier.UseStateForUnknown(),
-				setplanmodifier.RequiresReplaceIfConfigured(),
+			Validators: []validator.List{ /*START VALIDATORS*/
+				listvalidator.UniqueValues(),
+			}, /*END VALIDATORS*/
+			PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+				listplanmodifier.UseStateForUnknown(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: OriginCertCheck
@@ -4383,7 +4437,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "properties": {
 		//	    "CertInfoList": {
 		//	      "description": "Indicates the list of certificates used for origin certificate validation. The list can contain up to 20 certificates.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates the single certificate to be associated with the acceleration domain.",
 		//	        "properties": {
@@ -4451,7 +4505,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		"origin_cert_check": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: CertInfoList
-				"cert_info_list": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"cert_info_list": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: CertId
@@ -4466,7 +4520,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 							// Property: CertName
 							"cert_name": schema.StringAttribute{ /*START ATTRIBUTE*/
 								Description: "Represents the content of the Common Name (CN) field in the CA certificate.",
-								Optional:    true,
 								Computed:    true,
 								PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 									stringplanmodifier.UseNonNullStateForUnknown(),
@@ -4518,11 +4571,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 								PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 									objectplanmodifier.UseNonNullStateForUnknown(),
 								}, /*END PLAN MODIFIERS*/
+								// Certificate is a write-only property.
 							}, /*END ATTRIBUTE*/
 							// Property: EffectiveTime
 							"effective_time": schema.Int64Attribute{ /*START ATTRIBUTE*/
 								Description: "Indicates the issuance time of the certificate, in Unix timestamp.",
-								Optional:    true,
 								Computed:    true,
 								PlanModifiers: []planmodifier.Int64{ /*START PLAN MODIFIERS*/
 									int64planmodifier.UseNonNullStateForUnknown(),
@@ -4540,7 +4593,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 							// Property: ExpireTime
 							"expire_time": schema.Int64Attribute{ /*START ATTRIBUTE*/
 								Description: "Indicates the expiration time of the certificate, as a Unix timestamp.",
-								Optional:    true,
 								Computed:    true,
 								PlanModifiers: []planmodifier.Int64{ /*START PLAN MODIFIERS*/
 									int64planmodifier.UseNonNullStateForUnknown(),
@@ -4560,8 +4612,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					Description: "Indicates the list of certificates used for origin certificate validation. The list can contain up to 20 certificates.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 					Optional:    true,
 					Computed:    true,
-					PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-						setplanmodifier.UseNonNullStateForUnknown(),
+					Validators: []validator.List{ /*START VALIDATORS*/
+						listvalidator.UniqueValues(),
+					}, /*END VALIDATORS*/
+					PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+						listplanmodifier.UseNonNullStateForUnknown(),
 					}, /*END PLAN MODIFIERS*/
 				}, /*END ATTRIBUTE*/
 				// Property: Switch
@@ -4579,7 +4634,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: OriginHost
@@ -4595,7 +4649,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 				stringplanmodifier.UseStateForUnknown(),
-				stringplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: OriginIPv6
@@ -4611,7 +4664,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 				stringplanmodifier.UseStateForUnknown(),
-				stringplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: OriginProtocol
@@ -4627,7 +4679,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 				stringplanmodifier.UseStateForUnknown(),
-				stringplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: OriginRange
@@ -4643,7 +4694,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Bool{ /*START PLAN MODIFIERS*/
 				boolplanmodifier.UseStateForUnknown(),
-				boolplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: OriginRetry
@@ -4689,7 +4739,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: OriginRewrite
@@ -4700,7 +4749,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "properties": {
 		//	    "OriginRewriteRule": {
 		//	      "description": "Represents a list of rules. This parameter is required when Switch is true. The list can contain up to 50 rules. The order of rules in the list defines their priority, with the first rule having the highest priority. The SourcePath in each rule specifies the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. When a user request is received, the CDN matches the request against the rules in order of priority, from highest to lowest. If the request matches a rule, the CDN stops processing the remaining rules.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Represents a list of rules. When Switch is true, this parameter is required. The list can contain up to 50 rules. The order of rules in the list defines their priority. The first rule in the list has the highest priority. SourcePath in each rule defines the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. When a user request is received, the CDN matches the request against the rules in order of priority, from highest to lowest. If the request matches a rule, the CDN stops processing the remaining rules.",
 		//	        "properties": {
@@ -4709,7 +4758,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	            "properties": {
 		//	              "ConditionRule": {
 		//	                "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	                  "properties": {
@@ -4780,14 +4829,14 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		"origin_rewrite": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: OriginRewriteRule
-				"origin_rewrite_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"origin_rewrite_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: Condition
 							"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: ConditionRule
-									"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Name
@@ -4840,8 +4889,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 										Description: "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 										Optional:    true,
 										Computed:    true,
-										PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-											setplanmodifier.UseNonNullStateForUnknown(),
+										Validators: []validator.List{ /*START VALIDATORS*/
+											listvalidator.UniqueValues(),
+										}, /*END VALIDATORS*/
+										PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+											listplanmodifier.UseNonNullStateForUnknown(),
 										}, /*END PLAN MODIFIERS*/
 									}, /*END ATTRIBUTE*/
 									// Property: Connective
@@ -4904,8 +4956,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					Description: "Represents a list of rules. This parameter is required when Switch is true. The list can contain up to 50 rules. The order of rules in the list defines their priority, with the first rule having the highest priority. The SourcePath in each rule specifies the scope of the rule. If you create multiple rules, rules with a broader scope should appear after those with a narrower scope. When a user request is received, the CDN matches the request against the rules in order of priority, from highest to lowest. If the request matches a rule, the CDN stops processing the remaining rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 					Optional:    true,
 					Computed:    true,
-					PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-						setplanmodifier.UseNonNullStateForUnknown(),
+					Validators: []validator.List{ /*START VALIDATORS*/
+						listvalidator.UniqueValues(),
+					}, /*END VALIDATORS*/
+					PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+						listplanmodifier.UseNonNullStateForUnknown(),
 					}, /*END PLAN MODIFIERS*/
 				}, /*END ATTRIBUTE*/
 				// Property: Switch
@@ -4923,7 +4978,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: OriginSni
@@ -4969,7 +5023,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: PageOptimization
@@ -5021,7 +5074,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: PrimaryOrigin
@@ -5090,7 +5142,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: RedirectionRewrite
@@ -5101,7 +5152,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "properties": {
 		//	    "RedirectionRule": {
 		//	      "description": "Indicates a list of URL redirect rewrite rules. When Switch is true, this parameter is required. The list can contain up to 50 rules.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates a list of rules for URL redirect and rewrite.",
 		//	        "properties": {
@@ -5161,7 +5212,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		"redirection_rewrite": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: RedirectionRule
-				"redirection_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"redirection_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: RedirectionAction
@@ -5254,8 +5305,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					Description: "Indicates a list of URL redirect rewrite rules. When Switch is true, this parameter is required. The list can contain up to 50 rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 					Optional:    true,
 					Computed:    true,
-					PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-						setplanmodifier.UseNonNullStateForUnknown(),
+					Validators: []validator.List{ /*START VALIDATORS*/
+						listvalidator.UniqueValues(),
+					}, /*END VALIDATORS*/
+					PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+						listplanmodifier.UseNonNullStateForUnknown(),
 					}, /*END PLAN MODIFIERS*/
 				}, /*END ATTRIBUTE*/
 				// Property: Switch
@@ -5273,7 +5327,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: RefererAccessRule
@@ -5496,7 +5549,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: RemoteAuth
@@ -5507,7 +5559,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "properties": {
 		//	    "RemoteAuthRules": {
 		//	      "description": "Specifies the list of remote authentication configuration rules. When Switch is true, this parameter is required. You can add only one configuration rule.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates the list of configuration rules for remote authentication. When Switch is true, this parameter is required. You can add only one configuration rule.",
 		//	        "properties": {
@@ -5516,7 +5568,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	            "properties": {
 		//	              "ConditionRule": {
 		//	                "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	                  "properties": {
@@ -5674,7 +5726,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	                  },
 		//	                  "QueryStringInstances": {
 		//	                    "description": "Indicates additional parameter settings in the authentication request. You can set up to 50 parameters.",
-		//	                    "insertionOrder": false,
+		//	                    "insertionOrder": true,
 		//	                    "items": {
 		//	                      "description": "Represents additional parameter settings for authentication requests. You can set up to 50 parameters.",
 		//	                      "properties": {
@@ -5726,7 +5778,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	                  },
 		//	                  "RequestHeaderInstances": {
 		//	                    "description": "Specifies a set of authentication request header settings Note that when the content delivery network initiates an authentication request, the following headers may already be included in the request: X-Forwarded-Protocol, X-Forwarded-Proto, X-Client-Scheme: all three headers indicate the protocol used by the user request and are equivalent X-Real-IP: indicates the user's real IP address This header value is not affected by proxy servers X-Forwarded-For: indicates the user's IP address If the user's request passes through a proxy server, this header value becomes the proxy server's IP address It is not recommended to configure these headers in this parameter If you set these headers, their original values will be overwritten",
-		//	                    "insertionOrder": false,
+		//	                    "insertionOrder": true,
 		//	                    "items": {
 		//	                      "description": "Indicates the settings for a group of authentication request headers. Note that when the content delivery network initiates an authentication request, the request may already include the following headers: X-Forwarded-Protocol, X-Forwarded-Proto, X-Client-Scheme: these three headers all indicate the protocol used by the user request and are equivalent. X-Real-IP: indicates the user's real IP address. The value of this header is not affected by proxy servers. X-Forwarded-For: indicates the user's IP address. If the user's request passes through a proxy server, the value of this header becomes the proxy server's IP address. It is not recommended to configure these headers in this parameter. If you set these headers, their original values will be overwritten.",
 		//	                      "properties": {
@@ -5778,14 +5830,14 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		"remote_auth": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: RemoteAuthRules
-				"remote_auth_rules": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"remote_auth_rules": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: Condition
 							"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: ConditionRule
-									"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Name
@@ -5838,8 +5890,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 										Description: "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 										Optional:    true,
 										Computed:    true,
-										PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-											setplanmodifier.UseNonNullStateForUnknown(),
+										Validators: []validator.List{ /*START VALIDATORS*/
+											listvalidator.UniqueValues(),
+										}, /*END VALIDATORS*/
+										PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+											listplanmodifier.UseNonNullStateForUnknown(),
 										}, /*END PLAN MODIFIERS*/
 									}, /*END ATTRIBUTE*/
 									// Property: Connective
@@ -6088,7 +6143,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 												}, /*END PLAN MODIFIERS*/
 											}, /*END ATTRIBUTE*/
 											// Property: QueryStringInstances
-											"query_string_instances": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+											"query_string_instances": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 												NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 													Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 														// Property: Action
@@ -6132,8 +6187,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 												Description: "Indicates additional parameter settings in the authentication request. You can set up to 50 parameters.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 												Optional:    true,
 												Computed:    true,
-												PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-													setplanmodifier.UseNonNullStateForUnknown(),
+												Validators: []validator.List{ /*START VALIDATORS*/
+													listvalidator.UniqueValues(),
+												}, /*END VALIDATORS*/
+												PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+													listplanmodifier.UseNonNullStateForUnknown(),
 												}, /*END PLAN MODIFIERS*/
 											}, /*END ATTRIBUTE*/
 										}, /*END SCHEMA*/
@@ -6186,7 +6244,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 												}, /*END PLAN MODIFIERS*/
 											}, /*END ATTRIBUTE*/
 											// Property: RequestHeaderInstances
-											"request_header_instances": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+											"request_header_instances": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 												NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 													Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 														// Property: Action
@@ -6230,8 +6288,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 												Description: "Specifies a set of authentication request header settings Note that when the content delivery network initiates an authentication request, the following headers may already be included in the request: X-Forwarded-Protocol, X-Forwarded-Proto, X-Client-Scheme: all three headers indicate the protocol used by the user request and are equivalent X-Real-IP: indicates the user's real IP address This header value is not affected by proxy servers X-Forwarded-For: indicates the user's IP address If the user's request passes through a proxy server, this header value becomes the proxy server's IP address It is not recommended to configure these headers in this parameter If you set these headers, their original values will be overwritten\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 												Optional:    true,
 												Computed:    true,
-												PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-													setplanmodifier.UseNonNullStateForUnknown(),
+												Validators: []validator.List{ /*START VALIDATORS*/
+													listvalidator.UniqueValues(),
+												}, /*END VALIDATORS*/
+												PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+													listplanmodifier.UseNonNullStateForUnknown(),
 												}, /*END PLAN MODIFIERS*/
 											}, /*END ATTRIBUTE*/
 											// Property: RequestHost
@@ -6264,8 +6325,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					Description: "Specifies the list of remote authentication configuration rules. When Switch is true, this parameter is required. You can add only one configuration rule.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 					Optional:    true,
 					Computed:    true,
-					PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-						setplanmodifier.UseNonNullStateForUnknown(),
+					Validators: []validator.List{ /*START VALIDATORS*/
+						listvalidator.UniqueValues(),
+					}, /*END VALIDATORS*/
+					PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+						listplanmodifier.UseNonNullStateForUnknown(),
 					}, /*END PLAN MODIFIERS*/
 				}, /*END ATTRIBUTE*/
 				// Property: Switch
@@ -6283,7 +6347,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: RequestBlockRule
@@ -6294,7 +6357,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "properties": {
 		//	    "BlockRule": {
 		//	      "description": "Represents a list of interception rules. The list can contain up to 10 rules. When Switch is true, this parameter is required.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates a list of interception rules. The list can contain up to 10 rules. This parameter is required when Switch is true",
 		//	        "properties": {
@@ -6325,7 +6388,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	            "properties": {
 		//	              "ConditionRule": {
 		//	                "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	                  "properties": {
@@ -6382,7 +6445,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		"request_block_rule": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: BlockRule
-				"block_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"block_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: BlockAction
@@ -6436,7 +6499,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 							"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: ConditionRule
-									"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Name
@@ -6489,8 +6552,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 										Description: "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 										Optional:    true,
 										Computed:    true,
-										PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-											setplanmodifier.UseNonNullStateForUnknown(),
+										Validators: []validator.List{ /*START VALIDATORS*/
+											listvalidator.UniqueValues(),
+										}, /*END VALIDATORS*/
+										PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+											listplanmodifier.UseNonNullStateForUnknown(),
 										}, /*END PLAN MODIFIERS*/
 									}, /*END ATTRIBUTE*/
 									// Property: Connective
@@ -6524,8 +6590,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					Description: "Represents a list of interception rules. The list can contain up to 10 rules. When Switch is true, this parameter is required.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 					Optional:    true,
 					Computed:    true,
-					PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-						setplanmodifier.UseNonNullStateForUnknown(),
+					Validators: []validator.List{ /*START VALIDATORS*/
+						listvalidator.UniqueValues(),
+					}, /*END VALIDATORS*/
+					PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+						listplanmodifier.UseNonNullStateForUnknown(),
 					}, /*END PLAN MODIFIERS*/
 				}, /*END ATTRIBUTE*/
 				// Property: Switch
@@ -6543,7 +6612,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: RequestHeader
@@ -6551,7 +6619,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//
 		//	{
 		//	  "description": "Indicates the configuration module for the 'origin HTTP request header' feature. This feature is disabled by default.",
-		//	  "insertionOrder": false,
+		//	  "insertionOrder": true,
 		//	  "items": {
 		//	    "description": "Represents the configuration module for the 'Origin HTTP Request Header' feature. This feature is disabled by default.",
 		//	    "properties": {
@@ -6560,7 +6628,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	        "properties": {
 		//	          "ConditionRule": {
 		//	            "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	              "properties": {
@@ -6602,7 +6670,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	        "properties": {
 		//	          "RequestHeaderInstances": {
 		//	            "description": "Indicates a list of configuration rules for request headers. Each rule includes settings for header-related operations. You can add up to 50 rules.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Indicates the settings for a group of authentication request headers. Note that when the content delivery network initiates an authentication request, the request may already include the following headers: X-Forwarded-Protocol, X-Forwarded-Proto, X-Client-Scheme: these three headers all indicate the protocol used by the user request and are equivalent. X-Real-IP: indicates the user's real IP address. The value of this header is not affected by proxy servers. X-Forwarded-For: indicates the user's IP address. If the user's request passes through a proxy server, the value of this header becomes the proxy server's IP address. It is not recommended to configure these headers in this parameter. If you set these headers, their original values will be overwritten.",
 		//	              "properties": {
@@ -6637,14 +6705,14 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "type": "array",
 		//	  "uniqueItems": true
 		//	}
-		"request_header": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+		"request_header": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 					// Property: Condition
 					"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ConditionRule
-							"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Name
@@ -6697,8 +6765,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 								Description: "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 								Optional:    true,
 								Computed:    true,
-								PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-									setplanmodifier.UseNonNullStateForUnknown(),
+								Validators: []validator.List{ /*START VALIDATORS*/
+									listvalidator.UniqueValues(),
+								}, /*END VALIDATORS*/
+								PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+									listplanmodifier.UseNonNullStateForUnknown(),
 								}, /*END PLAN MODIFIERS*/
 							}, /*END ATTRIBUTE*/
 							// Property: Connective
@@ -6722,7 +6793,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					"request_header_action": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: RequestHeaderInstances
-							"request_header_instances": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"request_header_instances": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Action
@@ -6766,8 +6837,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 								Description: "Indicates a list of configuration rules for request headers. Each rule includes settings for header-related operations. You can add up to 50 rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 								Optional:    true,
 								Computed:    true,
-								PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-									setplanmodifier.UseNonNullStateForUnknown(),
+								Validators: []validator.List{ /*START VALIDATORS*/
+									listvalidator.UniqueValues(),
+								}, /*END VALIDATORS*/
+								PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+									listplanmodifier.UseNonNullStateForUnknown(),
 								}, /*END PLAN MODIFIERS*/
 							}, /*END ATTRIBUTE*/
 						}, /*END SCHEMA*/
@@ -6783,9 +6857,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Description: "Indicates the configuration module for the 'origin HTTP request header' feature. This feature is disabled by default.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 			Optional:    true,
 			Computed:    true,
-			PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-				setplanmodifier.UseStateForUnknown(),
-				setplanmodifier.RequiresReplaceIfConfigured(),
+			Validators: []validator.List{ /*START VALIDATORS*/
+				listvalidator.UniqueValues(),
+			}, /*END VALIDATORS*/
+			PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+				listplanmodifier.UseStateForUnknown(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: ResponseHeader
@@ -6793,7 +6869,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//
 		//	{
 		//	  "description": "Indicates the configuration module for the 'HTTP response header' feature. This feature is disabled by default.",
-		//	  "insertionOrder": false,
+		//	  "insertionOrder": true,
 		//	  "items": {
 		//	    "description": "Specifies the configuration module for the 'HTTP response header' feature. This feature is disabled by default.",
 		//	    "properties": {
@@ -6802,7 +6878,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	        "properties": {
 		//	          "ConditionRule": {
 		//	            "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	              "properties": {
@@ -6844,7 +6920,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	        "properties": {
 		//	          "ResponseHeaderInstances": {
 		//	            "description": "Specifies a list of configuration rules for response headers Each rule includes settings for header-related operations You can add up to 50 rules",
-		//	            "insertionOrder": false,
+		//	            "insertionOrder": true,
 		//	            "items": {
 		//	              "description": "Specifies a list of configuration rules for response headers Each rule includes settings for header-related operations You can add up to 50 rules",
 		//	              "properties": {
@@ -6883,14 +6959,14 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "type": "array",
 		//	  "uniqueItems": true
 		//	}
-		"response_header": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+		"response_header": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 					// Property: Condition
 					"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ConditionRule
-							"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: Name
@@ -6943,8 +7019,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 								Description: "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 								Optional:    true,
 								Computed:    true,
-								PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-									setplanmodifier.UseNonNullStateForUnknown(),
+								Validators: []validator.List{ /*START VALIDATORS*/
+									listvalidator.UniqueValues(),
+								}, /*END VALIDATORS*/
+								PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+									listplanmodifier.UseNonNullStateForUnknown(),
 								}, /*END PLAN MODIFIERS*/
 							}, /*END ATTRIBUTE*/
 							// Property: Connective
@@ -6968,7 +7047,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					"response_header_action": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: ResponseHeaderInstances
-							"response_header_instances": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+							"response_header_instances": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 										// Property: AccessOriginControl
@@ -7021,8 +7100,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 								Description: "Specifies a list of configuration rules for response headers Each rule includes settings for header-related operations You can add up to 50 rules\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 								Optional:    true,
 								Computed:    true,
-								PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-									setplanmodifier.UseNonNullStateForUnknown(),
+								Validators: []validator.List{ /*START VALIDATORS*/
+									listvalidator.UniqueValues(),
+								}, /*END VALIDATORS*/
+								PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+									listplanmodifier.UseNonNullStateForUnknown(),
 								}, /*END PLAN MODIFIERS*/
 							}, /*END ATTRIBUTE*/
 						}, /*END SCHEMA*/
@@ -7038,9 +7120,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Description: "Indicates the configuration module for the 'HTTP response header' feature. This feature is disabled by default.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 			Optional:    true,
 			Computed:    true,
-			PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-				setplanmodifier.UseStateForUnknown(),
-				setplanmodifier.RequiresReplaceIfConfigured(),
+			Validators: []validator.List{ /*START VALIDATORS*/
+				listvalidator.UniqueValues(),
+			}, /*END VALIDATORS*/
+			PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+				listplanmodifier.UseStateForUnknown(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: RewriteHLS
@@ -7086,7 +7170,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: RuleEngine
@@ -7212,7 +7295,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: ServiceRegion
@@ -7228,7 +7310,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 				stringplanmodifier.UseStateForUnknown(),
-				stringplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: ServiceType
@@ -7253,7 +7334,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	  "properties": {
 		//	    "SignedUrlAuthRules": {
 		//	      "description": "Represents the configuration module for the 'URL authentication' feature. This feature is disabled by default.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates the configuration rule for authentication. Currently, only one rule can be configured. This parameter is required when Switch is true.",
 		//	        "properties": {
@@ -7262,7 +7343,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	            "properties": {
 		//	              "ConditionRule": {
 		//	                "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	                  "properties": {
@@ -7315,7 +7396,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	                "properties": {
 		//	                  "CustomVariableInstances": {
 		//	                    "description": "Indicates a variable list",
-		//	                    "insertionOrder": false,
+		//	                    "insertionOrder": true,
 		//	                    "items": {
 		//	                      "description": "Indicates a variable list.",
 		//	                      "properties": {
@@ -7415,14 +7496,14 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		"signed_url_auth": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 				// Property: SignedUrlAuthRules
-				"signed_url_auth_rules": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"signed_url_auth_rules": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: Condition
 							"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: ConditionRule
-									"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Name
@@ -7475,8 +7556,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 										Description: "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 										Optional:    true,
 										Computed:    true,
-										PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-											setplanmodifier.UseNonNullStateForUnknown(),
+										Validators: []validator.List{ /*START VALIDATORS*/
+											listvalidator.UniqueValues(),
+										}, /*END VALIDATORS*/
+										PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+											listplanmodifier.UseNonNullStateForUnknown(),
 										}, /*END PLAN MODIFIERS*/
 									}, /*END ATTRIBUTE*/
 									// Property: Connective
@@ -7521,7 +7605,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 									"custom_variable_rules": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 										Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 											// Property: CustomVariableInstances
-											"custom_variable_instances": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+											"custom_variable_instances": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 												NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 													Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 														// Property: Operator
@@ -7556,8 +7640,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 												Description: "Indicates a variable list\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 												Optional:    true,
 												Computed:    true,
-												PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-													setplanmodifier.UseNonNullStateForUnknown(),
+												Validators: []validator.List{ /*START VALIDATORS*/
+													listvalidator.UniqueValues(),
+												}, /*END VALIDATORS*/
+												PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+													listplanmodifier.UseNonNullStateForUnknown(),
 												}, /*END PLAN MODIFIERS*/
 											}, /*END ATTRIBUTE*/
 										}, /*END SCHEMA*/
@@ -7692,8 +7779,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					Description: "Represents the configuration module for the 'URL authentication' feature. This feature is disabled by default.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 					Optional:    true,
 					Computed:    true,
-					PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-						setplanmodifier.UseNonNullStateForUnknown(),
+					Validators: []validator.List{ /*START VALIDATORS*/
+						listvalidator.UniqueValues(),
+					}, /*END VALIDATORS*/
+					PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+						listplanmodifier.UseNonNullStateForUnknown(),
 					}, /*END PLAN MODIFIERS*/
 				}, /*END ATTRIBUTE*/
 				// Property: Switch
@@ -7711,7 +7801,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: Status
@@ -7779,7 +7868,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
 				setplanmodifier.UseStateForUnknown(),
-				setplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: Timeout
@@ -7794,7 +7882,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	    },
 		//	    "TimeoutRules": {
 		//	      "description": "Represents a set of timeout configurations. Currently, you can specify only one configuration. This parameter is required when Switch is true.",
-		//	      "insertionOrder": false,
+		//	      "insertionOrder": true,
 		//	      "items": {
 		//	        "description": "Indicates a set of timeout configurations. Currently, you can specify only one configuration.",
 		//	        "properties": {
@@ -7803,7 +7891,7 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		//	            "properties": {
 		//	              "ConditionRule": {
 		//	                "description": "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.",
-		//	                "insertionOrder": false,
+		//	                "insertionOrder": true,
 		//	                "items": {
 		//	                  "description": "Specifies a set of rules. When a user request is received, the content delivery network matches the rules to the request in the order they appear in the set. If a rule matches the request, the content delivery network stops matching the remaining rules.",
 		//	                  "properties": {
@@ -7877,14 +7965,14 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					}, /*END PLAN MODIFIERS*/
 				}, /*END ATTRIBUTE*/
 				// Property: TimeoutRules
-				"timeout_rules": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+				"timeout_rules": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 							// Property: Condition
 							"condition": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 									// Property: ConditionRule
-									"condition_rule": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+									"condition_rule": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
 										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
 											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 												// Property: Name
@@ -7937,8 +8025,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 										Description: "Indicates a rule set. When a user request is received, the content delivery network matches the rules in the set to the request in order. If a rule matches the request, the content delivery network stops matching the remaining rules.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 										Optional:    true,
 										Computed:    true,
-										PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-											setplanmodifier.UseNonNullStateForUnknown(),
+										Validators: []validator.List{ /*START VALIDATORS*/
+											listvalidator.UniqueValues(),
+										}, /*END VALIDATORS*/
+										PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+											listplanmodifier.UseNonNullStateForUnknown(),
 										}, /*END PLAN MODIFIERS*/
 									}, /*END ATTRIBUTE*/
 									// Property: Connective
@@ -7992,8 +8083,11 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 					Description: "Represents a set of timeout configurations. Currently, you can specify only one configuration. This parameter is required when Switch is true.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
 					Optional:    true,
 					Computed:    true,
-					PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-						setplanmodifier.UseNonNullStateForUnknown(),
+					Validators: []validator.List{ /*START VALIDATORS*/
+						listvalidator.UniqueValues(),
+					}, /*END VALIDATORS*/
+					PlanModifiers: []planmodifier.List{ /*START PLAN MODIFIERS*/
+						listplanmodifier.UseNonNullStateForUnknown(),
 					}, /*END PLAN MODIFIERS*/
 				}, /*END ATTRIBUTE*/
 			}, /*END SCHEMA*/
@@ -8002,7 +8096,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: UaAccessRule
@@ -8093,7 +8186,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: UpdatedTime
@@ -8160,7 +8252,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: VideoDrag
@@ -8193,7 +8284,6 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-				objectplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 	} /*END SCHEMA*/
@@ -8456,6 +8546,13 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		"weight":                      "Weight",
 	})
 
+	opts = opts.WithWriteOnlyPropertyPaths([]string{
+		"/properties/HTTPS/CertInfo/Certificate",
+		"/properties/HTTPS/CertInfoList/*/Certificate",
+		"/properties/HTTPS/CertCheck/CertInfoList/*/Certificate",
+		"/properties/OriginCertCheck/CertInfoList/*/Certificate",
+	})
+
 	opts = opts.WithReadOnlyPropertyPaths([]string{
 		"/properties/BackupOrigin",
 		"/properties/CacheShared",
@@ -8468,59 +8565,24 @@ func domainResource(ctx context.Context) (resource.Resource, error) {
 		"/properties/LockStatus",
 		"/properties/Status",
 		"/properties/UpdatedTime",
+		"/properties/HTTPS/CertInfo/CertName",
+		"/properties/HTTPS/CertInfo/EffectiveTime",
+		"/properties/HTTPS/CertInfo/ExpireTime",
+		"/properties/HTTPS/CertInfoList/*/CertName",
+		"/properties/HTTPS/CertInfoList/*/EffectiveTime",
+		"/properties/HTTPS/CertInfoList/*/ExpireTime",
+		"/properties/HTTPS/CertCheck/CertInfoList/*/CertName",
+		"/properties/HTTPS/CertCheck/CertInfoList/*/EffectiveTime",
+		"/properties/HTTPS/CertCheck/CertInfoList/*/ExpireTime",
+		"/properties/OriginCertCheck/CertInfoList/*/CertName",
+		"/properties/OriginCertCheck/CertInfoList/*/EffectiveTime",
+		"/properties/OriginCertCheck/CertInfoList/*/ExpireTime",
 	})
 
 	opts = opts.WithCreateOnlyPropertyPaths([]string{
-		"/properties/AreaAccessRule",
-		"/properties/BrowserCache",
-		"/properties/Cache",
-		"/properties/CacheHost",
-		"/properties/CacheKey",
-		"/properties/Compression",
-		"/properties/ConditionalOrigin",
-		"/properties/CustomErrorPage",
-		"/properties/CustomizeAccessRule",
 		"/properties/Domain",
-		"/properties/DownloadSpeedLimit",
-		"/properties/FollowRedirect",
-		"/properties/HTTPS",
-		"/properties/HttpForcedRedirect",
-		"/properties/IPv6",
-		"/properties/IpAccessRule",
-		"/properties/MethodDeniedRule",
-		"/properties/MultiRange",
-		"/properties/NegativeCache",
-		"/properties/OfflineCache",
-		"/properties/Origin",
-		"/properties/OriginAccessRule",
-		"/properties/OriginArg",
-		"/properties/OriginCertCheck",
-		"/properties/OriginHost",
-		"/properties/OriginIPv6",
-		"/properties/OriginProtocol",
-		"/properties/OriginRange",
-		"/properties/OriginRetry",
-		"/properties/OriginRewrite",
-		"/properties/OriginSni",
-		"/properties/PageOptimization",
 		"/properties/Project",
-		"/properties/Quic",
-		"/properties/RedirectionRewrite",
-		"/properties/RefererAccessRule",
-		"/properties/RemoteAuth",
-		"/properties/RequestBlockRule",
-		"/properties/RequestHeader",
-		"/properties/Tags",
-		"/properties/ResponseHeader",
-		"/properties/RewriteHLS",
-		"/properties/RuleEngine",
-		"/properties/ServiceRegion",
 		"/properties/ServiceType",
-		"/properties/SignedUrlAuth",
-		"/properties/Timeout",
-		"/properties/UaAccessRule",
-		"/properties/UrlNormalize",
-		"/properties/VideoDrag",
 	})
 	opts = opts.WithCreateTimeoutInMinutes(0).WithDeleteTimeoutInMinutes(0)
 

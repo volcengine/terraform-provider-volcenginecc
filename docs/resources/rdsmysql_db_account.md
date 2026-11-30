@@ -18,18 +18,18 @@ resource "volcenginecc_rdsmysql_db_account" "RDSMySQLDBAccountDemo" {
   account_name     = "RDSMySQLDBAccountDemo"
   account_password = "********"
   account_type     = "Normal"
+
   account_privileges = [
     {
+      db_name                  = "test"
       account_privilege        = "Custom"
       account_privilege_detail = ["CREATE", "DROP", "REFERENCES", "INDEX"]
-    db_name = "test" },
-    {
-      account_privilege        = "Global"
-      account_privilege_detail = ["PROCESS", "REPLICATION SLAVE", "REPLICATION CLIENT", "DROP", "ALTER"]
-    db_name = "" }
+    }
   ]
-  host                    = "%"
-  table_column_privileges = []
+
+  global_account_privileges = ["PROCESS", "REPLICATION SLAVE", "REPLICATION CLIENT", "DROP", "ALTER"]
+  host                      = "%"
+  table_column_privileges   = []
 }
 ```
 
@@ -40,16 +40,17 @@ resource "volcenginecc_rdsmysql_db_account" "RDSMySQLDBAccountDemo" {
 
 - `account_name` (String) Database account name. Naming rules: Must be 2–32 characters long. Must start with a letter and end with a letter or number. Can contain letters, numbers, underscores (_), and hyphens (-). The account name must be unique within the instance. Certain reserved words cannot be used; for disabled reserved words, see the disabled word list. Note: The keywords root and admin can be used in high-privilege account names.
 - `account_password` (String) Database account password. Rules: Length must be 8–32 characters. Must include at least three of the following: uppercase letters, lowercase letters, numbers, special characters. Allowed special characters: !@#$%^&*()_+-=,.&?|/.
-- `account_type` (String) Account type. Value options: Super: high-privilege account. Normal: regular account.
+- `account_type` (String) Account type. Allowed values: Super: high-privilege account. Normal: normal account. Cannot be modified after creation.
 - `instance_id` (String) Instance ID.
 
 ### Optional
 
 - `account_desc` (String) Account information description, maximum length 256 characters.
-- `account_privileges` (Attributes Set) Specified database privilege information for the account. Note: When AccountType is set to Super, AccountPrivileges does not need to be specified.
+- `account_privileges` (Attributes Set) Specified database permission information for the account. Global permissions are set and retrieved separately through GlobalAccountPrivileges and are not returned in this list. If not set during an update, existing database permissions are retained; an empty list removes all database permissions; removing a database from the list revokes its corresponding permissions. Table and column permissions are managed independently. When AccountType is set to Super, you do not need to provide AccountPrivileges.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--account_privileges))
-- `host` (String) IP address from which the specified database account can access the database.
-- `table_column_privileges` (Attributes Set) Account table column permission settings.
+- `global_account_privileges` (Set of String) Global privileges for normal accounts. Allowed values: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. If not set during creation, the PROCESS, REPLICATION SLAVE, and REPLICATION CLIENT privileges automatically granted by the service are retained. If explicitly set, the list will override global privileges; an empty list removes all global privileges. If not set during update, current global privileges are retained. Global privileges in the original AccountPrivileges should be migrated to this property.
+- `host` (String) The IP address that the specified database account can use to access the database. If not set during creation, % is used, allowing all addresses. Cannot be set to an empty string. Super accounts must use %. Cannot be modified after creation.
+- `table_column_privileges` (Attributes Set) Table and column privilege settings for the account. If not set during update, original privileges are retained; an empty list removes all table and column privileges. Removing a database or table or column entry from the list revokes the corresponding privilege. If TablePrivileges and ColumnPrivileges are not set internally in the database, the original values are retained respectively; an empty list clears the corresponding scope.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--table_column_privileges))
 
 ### Read-Only
@@ -64,9 +65,9 @@ resource "volcenginecc_rdsmysql_db_account" "RDSMySQLDBAccountDemo" {
 
 Optional:
 
-- `account_privilege` (String) Type of database permission. Value options: ReadWrite: read and write permission. ReadOnly: read-only permission. DDLOnly: DDL permission only. DMLOnly: DML permission only. Custom: custom permission. Global: global permission. None: clear account permission. Note: When used as a request parameter, pay attention to the following: Only Global and None are allowed as values when used as request parameters. Permission type is single-select; passing multiple values will result in an error. Only the GrantDBAccountPrivilege API supports None as a value for AccountPrivilege. When AccountPrivilege is set to None and DBName is an empty string, all global permissions for the account are cleared. If DBName is set to a specific database, all permissions for the account in that database are cleared.
-- `account_privilege_detail` (Set of String) Account privilege information. When AccountPrivilege is set to Custom, the valid values for this field are: SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, REFERENCES, INDEX, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, EVENT, TRIGGER, CREATE ROUTINE, ALTER ROUTINE. When AccountPrivilege is set to Global, the valid values for this field are: PROCESS, REPLICATION SLAVE, REPLICATION CLIENT, SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, REFERENCES, INDEX, ALTER, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, SHOW DATABASES, CREATE TEMPORARY TABLES. Note: When used as a request parameter, this field is required if AccountPrivilege is set to Custom. In the CreateDBAccount API, REPLICATION SLAVE, PROCESS, and REPLICATION CLIENT global privileges are automatically granted to the account. Multiple values can be specified, separated by commas (,). The write mode is overwrite.
-- `db_name` (String) The name of the database for which account authorization needs to be modified or for which the account already has privileges. Note: When used as a request parameter in the CreateDBAccount and GrantDBAccountPrivilege APIs, ensure that the database corresponding to DBName already exists. For global privilege modifications, set DBName to an empty string.
+- `account_privilege` (String) Type of database privilege. Allowed values: ReadWrite: read and write privileges. ReadOnly: read-only privileges. DDLOnly: DDL privileges only. DMLOnly: DML privileges only. Custom: custom privileges. To revoke privileges, remove the corresponding database entry or set an empty list. None is not supported as a target privilege. Global privileges are set separately via GlobalAccountPrivileges; Global is not supported.
+- `account_privilege_detail` (Set of String) Detailed database privileges for the account. Required when AccountPrivilege is Custom; multiple values allowed: SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, REFERENCES, INDEX, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, EVENT, TRIGGER, CREATE ROUTINE, ALTER ROUTINE. Global privileges are set separately via GlobalAccountPrivileges.
+- `db_name` (String) Name of the database for which account authorization needs to be modified or for which the account already has privileges. Ensure the database exists when creating or updating. Global privileges are set separately via GlobalAccountPrivileges; do not use an empty string in this field to indicate global privileges.
 
 
 <a id="nestedatt--table_column_privileges"></a>
@@ -87,7 +88,7 @@ Optional:
 
 - `account_privilege_detail` (Set of String) Permission information for setting column permissions for the account. Values (multiple selections allowed): INSERT, REFERENCES, SELECT, UPDATE. Note: Use commas (,) to separate multiple permissions.
 - `column_name` (String) Name of the column for setting column permissions for the account.
-- `table_name` (String) Name of the database to which the table belongs for setting column permissions for the account.
+- `table_name` (String) Name of the table for setting column privileges for the account.
 
 
 <a id="nestedatt--table_column_privileges--table_privileges"></a>
