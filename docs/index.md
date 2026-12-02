@@ -89,22 +89,23 @@ The Volcenginecc provider first resolves source credentials and then optionally 
 
 ### Static credentials
 
-Static credentials can be provided by adding an public_key and private_key in-line in the volcengine provider block:
+Static credentials can be provided by adding `access_key` and `secret_key` in-line in the `volcenginecc` provider block:
 
 > **Warning**:
 > Hard-coded credentials are not recommended in any Terraform configuration and risks secret leakage should this file ever be committed to a public version control system.
 
 **Authentication Resolution and Requirements:**
 
-- **Explicit Profile Authentication**: An explicitly configured `profile` selects that Profile even if AK/SK environment variables are present.
-- **Explicit AK/SK Authentication**: `access_key`, `secret_key`, and optional `session_token` select static source credentials.
-- **Default Credential Provider**: When neither Profile nor AK/SK is explicitly configured, the SDK default credential chain is used.
-- **AssumeRole**: When `assume_role` is configured, it wraps an explicitly resolvable Profile or AK/SK source and supplies the final target-role credentials.
+- **Credential Resolution**: Environment variables fill fields not set in the Provider configuration. A complete `access_key` and `secret_key` pair, with optional `session_token`, takes precedence over Profile credentials.
+- **Profile Authentication**: When no complete AK/SK pair is available, `profile` or `file_path` selects CLI Profile credentials.
+- **Default Credential Provider**: When neither a complete AK/SK pair nor Profile inputs are available, the SDK default credential chain is used.
+- **AssumeRole**: When `assume_role` is configured, it wraps the selected source credentials (AK/SK, Profile, or the default credential chain) and supplies the final target-role credentials.
 - **Validation Rules**:
-    - Do not configure Profile and AK/SK together explicitly; ambiguous explicit sources return an error
+    - Configuring both complete AK/SK credentials and Profile inputs returns a warning; AK/SK credentials are used
     - The `file_path` parameter is optional. If not specified, the default file `~/.volcengine/config.json` is used
-    - A `ramrolearn` Profile cannot be combined with Provider-level `assume_role` in V1
-    - The opaque DefaultCredentialProvider chain cannot be combined with `assume_role` in V1; configure Profile or AK/SK explicitly or through their dedicated environment variables
+    - An IAM role Profile can be used as the source for Provider-level `assume_role`, subject to the source identity's STS permissions and the target role's trust policy
+
+**IAM role Profile:** A CLI Profile with `"mode": "iamrole"` uses its `access-key` and `secret-key` to assume `trn:iam::<account-id>:role/<role-name>` through STS AssumeRole; `account-id` and `role-name` are required. This does not change the `assume_role_trn` Terraform attribute or Terraform state.
 
 Usage:
 
@@ -260,7 +261,7 @@ The resolved route is captured for the STS endpoint when credentials are constru
 
 Required:
 
-- `assume_role_trn` (String) he TRN of the role to assume.
+- `assume_role_trn` (String) The TRN of the Volcengine IAM role to assume.
 
 Optional:
 

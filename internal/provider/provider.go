@@ -130,7 +130,7 @@ func (p *VolcengineCCProvider) Schema(ctx context.Context, request provider.Sche
 			"assume_role": schema.SingleNestedAttribute{
 				Attributes: map[string]schema.Attribute{
 					"assume_role_trn": schema.StringAttribute{
-						Description: "he TRN of the role to assume.",
+						Description: "The TRN of the Volcengine IAM role to assume.",
 						Required:    true,
 					},
 					"duration_seconds": schema.Int32Attribute{

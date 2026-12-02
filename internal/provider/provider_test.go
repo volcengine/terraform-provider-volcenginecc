@@ -1057,13 +1057,13 @@ func TestBuildCredentialsWrapsDefaultSourceForAssumeRole(t *testing.T) {
 	}
 }
 
-// TestBuildCredentialsWrapsRamRoleArnProfile verifies a Profile that resolves its
+// TestBuildCredentialsWrapsIAMRoleProfile verifies a Profile that resolves its
 // own role credentials remains a valid source for the Provider-level AssumeRole.
-func TestBuildCredentialsWrapsRamRoleArnProfile(t *testing.T) {
+func TestBuildCredentialsWrapsIAMRoleProfile(t *testing.T) {
 	profilePath := writeProfileConfig(t, `{
 		"profiles": {
 			"role-chain": {
-				"mode": "ramrolearn"
+				"mode": "iamrole"
 			}
 		}
 	}`)
@@ -1089,7 +1089,7 @@ func TestBuildCredentialsWrapsRamRoleArnProfile(t *testing.T) {
 		t.Fatalf("buildCredentialsWithFactory returned diagnostics: %v", diags)
 	}
 	if !factoryCalled || finalCredentials == nil {
-		t.Fatal("expected ramrolearn Profile to be wrapped for Provider AssumeRole")
+		t.Fatal("expected IAM role Profile to be wrapped for Provider AssumeRole")
 	}
 }
 
@@ -1116,4 +1116,40 @@ func writeProfileConfig(t *testing.T, content string) string {
 		t.Fatalf("write Profile configuration: %v", err)
 	}
 	return path
+}
+
+// TestBuildSourceCredentialsResolvesIAMRoleProfileModes verifies that the pinned
+// SDK resolves IAM role Profiles, including the legacy mode name that existing
+// CLI Profile files may still contain. The Profile omits account-id, so the SDK
+// fails its own validation before sending any STS request.
+func TestBuildSourceCredentialsResolvesIAMRoleProfileModes(t *testing.T) {
+	for _, mode := range []string{"iamrole", "IamRole", "ramrolearn", "RamRoleArn"} {
+		t.Run(mode, func(t *testing.T) {
+			profilePath := writeProfileConfig(t, fmt.Sprintf(`{
+				"profiles": {
+					"role": {
+						"mode": %q,
+						"access-key": "source-ak",
+						"secret-key": "source-sk",
+						"role-name": "terraform-execution"
+					}
+				}
+			}`, mode))
+
+			config := testConfigModel()
+			config.Profile = types.StringValue("role")
+			config.FilePath = types.StringValue(profilePath)
+			source, diags := buildSourceCredentials(config)
+			if diags.HasError() || source == nil {
+				t.Fatalf("buildSourceCredentials: credentials=%v diagnostics=%v", source, diags)
+			}
+			_, err := source.Get()
+			if err == nil {
+				t.Fatal("expected the SDK to reject the Profile without account-id")
+			}
+			if !strings.Contains(err.Error(), "account-id (required for iamrole mode)") {
+				t.Fatalf("mode %q was not resolved as an IAM role Profile: %v", mode, err)
+			}
+		})
+	}
 }
