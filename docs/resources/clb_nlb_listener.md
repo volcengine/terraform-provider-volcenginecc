@@ -2,29 +2,31 @@
 page_title: "volcenginecc_clb_nlb_listener Resource - terraform-provider-volcenginecc"
 subcategory: "CLB"
 description: |-
-  The listener monitors user access requests received by the NLB instance based on the specified protocol and port. NLB forwards requests to healthy backend servers in the associated server group according to the scheduling algorithm configured for that group.
+  The network load balancer (NLB) listener listens for access requests received by the instance on the specified protocol and port, and forwards the requests to the associated backend server group.
 ---
 
 # volcenginecc_clb_nlb_listener (Resource)
 
-The listener monitors user access requests received by the NLB instance based on the specified protocol and port. NLB forwards requests to healthy backend servers in the associated server group according to the scheduling algorithm configured for that group.
+The network load balancer (NLB) listener listens for access requests received by the instance on the specified protocol and port, and forwards the requests to the associated backend server group.
 
 ## Example Usage
 
 ```terraform
 resource "volcenginecc_clb_nlb_listener" "CLBNLBListenerDemo" {
-  load_balancer_id   = "nlb-11zz9w3jqptz449iegfwvxxxx"
+  load_balancer_id   = "nlb-xxxxxxxx"
   protocol           = "TCP"
-  port               = 0
-  server_group_id    = "rsp-11zz9wdewa3uo49ieggq8xxxx"
+  port               = 80
+  server_group_id    = "rsp-xxxxxxxx"
   connection_timeout = 60
   description        = "CLBNLBListenerDemo description"
   enabled            = true
   listener_name      = "CLBNLBListenerDemo"
+
   tags = [
     {
-      key = "env"
-    value = "Test" }
+      key   = "env"
+      value = "Test"
+    }
   ]
 }
 ```
@@ -34,56 +36,74 @@ resource "volcenginecc_clb_nlb_listener" "CLBNLBListenerDemo" {
 
 ### Required
 
-- `load_balancer_id` (String) Load balancer instance ID
-- `port` (Number) Port on which the listener receives requests. 0 indicates all-port listening is enabled.
-- `protocol` (String) Listener protocol type: TCP, UDP, TLS
-- `server_group_id` (String) Server group ID associated with the listener
+- `load_balancer_id` (String) Network load balancer instance ID.
+- `port` (Number) Port used by the listener to receive requests. Valid range: 0–65535.
+- `protocol` (String) Listener protocol.
+- `server_group_id` (String) Backend server group ID associated with the listener.
 
 ### Optional
 
-- `certificate_id` (String) TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.
-- `connection_timeout` (Number) Listener connection timeout (seconds)
-- `description` (String) Listener description
-- `enabled` (Boolean) Listener enabled: true (enabled); false (disabled)
-- `end_port` (Number) End port for all-port listening. Valid only when Port is 0.
-- `health` (Attributes Set) Backend instance health check response information
- Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--health))
-- `listener_name` (String) Listener name
-- `security_policy_id` (String) TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls_cipher_policy_1_0 .tls_cipher_policy_1_1 .tls_cipher_policy_1_2 .tls_cipher_policy_1_2_strict .tls_cipher_policy_1_2_strict_with_1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.
-- `start_port` (Number) Start port for all-port listening. Valid only when Port is 0.
-- `tags` (Attributes Set) Resource tags
+- `ca_certificate_id` (String) CA certificate ID used for mutual authentication.
+- `ca_certificate_source` (String) Source of the CA certificate.
+- `ca_enabled` (Boolean) Whether mutual authentication is enabled.
+- `certificate_id` (String) Server certificate ID bound to the listener.
+- `certificate_source` (String) Source of the server certificate.
+- `connection_timeout` (Number) Listener connection timeout, in seconds.
+- `description` (String) Listener description. Length must be 0–255 characters.
+- `enabled` (Boolean) Whether to enable the listener.
+- `end_port` (Number) End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.
+- `listener_name` (String) Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.
+- `pca_certificate_id` (String) Private Certificate Authority (PCA) certificate ID.
+- `security_policy_id` (String) TLS security policy ID.
+- `security_policy_type` (String) TLS security policy type.
+- `start_port` (Number) Start port for all-port listening. Valid range: 1–65535.
+- `tags` (Attributes Set) Listener tag list.
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--tags))
 
 ### Read-Only
 
+- `account_id` (String) Account ID to which the resource belongs.
 - `created_time` (String) Listener creation time
+- `health` (Attributes) Listener health check information. (see [below for nested schema](#nestedatt--health))
 - `id` (String) Uniquely identifies the resource.
-- `listener_id` (String) Listener unique identifier
-- `status` (String) Listener status
-- `updated_time` (String) Listener's most recent operation time
-
-<a id="nestedatt--health"></a>
-### Nested Schema for `health`
-
-Optional:
-
-- `instance_id` (String) Backend server instance ID or IP address
-- `ip` (String) Backend server IP address
-- `port` (Number) Port on which the backend server provides services
-- `server_id` (String) Backend server ID
-- `server_type` (String) Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)
-- `status` (String) Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)
-- `updated_time` (String) Last update time of health status
-- `zone_id` (String) Zone ID where the backend server receives traffic
-
+- `listener_id` (String) Network load balancer listener ID.
+- `status` (String) Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.
+- `updated_time` (String) Last update time of the listener.
 
 <a id="nestedatt--tags"></a>
 ### Nested Schema for `tags`
 
 Optional:
 
-- `key` (String) Tag key
-- `value` (String) Tag value
+- `key` (String) User tag key. Length must be 1–128 characters.
+- `value` (String) User tag value. Length must be 0–256 characters. Case-sensitive.
+
+
+<a id="nestedatt--health"></a>
+### Nested Schema for `health`
+
+Read-Only:
+
+- `healthy_count` (Number) Number of healthy backend servers.
+- `results` (Attributes List) List of backend server health check results.
+ Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--health--results))
+- `server_group_id` (String) Backend server group ID associated with the listener.
+- `status` (String) Listener health check status.
+- `unhealthy_count` (Number) Number of unhealthy backend servers.
+
+<a id="nestedatt--health--results"></a>
+### Nested Schema for `health.results`
+
+Read-Only:
+
+- `instance_id` (String) Instance ID where the backend server resides.
+- `ip` (String) Private IP address of the backend server.
+- `port` (Number) Port on which the backend server receives requests.
+- `server_id` (String) Backend server ID.
+- `server_type` (String) Backend server type.
+- `status` (String) Backend server health status.
+- `update_time` (String) Last update time of the health check result.
+- `zone_id` (String) Availability zone ID where the backend server resides.
 
 ## Import
 

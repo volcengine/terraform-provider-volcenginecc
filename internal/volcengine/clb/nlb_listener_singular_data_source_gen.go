@@ -22,27 +22,82 @@ func init() {
 // This Terraform data source corresponds to the Cloud Control Volcengine::CLB::NLBListener resource.
 func nLBListenerDataSource(ctx context.Context) (datasource.DataSource, error) {
 	attributes := map[string]schema.Attribute{ /*START SCHEMA*/
+		// Property: AccountId
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Account ID to which the resource belongs.",
+		//	  "type": "string"
+		//	}
+		"account_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "Account ID to which the resource belongs.",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
+		// Property: CACertificateId
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "CA certificate ID used for mutual authentication.",
+		//	  "type": "string"
+		//	}
+		"ca_certificate_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "CA certificate ID used for mutual authentication.",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
+		// Property: CACertificateSource
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Source of the CA certificate.",
+		//	  "type": "string"
+		//	}
+		"ca_certificate_source": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "Source of the CA certificate.",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
+		// Property: CAEnabled
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Whether mutual authentication is enabled.",
+		//	  "type": "boolean"
+		//	}
+		"ca_enabled": schema.BoolAttribute{ /*START ATTRIBUTE*/
+			Description: "Whether mutual authentication is enabled.",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
 		// Property: CertificateId
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.",
+		//	  "description": "Server certificate ID bound to the listener.",
 		//	  "type": "string"
 		//	}
 		"certificate_id": schema.StringAttribute{ /*START ATTRIBUTE*/
-			Description: "TLS listener server certificate ID. Only SSL certificates from the certificate center are supported.",
+			Description: "Server certificate ID bound to the listener.",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
+		// Property: CertificateSource
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Source of the server certificate.",
+		//	  "type": "string"
+		//	}
+		"certificate_source": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "Source of the server certificate.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: ConnectionTimeout
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Listener connection timeout (seconds)",
+		//	  "description": "Listener connection timeout, in seconds.",
 		//	  "format": "int64",
 		//	  "type": "integer"
 		//	}
 		"connection_timeout": schema.Int64Attribute{ /*START ATTRIBUTE*/
-			Description: "Listener connection timeout (seconds)",
+			Description: "Listener connection timeout, in seconds.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: CreatedTime
@@ -60,278 +115,345 @@ func nLBListenerDataSource(ctx context.Context) (datasource.DataSource, error) {
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Listener description",
+		//	  "description": "Listener description. Length must be 0–255 characters.",
+		//	  "maxLength": 255,
 		//	  "type": "string"
 		//	}
 		"description": schema.StringAttribute{ /*START ATTRIBUTE*/
-			Description: "Listener description",
+			Description: "Listener description. Length must be 0–255 characters.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: Enabled
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Listener enabled: true (enabled); false (disabled)",
+		//	  "description": "Whether to enable the listener.",
 		//	  "type": "boolean"
 		//	}
 		"enabled": schema.BoolAttribute{ /*START ATTRIBUTE*/
-			Description: "Listener enabled: true (enabled); false (disabled)",
+			Description: "Whether to enable the listener.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: EndPort
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "End port for all-port listening. Valid only when Port is 0.",
+		//	  "description": "End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.",
 		//	  "format": "int64",
 		//	  "maximum": 65535,
 		//	  "minimum": 1,
 		//	  "type": "integer"
 		//	}
 		"end_port": schema.Int64Attribute{ /*START ATTRIBUTE*/
-			Description: "End port for all-port listening. Valid only when Port is 0.",
+			Description: "End port for all-port listening. Valid range: 1–65535. Must be greater than StartPort.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: Health
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Backend instance health check response information",
-		//	  "insertionOrder": false,
-		//	  "items": {
-		//	    "properties": {
-		//	      "InstanceId": {
-		//	        "description": "Backend server instance ID or IP address",
-		//	        "type": "string"
-		//	      },
-		//	      "Ip": {
-		//	        "description": "Backend server IP address",
-		//	        "type": "string"
-		//	      },
-		//	      "Port": {
-		//	        "description": "Port on which the backend server provides services",
-		//	        "format": "int64",
-		//	        "maximum": 65535,
-		//	        "minimum": 1,
-		//	        "type": "integer"
-		//	      },
-		//	      "ServerId": {
-		//	        "description": "Backend server ID",
-		//	        "type": "string"
-		//	      },
-		//	      "ServerType": {
-		//	        "description": "Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)",
-		//	        "enum": [
-		//	          "ecs",
-		//	          "eni",
-		//	          "ip"
-		//	        ],
-		//	        "type": "string"
-		//	      },
-		//	      "Status": {
-		//	        "description": "Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)",
-		//	        "enum": [
-		//	          "Up",
-		//	          "Down",
-		//	          "Unused"
-		//	        ],
-		//	        "type": "string"
-		//	      },
-		//	      "UpdatedTime": {
-		//	        "description": "Last update time of health status",
-		//	        "type": "string"
-		//	      },
-		//	      "ZoneId": {
-		//	        "description": "Zone ID where the backend server receives traffic",
-		//	        "type": "string"
-		//	      }
+		//	  "description": "Listener health check information.",
+		//	  "properties": {
+		//	    "HealthyCount": {
+		//	      "description": "Number of healthy backend servers.",
+		//	      "format": "int64",
+		//	      "type": "integer"
 		//	    },
-		//	    "type": "object"
+		//	    "Results": {
+		//	      "description": "List of backend server health check results.",
+		//	      "items": {
+		//	        "properties": {
+		//	          "InstanceId": {
+		//	            "description": "Instance ID where the backend server resides.",
+		//	            "type": "string"
+		//	          },
+		//	          "Ip": {
+		//	            "description": "Private IP address of the backend server.",
+		//	            "type": "string"
+		//	          },
+		//	          "Port": {
+		//	            "description": "Port on which the backend server receives requests.",
+		//	            "format": "int64",
+		//	            "type": "integer"
+		//	          },
+		//	          "ServerId": {
+		//	            "description": "Backend server ID.",
+		//	            "type": "string"
+		//	          },
+		//	          "ServerType": {
+		//	            "description": "Backend server type.",
+		//	            "type": "string"
+		//	          },
+		//	          "Status": {
+		//	            "description": "Backend server health status.",
+		//	            "type": "string"
+		//	          },
+		//	          "UpdateTime": {
+		//	            "description": "Last update time of the health check result.",
+		//	            "type": "string"
+		//	          },
+		//	          "ZoneId": {
+		//	            "description": "Availability zone ID where the backend server resides.",
+		//	            "type": "string"
+		//	          }
+		//	        },
+		//	        "type": "object"
+		//	      },
+		//	      "type": "array"
+		//	    },
+		//	    "ServerGroupId": {
+		//	      "description": "Backend server group ID associated with the listener.",
+		//	      "type": "string"
+		//	    },
+		//	    "Status": {
+		//	      "description": "Listener health check status.",
+		//	      "type": "string"
+		//	    },
+		//	    "UnhealthyCount": {
+		//	      "description": "Number of unhealthy backend servers.",
+		//	      "format": "int64",
+		//	      "type": "integer"
+		//	    }
 		//	  },
-		//	  "type": "array",
-		//	  "uniqueItems": true
+		//	  "type": "object"
 		//	}
-		"health": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
-			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
-				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
-					// Property: InstanceId
-					"instance_id": schema.StringAttribute{ /*START ATTRIBUTE*/
-						Description: "Backend server instance ID or IP address",
-						Computed:    true,
-					}, /*END ATTRIBUTE*/
-					// Property: Ip
-					"ip": schema.StringAttribute{ /*START ATTRIBUTE*/
-						Description: "Backend server IP address",
-						Computed:    true,
-					}, /*END ATTRIBUTE*/
-					// Property: Port
-					"port": schema.Int64Attribute{ /*START ATTRIBUTE*/
-						Description: "Port on which the backend server provides services",
-						Computed:    true,
-					}, /*END ATTRIBUTE*/
-					// Property: ServerId
-					"server_id": schema.StringAttribute{ /*START ATTRIBUTE*/
-						Description: "Backend server ID",
-						Computed:    true,
-					}, /*END ATTRIBUTE*/
-					// Property: ServerType
-					"server_type": schema.StringAttribute{ /*START ATTRIBUTE*/
-						Description: "Backend server type: ecs (cloud server instance, i.e., primary network interface); eni (secondary network interface); ip (IP address)",
-						Computed:    true,
-					}, /*END ATTRIBUTE*/
-					// Property: Status
-					"status": schema.StringAttribute{ /*START ATTRIBUTE*/
-						Description: "Backend server health status: Up (normal); Down (abnormal); Unused (not in use—NLB instance has disabled cross-zone forwarding and there is no traffic from this backend server's zone)",
-						Computed:    true,
-					}, /*END ATTRIBUTE*/
-					// Property: UpdatedTime
-					"updated_time": schema.StringAttribute{ /*START ATTRIBUTE*/
-						Description: "Last update time of health status",
-						Computed:    true,
-					}, /*END ATTRIBUTE*/
-					// Property: ZoneId
-					"zone_id": schema.StringAttribute{ /*START ATTRIBUTE*/
-						Description: "Zone ID where the backend server receives traffic",
-						Computed:    true,
-					}, /*END ATTRIBUTE*/
-				}, /*END SCHEMA*/
-			}, /*END NESTED OBJECT*/
-			Description: "Backend instance health check response information",
+		"health": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
+			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+				// Property: HealthyCount
+				"healthy_count": schema.Int64Attribute{ /*START ATTRIBUTE*/
+					Description: "Number of healthy backend servers.",
+					Computed:    true,
+				}, /*END ATTRIBUTE*/
+				// Property: Results
+				"results": schema.ListNestedAttribute{ /*START ATTRIBUTE*/
+					NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
+						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+							// Property: InstanceId
+							"instance_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+								Description: "Instance ID where the backend server resides.",
+								Computed:    true,
+							}, /*END ATTRIBUTE*/
+							// Property: Ip
+							"ip": schema.StringAttribute{ /*START ATTRIBUTE*/
+								Description: "Private IP address of the backend server.",
+								Computed:    true,
+							}, /*END ATTRIBUTE*/
+							// Property: Port
+							"port": schema.Int64Attribute{ /*START ATTRIBUTE*/
+								Description: "Port on which the backend server receives requests.",
+								Computed:    true,
+							}, /*END ATTRIBUTE*/
+							// Property: ServerId
+							"server_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+								Description: "Backend server ID.",
+								Computed:    true,
+							}, /*END ATTRIBUTE*/
+							// Property: ServerType
+							"server_type": schema.StringAttribute{ /*START ATTRIBUTE*/
+								Description: "Backend server type.",
+								Computed:    true,
+							}, /*END ATTRIBUTE*/
+							// Property: Status
+							"status": schema.StringAttribute{ /*START ATTRIBUTE*/
+								Description: "Backend server health status.",
+								Computed:    true,
+							}, /*END ATTRIBUTE*/
+							// Property: UpdateTime
+							"update_time": schema.StringAttribute{ /*START ATTRIBUTE*/
+								Description: "Last update time of the health check result.",
+								Computed:    true,
+							}, /*END ATTRIBUTE*/
+							// Property: ZoneId
+							"zone_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+								Description: "Availability zone ID where the backend server resides.",
+								Computed:    true,
+							}, /*END ATTRIBUTE*/
+						}, /*END SCHEMA*/
+					}, /*END NESTED OBJECT*/
+					Description: "List of backend server health check results.",
+					Computed:    true,
+				}, /*END ATTRIBUTE*/
+				// Property: ServerGroupId
+				"server_group_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+					Description: "Backend server group ID associated with the listener.",
+					Computed:    true,
+				}, /*END ATTRIBUTE*/
+				// Property: Status
+				"status": schema.StringAttribute{ /*START ATTRIBUTE*/
+					Description: "Listener health check status.",
+					Computed:    true,
+				}, /*END ATTRIBUTE*/
+				// Property: UnhealthyCount
+				"unhealthy_count": schema.Int64Attribute{ /*START ATTRIBUTE*/
+					Description: "Number of unhealthy backend servers.",
+					Computed:    true,
+				}, /*END ATTRIBUTE*/
+			}, /*END SCHEMA*/
+			Description: "Listener health check information.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: ListenerId
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Listener unique identifier",
+		//	  "description": "Network load balancer listener ID.",
 		//	  "type": "string"
 		//	}
 		"listener_id": schema.StringAttribute{ /*START ATTRIBUTE*/
-			Description: "Listener unique identifier",
+			Description: "Network load balancer listener ID.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: ListenerName
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Listener name",
+		//	  "description": "Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.",
+		//	  "maxLength": 128,
+		//	  "minLength": 1,
 		//	  "type": "string"
 		//	}
 		"listener_name": schema.StringAttribute{ /*START ATTRIBUTE*/
-			Description: "Listener name",
+			Description: "Listener name. Must start with a letter, number, or Chinese character. Can include letters, numbers, Chinese characters, periods (.), underscores (_), and hyphens (-). Length must be 1–128 characters.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: LoadBalancerId
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Load balancer instance ID",
+		//	  "description": "Network load balancer instance ID.",
 		//	  "type": "string"
 		//	}
 		"load_balancer_id": schema.StringAttribute{ /*START ATTRIBUTE*/
-			Description: "Load balancer instance ID",
+			Description: "Network load balancer instance ID.",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
+		// Property: PCACertificateId
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Private Certificate Authority (PCA) certificate ID.",
+		//	  "type": "string"
+		//	}
+		"pca_certificate_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "Private Certificate Authority (PCA) certificate ID.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: Port
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Port on which the listener receives requests. 0 indicates all-port listening is enabled.",
+		//	  "description": "Port used by the listener to receive requests. Valid range: 0–65535.",
 		//	  "format": "int64",
 		//	  "maximum": 65535,
 		//	  "minimum": 0,
 		//	  "type": "integer"
 		//	}
 		"port": schema.Int64Attribute{ /*START ATTRIBUTE*/
-			Description: "Port on which the listener receives requests. 0 indicates all-port listening is enabled.",
+			Description: "Port used by the listener to receive requests. Valid range: 0–65535.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: Protocol
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Listener protocol type: TCP, UDP, TLS",
-		//	  "enum": [
-		//	    "TCP",
-		//	    "UDP",
-		//	    "TLS"
-		//	  ],
+		//	  "description": "Listener protocol.",
 		//	  "type": "string"
 		//	}
 		"protocol": schema.StringAttribute{ /*START ATTRIBUTE*/
-			Description: "Listener protocol type: TCP, UDP, TLS",
+			Description: "Listener protocol.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: SecurityPolicyId
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls_cipher_policy_1_0 .tls_cipher_policy_1_1 .tls_cipher_policy_1_2 .tls_cipher_policy_1_2_strict .tls_cipher_policy_1_2_strict_with_1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.",
+		//	  "description": "TLS security policy ID.",
 		//	  "type": "string"
 		//	}
 		"security_policy_id": schema.StringAttribute{ /*START ATTRIBUTE*/
-			Description: "TLS security policy ID. Supports both system security policies and custom security policies. System security policy values: .tls_cipher_policy_1_0 .tls_cipher_policy_1_1 .tls_cipher_policy_1_2 .tls_cipher_policy_1_2_strict .tls_cipher_policy_1_2_strict_with_1_3. For custom security policies, enter the custom security policy ID. This parameter is required when Protocol is TLS.",
+			Description: "TLS security policy ID.",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
+		// Property: SecurityPolicyType
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "TLS security policy type.",
+		//	  "type": "string"
+		//	}
+		"security_policy_type": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "TLS security policy type.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: ServerGroupId
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Server group ID associated with the listener",
+		//	  "description": "Backend server group ID associated with the listener.",
 		//	  "type": "string"
 		//	}
 		"server_group_id": schema.StringAttribute{ /*START ATTRIBUTE*/
-			Description: "Server group ID associated with the listener",
+			Description: "Backend server group ID associated with the listener.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: StartPort
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Start port for all-port listening. Valid only when Port is 0.",
+		//	  "description": "Start port for all-port listening. Valid range: 1–65535.",
 		//	  "format": "int64",
 		//	  "maximum": 65535,
 		//	  "minimum": 1,
 		//	  "type": "integer"
 		//	}
 		"start_port": schema.Int64Attribute{ /*START ATTRIBUTE*/
-			Description: "Start port for all-port listening. Valid only when Port is 0.",
+			Description: "Start port for all-port listening. Valid range: 1–65535.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: Status
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Listener status",
+		//	  "description": "Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.",
+		//	  "enum": [
+		//	    "Creating",
+		//	    "Active",
+		//	    "Disabled",
+		//	    "Deleting"
+		//	  ],
 		//	  "type": "string"
 		//	}
 		"status": schema.StringAttribute{ /*START ATTRIBUTE*/
-			Description: "Listener status",
+			Description: "Listener status. Creating: Creating. Active: Running. Disabled: Disabled. Deleting: Deleting.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: Tags
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Resource tags",
+		//	  "description": "Listener tag list.",
 		//	  "insertionOrder": false,
 		//	  "items": {
 		//	    "properties": {
 		//	      "Key": {
-		//	        "description": "Tag key",
+		//	        "description": "User tag key. Length must be 1–128 characters.",
+		//	        "maxLength": 128,
+		//	        "minLength": 1,
 		//	        "type": "string"
 		//	      },
 		//	      "Value": {
-		//	        "description": "Tag value",
+		//	        "description": "User tag value. Length must be 0–256 characters. Case-sensitive.",
+		//	        "maxLength": 256,
+		//	        "minLength": 0,
 		//	        "type": "string"
 		//	      }
 		//	    },
 		//	    "required": [
-		//	      "Key",
-		//	      "Value"
+		//	      "Key"
 		//	    ],
 		//	    "type": "object"
 		//	  },
+		//	  "maxItems": 50,
 		//	  "type": "array",
 		//	  "uniqueItems": true
 		//	}
@@ -340,28 +462,28 @@ func nLBListenerDataSource(ctx context.Context) (datasource.DataSource, error) {
 				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
 					// Property: Key
 					"key": schema.StringAttribute{ /*START ATTRIBUTE*/
-						Description: "Tag key",
+						Description: "User tag key. Length must be 1–128 characters.",
 						Computed:    true,
 					}, /*END ATTRIBUTE*/
 					// Property: Value
 					"value": schema.StringAttribute{ /*START ATTRIBUTE*/
-						Description: "Tag value",
+						Description: "User tag value. Length must be 0–256 characters. Case-sensitive.",
 						Computed:    true,
 					}, /*END ATTRIBUTE*/
 				}, /*END SCHEMA*/
 			}, /*END NESTED OBJECT*/
-			Description: "Resource tags",
+			Description: "Listener tag list.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: UpdatedTime
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Listener's most recent operation time",
+		//	  "description": "Last update time of the listener.",
 		//	  "type": "string"
 		//	}
 		"updated_time": schema.StringAttribute{ /*START ATTRIBUTE*/
-			Description: "Listener's most recent operation time",
+			Description: "Last update time of the listener.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 	} /*END SCHEMA*/
@@ -381,31 +503,42 @@ func nLBListenerDataSource(ctx context.Context) (datasource.DataSource, error) {
 	opts = opts.WithCloudControlTypeName("Volcengine::CLB::NLBListener").WithTerraformTypeName("volcenginecc_clb_nlb_listener")
 	opts = opts.WithTerraformSchema(schema)
 	opts = opts.WithAttributeNameMap(map[string]string{
-		"certificate_id":     "CertificateId",
-		"connection_timeout": "ConnectionTimeout",
-		"created_time":       "CreatedTime",
-		"description":        "Description",
-		"enabled":            "Enabled",
-		"end_port":           "EndPort",
-		"health":             "Health",
-		"instance_id":        "InstanceId",
-		"ip":                 "Ip",
-		"key":                "Key",
-		"listener_id":        "ListenerId",
-		"listener_name":      "ListenerName",
-		"load_balancer_id":   "LoadBalancerId",
-		"port":               "Port",
-		"protocol":           "Protocol",
-		"security_policy_id": "SecurityPolicyId",
-		"server_group_id":    "ServerGroupId",
-		"server_id":          "ServerId",
-		"server_type":        "ServerType",
-		"start_port":         "StartPort",
-		"status":             "Status",
-		"tags":               "Tags",
-		"updated_time":       "UpdatedTime",
-		"value":              "Value",
-		"zone_id":            "ZoneId",
+		"account_id":            "AccountId",
+		"ca_certificate_id":     "CACertificateId",
+		"ca_certificate_source": "CACertificateSource",
+		"ca_enabled":            "CAEnabled",
+		"certificate_id":        "CertificateId",
+		"certificate_source":    "CertificateSource",
+		"connection_timeout":    "ConnectionTimeout",
+		"created_time":          "CreatedTime",
+		"description":           "Description",
+		"enabled":               "Enabled",
+		"end_port":              "EndPort",
+		"health":                "Health",
+		"healthy_count":         "HealthyCount",
+		"instance_id":           "InstanceId",
+		"ip":                    "Ip",
+		"key":                   "Key",
+		"listener_id":           "ListenerId",
+		"listener_name":         "ListenerName",
+		"load_balancer_id":      "LoadBalancerId",
+		"pca_certificate_id":    "PCACertificateId",
+		"port":                  "Port",
+		"protocol":              "Protocol",
+		"results":               "Results",
+		"security_policy_id":    "SecurityPolicyId",
+		"security_policy_type":  "SecurityPolicyType",
+		"server_group_id":       "ServerGroupId",
+		"server_id":             "ServerId",
+		"server_type":           "ServerType",
+		"start_port":            "StartPort",
+		"status":                "Status",
+		"tags":                  "Tags",
+		"unhealthy_count":       "UnhealthyCount",
+		"update_time":           "UpdateTime",
+		"updated_time":          "UpdatedTime",
+		"value":                 "Value",
+		"zone_id":               "ZoneId",
 	})
 
 	v, err := generic.NewSingularDataSource(ctx, opts...)
