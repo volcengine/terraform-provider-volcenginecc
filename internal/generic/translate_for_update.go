@@ -34,11 +34,13 @@ func translateMap(data interface{}, attribute map[string]schema.Attribute, ccToT
 				continue
 			}
 			if attributeValue, ok := attribute[ccKey]; ok {
-				//if readonly attribute delete
-				//if attributeValue.IsComputed() && !attributeValue.IsRequired() && !attributeValue.IsOptional() {
-				//	delete(v, key)
-				//	continue
-				//}
+				// Read-only Cloud Control properties are computed-only in the Terraform schema.
+				// Leaving them in the update document makes JSON Patch try to add, replace, or
+				// remove them, and UpdateResource rejects that as a readonly property change.
+				if attributeValue.IsComputed() && !attributeValue.IsRequired() && !attributeValue.IsOptional() {
+					delete(v, key)
+					continue
+				}
 				switch attributeValue.GetType().(type) {
 				case types.ListType:
 					convert, ok := attributeValue.(schema.ListNestedAttribute)
