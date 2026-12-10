@@ -33,6 +33,7 @@ Data Source schema for Volcengine::WAF::CustomBot
 - `rule_tag` (String) Rule tags
 - `update_time` (String) Update time
 - `verification_exemption_time` (Number) Verification exemption time
+- `waf_instance_id` (String) WAF instance ID. Used to identify instances across regions.
 
 <a id="nestedatt--accurate"></a>
 ### Nested Schema for `accurate`

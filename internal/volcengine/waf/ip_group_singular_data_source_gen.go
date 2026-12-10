@@ -133,6 +133,17 @@ func ipGroupDataSource(ctx context.Context) (datasource.DataSource, error) {
 			Description: "Last Updated",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
+		// Property: WAFInstanceId
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "WAF instance ID. Used to locate the instance across Regions.",
+		//	  "type": "string"
+		//	}
+		"waf_instance_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "WAF instance ID. Used to locate the instance across Regions.",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
 	} /*END SCHEMA*/
 
 	attributes["id"] = schema.StringAttribute{
@@ -150,15 +161,16 @@ func ipGroupDataSource(ctx context.Context) (datasource.DataSource, error) {
 	opts = opts.WithCloudControlTypeName("Volcengine::WAF::IpGroup").WithTerraformTypeName("volcenginecc_waf_ip_group")
 	opts = opts.WithTerraformSchema(schema)
 	opts = opts.WithAttributeNameMap(map[string]string{
-		"ip_count":      "IpCount",
-		"ip_group_id":   "IpGroupId",
-		"ip_list":       "IpList",
-		"name":          "Name",
-		"related_rules": "RelatedRules",
-		"rule_name":     "RuleName",
-		"rule_tag":      "RuleTag",
-		"rule_type":     "RuleType",
-		"update_time":   "UpdateTime",
+		"ip_count":        "IpCount",
+		"ip_group_id":     "IpGroupId",
+		"ip_list":         "IpList",
+		"name":            "Name",
+		"related_rules":   "RelatedRules",
+		"rule_name":       "RuleName",
+		"rule_tag":        "RuleTag",
+		"rule_type":       "RuleType",
+		"update_time":     "UpdateTime",
+		"waf_instance_id": "WAFInstanceId",
 	})
 
 	v, err := generic.NewSingularDataSource(ctx, opts...)

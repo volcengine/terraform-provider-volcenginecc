@@ -84,7 +84,8 @@
       "/properties/Name",
       "/properties/Url",
       "/properties/RuleTag",
-      "/properties/ProjectName"
+      "/properties/ProjectName",
+      "/properties/WAFInstanceId"
     ],
     "required": [
       "/properties/Host"
@@ -117,7 +118,8 @@
   },
   "primaryIdentifier": [
     "/properties/Host",
-    "/properties/RuleId"
+    "/properties/RuleId",
+    "/properties/WAFInstanceId"
   ],
   "properties": {
     "AccurateGroup": {
@@ -230,6 +232,10 @@
     },
     "Url": {
       "description": "URL match path. Supports wildcards * and ?, where * matches zero or more characters and ? matches a single character. When AccurateGroup exists, Url and AccurateGroup are in an AND relationship.",
+      "type": "string"
+    },
+    "WAFInstanceId": {
+      "description": "WAF instance ID. Used to locate instances across regions.",
       "type": "string"
     },
     "WSCdnByteThreshold": {

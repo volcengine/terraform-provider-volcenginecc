@@ -26,6 +26,10 @@ resource "volcenginecc_waf_ip_group" "example" {
 - `ip_list` (Set of String) IP Address or Address Range List
 - `name` (String) IP Address Group Name
 
+### Optional
+
+- `waf_instance_id` (String) WAF instance ID. Used to locate the instance across Regions.
+
 ### Read-Only
 
 - `id` (String) Uniquely identifies the resource.
@@ -49,5 +53,5 @@ Read-Only:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import volcenginecc_waf_ip_group.example "ip_group_id"
+$ terraform import volcenginecc_waf_ip_group.example "ip_group_id|waf_instance_id"
 ```

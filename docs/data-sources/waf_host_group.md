@@ -29,6 +29,7 @@ Data Source schema for Volcengine::WAF::HostGroup
 - `project_name` (String) Project name.
 - `related_rules` (Attributes List) Associated rule list. (see [below for nested schema](#nestedatt--related_rules))
 - `update_time` (String) Domain group update time.
+- `waf_instance_id` (String) WAF instance ID. Used to locate instances across regions.
 
 <a id="nestedatt--related_rules"></a>
 ### Nested Schema for `related_rules`

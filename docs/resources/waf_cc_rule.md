@@ -59,6 +59,7 @@ resource "volcenginecc_waf_cc_rule" "primary_waf_ccrule_case_2" {
 - `effect_time` (Number) Action duration. Unit: seconds. Range: 1–86400
 - `exemption_time` (Number) Exemption time for CAPTCHA or JS challenge. Unit: seconds. Range: 1–3600
 - `project_name` (String) Project name, which is the project associated with the current resource. Only projects with permissions under the current identity can be associated
+- `waf_instance_id` (String) WAF instance ID. Used to locate instances across regions.
 - `ws_cdn_byte_threshold` (Number) Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1
 - `ws_cdn_enable` (Number) Websocket traffic statistics switch. 0: Off (default); 1: On. If enabled, WSCdnByteThreshold/WSCdnFrameThreshold/WSCdnUnit must also be configured
 - `ws_cdn_frame_threshold` (Number) Websocket connection frame threshold. Required only when WSCdnEnable=1.
@@ -113,5 +114,5 @@ Optional:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import volcenginecc_waf_cc_rule.example "host|rule_id"
+$ terraform import volcenginecc_waf_cc_rule.example "host|rule_id|waf_instance_id"
 ```

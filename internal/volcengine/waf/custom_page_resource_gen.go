@@ -395,6 +395,21 @@ func customPageResource(ctx context.Context) (resource.Resource, error) {
 			Description: "URL path where the rule takes effect.",
 			Required:    true,
 		}, /*END ATTRIBUTE*/
+		// Property: WAFInstanceId
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "WAF instance ID. Used to locate instances across Regions.",
+		//	  "type": "string"
+		//	}
+		"waf_instance_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "WAF instance ID. Used to locate instances across Regions.",
+			Optional:    true,
+			Computed:    true,
+			PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
+				stringplanmodifier.UseStateForUnknown(),
+			}, /*END PLAN MODIFIERS*/
+		}, /*END ATTRIBUTE*/
 	} /*END SCHEMA*/
 
 	// Corresponds to Cloud Control primaryIdentifier.
@@ -417,31 +432,32 @@ func customPageResource(ctx context.Context) (resource.Resource, error) {
 	opts = opts.WithCloudControlTypeName("Volcengine::WAF::CustomPage").WithTerraformTypeName("volcenginecc_waf_custom_page")
 	opts = opts.WithTerraformSchema(schema)
 	opts = opts.WithAttributeNameMap(map[string]string{
-		"accurate":       "Accurate",
-		"accurate_rules": "AccurateRules",
-		"advanced":       "Advanced",
-		"body":           "Body",
-		"client_ip":      "ClientIp",
-		"code":           "Code",
-		"content_type":   "ContentType",
-		"description":    "Description",
-		"enable":         "Enable",
-		"host":           "Host",
-		"http_obj":       "HttpObj",
-		"logic":          "Logic",
-		"name":           "Name",
-		"obj_type":       "ObjType",
-		"opretar":        "Opretar",
-		"page_mode":      "PageMode",
-		"policy":         "Policy",
-		"project_name":   "ProjectName",
-		"property":       "Property",
-		"redirect_url":   "RedirectUrl",
-		"rule_id":        "RuleId",
-		"rule_tag":       "RuleTag",
-		"update_time":    "UpdateTime",
-		"url":            "Url",
-		"value_string":   "ValueString",
+		"accurate":        "Accurate",
+		"accurate_rules":  "AccurateRules",
+		"advanced":        "Advanced",
+		"body":            "Body",
+		"client_ip":       "ClientIp",
+		"code":            "Code",
+		"content_type":    "ContentType",
+		"description":     "Description",
+		"enable":          "Enable",
+		"host":            "Host",
+		"http_obj":        "HttpObj",
+		"logic":           "Logic",
+		"name":            "Name",
+		"obj_type":        "ObjType",
+		"opretar":         "Opretar",
+		"page_mode":       "PageMode",
+		"policy":          "Policy",
+		"project_name":    "ProjectName",
+		"property":        "Property",
+		"redirect_url":    "RedirectUrl",
+		"rule_id":         "RuleId",
+		"rule_tag":        "RuleTag",
+		"update_time":     "UpdateTime",
+		"url":             "Url",
+		"value_string":    "ValueString",
+		"waf_instance_id": "WAFInstanceId",
 	})
 
 	opts = opts.WithWriteOnlyPropertyPaths([]string{

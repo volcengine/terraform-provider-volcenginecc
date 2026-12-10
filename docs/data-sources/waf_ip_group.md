@@ -27,6 +27,7 @@ Data Source schema for Volcengine::WAF::IpGroup
 - `name` (String) IP Address Group Name
 - `related_rules` (Attributes Set) Associated Rule (see [below for nested schema](#nestedatt--related_rules))
 - `update_time` (String) Last Updated
+- `waf_instance_id` (String) WAF instance ID. Used to locate the instance across Regions.
 
 <a id="nestedatt--related_rules"></a>
 ### Nested Schema for `related_rules`

@@ -1271,7 +1271,7 @@
     },
     {
         "resource": "volcenginecc_waf_host_group",
-        "identifier": ["HostGroupId"],
+        "identifier": ["HostGroupId","WAFInstanceId"],
         "path": "./examples/resources/volcenginecc_waf_host_group/import.sh"
     },
     {
@@ -1381,7 +1381,7 @@
     },
     {
         "resource": "volcenginecc_waf_cc_rule",
-        "identifier": ["Host","RuleId"],
+        "identifier": ["Host","RuleId","WAFInstanceId"],
         "path": "./examples/resources/volcenginecc_waf_cc_rule/import.sh"
     },
     {
@@ -1541,17 +1541,17 @@
     },
     {
         "resource": "volcenginecc_waf_ip_group",
-        "identifier": ["IpGroupId"],
+        "identifier": ["IpGroupId","WAFInstanceId"],
         "path": "./examples/resources/volcenginecc_waf_ip_group/import.sh"
     },
     {
         "resource": "volcenginecc_waf_system_bot",
-        "identifier": ["Host","RuleTag"],
+        "identifier": ["Host","RuleTag","WAFInstanceId"],
         "path": "./examples/resources/volcenginecc_waf_system_bot/import.sh"
     },
     {
         "resource": "volcenginecc_waf_custom_page",
-        "identifier": ["Host","RuleId"],
+        "identifier": ["Host","RuleId","WAFInstanceId"],
         "path": "./examples/resources/volcenginecc_waf_custom_page/import.sh"
     },
     {
@@ -1581,12 +1581,12 @@
     },
     {
         "resource": "volcenginecc_waf_bot_analyse_protect_rule",
-        "identifier": ["Host","RuleId","StatisticalType"],
+        "identifier": ["Host","RuleId","StatisticalType","WAFInstanceId"],
         "path": "./examples/resources/volcenginecc_waf_bot_analyse_protect_rule/import.sh"
     },
     {
         "resource": "volcenginecc_waf_custom_bot",
-        "identifier": ["Host","BotId"],
+        "identifier": ["Host","BotId","WAFInstanceId"],
         "path": "./examples/resources/volcenginecc_waf_custom_bot/import.sh"
     },
     {

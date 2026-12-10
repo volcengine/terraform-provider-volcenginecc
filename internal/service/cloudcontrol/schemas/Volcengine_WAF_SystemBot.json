@@ -1,18 +1,18 @@
 {
   "additionalProperties": false,
   "createOnlyProperties": [
-    "/properties/BotType",
     "/properties/Host",
     "/properties/ProjectName",
     "/properties/RuleTag"
   ],
-  "description": "Volcengine WAF system Bot rule configuration. System Bot rules are built-in bot detection rules in WAF, categorized by BotType. Each category contains several independently configurable sub-rules (SubRule), each uniquely identified by a RuleTag. Use UpdateSystemBotConfig to set the action and switch for a sub-rule (RuleTag) under a specified domain (Host) (Enable=1 means enabled and considered created, Enable=0 means disabled and considered deleted), and use ListSystemBotConfig to query the current configuration of each sub-rule. Resource granularity is 'domain name + sub-rule tag'.",
+  "description": "Volcengine WAF system Bot rule configuration. System Bot rules are built-in bot detection rules in WAF, categorized by bot type. Each category contains several independently configurable sub-rules (SubRule), each uniquely identified by a RuleTag. Use UpdateSystemBotConfig to set the disposal action and switch (Enable=1 means enabled and is considered as created, Enable=0 means disabled and is considered as deleted) for a specific sub-rule (RuleTag) under a specified domain name (Host), and use ListSystemBotConfig to query the current configuration of each sub-rule. The resource granularity is \"domain name + sub-rule tag\".",
   "filterProperties": {
     "filterableProperties": [
       "/properties/Host",
       "/properties/RuleTag",
       "/properties/Name",
-      "/properties/IPMatch"
+      "/properties/IPMatch",
+      "/properties/WAFInstanceId"
     ],
     "required": [
       "/properties/Host"
@@ -50,7 +50,8 @@
   },
   "primaryIdentifier": [
     "/properties/Host",
-    "/properties/RuleTag"
+    "/properties/RuleTag",
+    "/properties/WAFInstanceId"
   ],
   "properties": {
     "Action": {
@@ -89,20 +90,25 @@
       "type": "string"
     },
     "RuleTag": {
-      "description": "Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.",
+      "description": "The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.",
       "semantic": "resourceId",
       "type": "string"
     },
     "VerificationExemptionTime": {
       "description": "Verification exemption duration, in seconds. The period during which verification is not required after a hit and successful verification.",
       "type": "integer"
+    },
+    "WAFInstanceId": {
+      "description": "WAF instance ID. Used to locate instances across regions.",
+      "type": "string"
     }
   },
   "readOnlyProperties": [
     "/properties/Enable",
     "/properties/Name",
     "/properties/Description",
-    "/properties/IPMatch"
+    "/properties/IPMatch",
+    "/properties/BotType"
   ],
   "required": [
     "Host",

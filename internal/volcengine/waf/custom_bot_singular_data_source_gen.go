@@ -232,6 +232,17 @@ func customBotDataSource(ctx context.Context) (datasource.DataSource, error) {
 			Description: "Verification exemption time",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
+		// Property: WAFInstanceId
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "WAF instance ID. Used to identify instances across regions.",
+		//	  "type": "string"
+		//	}
+		"waf_instance_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "WAF instance ID. Used to identify instances across regions.",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
 	} /*END SCHEMA*/
 
 	attributes["id"] = schema.StringAttribute{
@@ -268,6 +279,7 @@ func customBotDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"update_time":                 "UpdateTime",
 		"value_string":                "ValueString",
 		"verification_exemption_time": "VerificationExemptionTime",
+		"waf_instance_id":             "WAFInstanceId",
 	})
 
 	v, err := generic.NewSingularDataSource(ctx, opts...)

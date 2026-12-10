@@ -6,7 +6,6 @@
     "/properties/PodsConfig/PodNetworkMode",
     "/properties/PodsConfig/FlannelConfig/MaxPodsPerNode",
     "/properties/PodsConfig/FlannelConfig/PodCidrs",
-    "/properties/PodsConfig/VpcCniConfig/TrunkEniEnabled",
     "/properties/ServicesConfig"
   ],
   "definitions": {
@@ -110,6 +109,16 @@
       },
       "type": "object"
     },
+    "ControlPlaneConfig": {
+      "properties": {
+        "KubeApiServerConfig": {
+          "$ref": "#/definitions/KubeApiServerConfig",
+          "description": "Custom parameter configuration for the kube-apiserver component",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
     "FlannelConfig": {
       "properties": {
         "MaxPodsPerNode": {
@@ -174,6 +183,73 @@
       },
       "type": "object"
     },
+    "KubeApiServerAdmissionPlugins": {
+      "properties": {
+        "AlwaysPullImages": {
+          "description": "Status of the AlwaysPullImages admission control plugin; when enabled, forces image pull on Pod modification",
+          "type": "boolean"
+        },
+        "PodNodeSelector": {
+          "description": "Status of the PodNodeSelector admission control plugin; when enabled, attaches node selectors to Pods within a Namespace to restrict scheduling to nodes with specified labels",
+          "type": "boolean"
+        },
+        "PodTolerationRestriction": {
+          "description": "Status of the PodTolerationRestriction admission control plugin, used to centrally manage taint tolerations for Pods within a Namespace and prevent abuse of high-privilege tolerations",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "KubeApiServerConfig": {
+      "properties": {
+        "AdmissionPlugins": {
+          "$ref": "#/definitions/KubeApiServerAdmissionPlugins",
+          "description": "Status of additional admission control plugins enabled in kube-apiserver beyond the default plugins",
+          "type": "object"
+        },
+        "FeatureGates": {
+          "$ref": "#/definitions/KubeApiServerFeatureGates",
+          "description": "Feature gate configuration for kube-apiserver",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "KubeApiServerFeatureGates": {
+      "properties": {
+        "ClusterTrustBundle": {
+          "description": "Enable cluster-level ClusterTrustBundle API for centralized management of PEM-formatted X.509 trust anchors",
+          "type": "boolean"
+        },
+        "ClusterTrustBundleProjection": {
+          "description": "Allow Pods to reference ClusterTrustBundle via projected volumes, mounting certificate bundles into containers and updating them as the bundle changes",
+          "type": "boolean"
+        },
+        "ImageVolume": {
+          "description": "Allow Pods to mount OCI images or artifact contents as read-only volumes in containers via spec.volumes[].image",
+          "type": "boolean"
+        },
+        "PodCertificateRequest": {
+          "description": "Enable X.509 certificate request, mounting, and automatic rotation capabilities for Pods",
+          "type": "boolean"
+        },
+        "SidecarSetServerlessPod": {
+          "description": "Allow SidecarSet to automatically inject and manage sidecar containers for Pods running on VCI",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "KubernetesConfig": {
+      "properties": {
+        "ControlPlaneConfig": {
+          "$ref": "#/definitions/ControlPlaneConfig",
+          "description": "Custom parameter configuration for Kubernetes core components",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
     "LogSetup": {
       "properties": {
         "Enabled": {
@@ -212,6 +288,19 @@
           },
           "type": "array",
           "uniqueItems": true
+        }
+      },
+      "type": "object"
+    },
+    "MaintenanceWindowConfig": {
+      "properties": {
+        "ExemptEndDate": {
+          "description": "End date of the automatic maintenance exemption window, specifying the deadline for pausing automatic maintenance tasks",
+          "type": "string"
+        },
+        "ExemptStartDate": {
+          "description": "Start date of the automatic maintenance exemption window, specifying the start time for pausing automatic maintenance tasks",
+          "type": "string"
         }
       },
       "type": "object"
@@ -484,6 +573,11 @@
       "description": "IRSA (IAM Role for Service Account) capability parameter configuration",
       "type": "object"
     },
+    "KubernetesConfig": {
+      "$ref": "#/definitions/KubernetesConfig",
+      "description": "Cluster Kubernetes-related parameter settings",
+      "type": "object"
+    },
     "KubernetesVersion": {
       "description": "Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)",
       "type": "string"
@@ -495,6 +589,11 @@
     "LoggingConfig": {
       "$ref": "#/definitions/LoggingConfig",
       "description": "Cluster log configuration information.",
+      "type": "object"
+    },
+    "MaintenanceWindowConfig": {
+      "$ref": "#/definitions/MaintenanceWindowConfig",
+      "description": "Cluster maintenance configuration information",
       "type": "object"
     },
     "Message": {
@@ -564,6 +663,8 @@
     }
   },
   "readOnlyProperties": [
+    "/properties/KubernetesConfig/ControlPlaneConfig/KubeApiServerConfig/AdmissionPlugins",
+    "/properties/PodsConfig/VpcCniConfig/TrunkEniEnabled",
     "/properties/KubernetesVersion",
     "/properties/ClusterId",
     "/properties/Message",
@@ -593,6 +694,11 @@
   },
   "typeName": "Volcengine::VKE::Cluster",
   "writeOnlyProperties": [
-    "/properties/KubernetesVersionCreate"
+    "/properties/KubernetesVersionCreate",
+    "/properties/KubernetesConfig/ControlPlaneConfig/KubeApiServerConfig/FeatureGates/ClusterTrustBundle",
+    "/properties/KubernetesConfig/ControlPlaneConfig/KubeApiServerConfig/FeatureGates/ClusterTrustBundleProjection",
+    "/properties/KubernetesConfig/ControlPlaneConfig/KubeApiServerConfig/FeatureGates/PodCertificateRequest",
+    "/properties/KubernetesConfig/ControlPlaneConfig/KubeApiServerConfig/FeatureGates/ImageVolume",
+    "/properties/KubernetesConfig/ControlPlaneConfig/KubeApiServerConfig/FeatureGates/SidecarSetServerlessPod"
   ]
 }

@@ -406,6 +406,17 @@ func ccRuleDataSource(ctx context.Context) (datasource.DataSource, error) {
 			Description: "URL match path. Supports wildcards * and ?, where * matches zero or more characters and ? matches a single character. When AccurateGroup exists, Url and AccurateGroup are in an AND relationship.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
+		// Property: WAFInstanceId
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "WAF instance ID. Used to locate instances across regions.",
+		//	  "type": "string"
+		//	}
+		"waf_instance_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "WAF instance ID. Used to locate instances across regions.",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
 		// Property: WSCdnByteThreshold
 		// Cloud Control resource type schema:
 		//
@@ -506,6 +517,7 @@ func ccRuleDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"update_time":             "UpdateTime",
 		"url":                     "Url",
 		"value_string":            "ValueString",
+		"waf_instance_id":         "WAFInstanceId",
 		"ws_cdn_byte_threshold":   "WSCdnByteThreshold",
 		"ws_cdn_enable":           "WSCdnEnable",
 		"ws_cdn_frame_threshold":  "WSCdnFrameThreshold",

@@ -523,6 +523,21 @@ func botAnalyseProtectRuleResource(ctx context.Context) (resource.Resource, erro
 				stringplanmodifier.UseStateForUnknown(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
+		// Property: WAFInstanceId
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "WAF instance ID. Used to locate the instance across regions.",
+		//	  "type": "string"
+		//	}
+		"waf_instance_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "WAF instance ID. Used to locate the instance across regions.",
+			Optional:    true,
+			Computed:    true,
+			PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
+				stringplanmodifier.UseStateForUnknown(),
+			}, /*END PLAN MODIFIERS*/
+		}, /*END ATTRIBUTE*/
 	} /*END SCHEMA*/
 
 	// Corresponds to Cloud Control primaryIdentifier.
@@ -577,6 +592,7 @@ func botAnalyseProtectRuleResource(ctx context.Context) (resource.Resource, erro
 		"statistical_type":          "StatisticalType",
 		"update_time":               "UpdateTime",
 		"value_string":              "ValueString",
+		"waf_instance_id":           "WAFInstanceId",
 	})
 
 	opts = opts.WithWriteOnlyPropertyPaths([]string{

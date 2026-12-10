@@ -2,12 +2,12 @@
 page_title: "volcenginecc_waf_system_bot Resource - terraform-provider-volcenginecc"
 subcategory: "WAF"
 description: |-
-  Volcengine WAF system Bot rule configuration. System Bot rules are built-in bot detection rules in WAF, categorized by BotType. Each category contains several independently configurable sub-rules (SubRule), each uniquely identified by a RuleTag. Use UpdateSystemBotConfig to set the action and switch for a sub-rule (RuleTag) under a specified domain (Host) (Enable=1 means enabled and considered created, Enable=0 means disabled and considered deleted), and use ListSystemBotConfig to query the current configuration of each sub-rule. Resource granularity is 'domain name + sub-rule tag'.
+  Volcengine WAF system Bot rule configuration. System Bot rules are built-in bot detection rules in WAF, categorized by bot type. Each category contains several independently configurable sub-rules (SubRule), each uniquely identified by a RuleTag. Use UpdateSystemBotConfig to set the disposal action and switch (Enable=1 means enabled and is considered as created, Enable=0 means disabled and is considered as deleted) for a specific sub-rule (RuleTag) under a specified domain name (Host), and use ListSystemBotConfig to query the current configuration of each sub-rule. The resource granularity is "domain name + sub-rule tag".
 ---
 
 # volcenginecc_waf_system_bot (Resource)
 
-Volcengine WAF system Bot rule configuration. System Bot rules are built-in bot detection rules in WAF, categorized by BotType. Each category contains several independently configurable sub-rules (SubRule), each uniquely identified by a RuleTag. Use UpdateSystemBotConfig to set the action and switch for a sub-rule (RuleTag) under a specified domain (Host) (Enable=1 means enabled and considered created, Enable=0 means disabled and considered deleted), and use ListSystemBotConfig to query the current configuration of each sub-rule. Resource granularity is 'domain name + sub-rule tag'.
+Volcengine WAF system Bot rule configuration. System Bot rules are built-in bot detection rules in WAF, categorized by bot type. Each category contains several independently configurable sub-rules (SubRule), each uniquely identified by a RuleTag. Use UpdateSystemBotConfig to set the disposal action and switch (Enable=1 means enabled and is considered as created, Enable=0 means disabled and is considered as deleted) for a specific sub-rule (RuleTag) under a specified domain name (Host), and use ListSystemBotConfig to query the current configuration of each sub-rule. The resource granularity is "domain name + sub-rule tag".
 
 ## Example Usage
 
@@ -27,17 +27,18 @@ resource "volcenginecc_waf_system_bot" "example" {
 ### Required
 
 - `host` (String) Domain name to be protected by the system Bot rule.
-- `rule_tag` (String) Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+- `rule_tag` (String) The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
 
 ### Optional
 
 - `action` (String) Action taken when this sub-rule is triggered. Values: observe, block, etc.
-- `bot_type` (String) Category of the system Bot rule, such as llm_crawler_bot (large model crawler), user_bot (user-triggered crawling), search_engine_bot (search engine), marketing (marketing tool), etc.
 - `project_name` (String) Project name to which the resource belongs.
 - `verification_exemption_time` (Number) Verification exemption duration, in seconds. The period during which verification is not required after a hit and successful verification.
+- `waf_instance_id` (String) WAF instance ID. Used to locate instances across regions.
 
 ### Read-Only
 
+- `bot_type` (String) Category of the system Bot rule, such as llm_crawler_bot (large model crawler), user_bot (user-triggered crawling), search_engine_bot (search engine), marketing (marketing tool), etc.
 - `description` (String) Description of the sub-rule.
 - `enable` (Number) Sub-rule switch. Values:
   
@@ -52,5 +53,5 @@ resource "volcenginecc_waf_system_bot" "example" {
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import volcenginecc_waf_system_bot.example "host|rule_tag"
+$ terraform import volcenginecc_waf_system_bot.example "host|rule_tag|waf_instance_id"
 ```

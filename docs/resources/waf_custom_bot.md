@@ -54,6 +54,7 @@ resource "volcenginecc_waf_custom_bot" "example" {
 - `accurate` (Attributes) Advanced configuration details (see [below for nested schema](#nestedatt--accurate))
 - `description` (String) Description. Must start with a Chinese character, letter, or number. Letters, numbers, Chinese characters, period '.', space, underscore '_', hyphen '-', equal sign '=', English comma ',', Chinese comma '，', and Chinese period '。' are allowed. Length: 0–255 characters
 - `verification_exemption_time` (Number) Verification exemption time
+- `waf_instance_id` (String) WAF instance ID. Used to identify instances across regions.
 
 ### Read-Only
 
@@ -89,5 +90,5 @@ Optional:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import volcenginecc_waf_custom_bot.example "host|bot_id"
+$ terraform import volcenginecc_waf_custom_bot.example "host|bot_id|waf_instance_id"
 ```
