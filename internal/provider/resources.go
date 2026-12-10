@@ -328,6 +328,7 @@
 //go:generate go run generators/resource/main.go -resource volcenginecc_organization_delegated_administrator -ccschema ../service/cloudcontrol/schemas/Volcengine_Organization_DelegatedAdministrator.json -package organization -- ../volcengine/organization/delegated_administrator_resource_gen.go ../volcengine/organization/delegated_administrator_resource_gen_test.go
 //go:generate go run generators/resource/main.go -resource volcenginecc_tidb_allowlist -ccschema ../service/cloudcontrol/schemas/Volcengine_TiDB_allowlist.json -package tidb -- ../volcengine/tidb/allowlist_resource_gen.go ../volcengine/tidb/allowlist_resource_gen_test.go
 //go:generate go run generators/resource/main.go -resource volcenginecc_cloudmonitor_aggregation_policy -ccschema ../service/cloudcontrol/schemas/Volcengine_CloudMonitor_AggregationPolicy.json -package cloudmonitor -- ../volcengine/cloudmonitor/aggregation_policy_resource_gen.go ../volcengine/cloudmonitor/aggregation_policy_resource_gen_test.go
+//go:generate go run generators/resource/main.go -resource volcenginecc_rdsmssql_ssl -ccschema ../service/cloudcontrol/schemas/Volcengine_RDSMsSQL_ssl.json -package rdsmssql -- ../volcengine/rdsmssql/ssl_resource_gen.go ../volcengine/rdsmssql/ssl_resource_gen_test.go
 
 package provider
 

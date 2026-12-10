@@ -37,7 +37,7 @@ func userResource(ctx context.Context) (resource.Resource, error) {
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Sub-user's access key.",
+		//	  "description": "Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.",
 		//	  "insertionOrder": false,
 		//	  "items": {
 		//	    "description": "Sub-user's access key.",
@@ -63,7 +63,7 @@ func userResource(ctx context.Context) (resource.Resource, error) {
 		//	        "type": "string"
 		//	      },
 		//	      "Status": {
-		//	        "description": "Access key status. 'Active' means enabled, 'Inactive' means disabled.",
+		//	        "description": "Access key status. 'active' means enabled, 'inactive' means disabled.",
 		//	        "type": "string"
 		//	      },
 		//	      "UpdateDate": {
@@ -75,6 +75,10 @@ func userResource(ctx context.Context) (resource.Resource, error) {
 		//	        "type": "string"
 		//	      }
 		//	    },
+		//	    "required": [
+		//	      "AccessKeyId",
+		//	      "Status"
+		//	    ],
 		//	    "type": "object"
 		//	  },
 		//	  "type": "array",
@@ -86,46 +90,37 @@ func userResource(ctx context.Context) (resource.Resource, error) {
 					// Property: AccessKeyId
 					"access_key_id": schema.StringAttribute{ /*START ATTRIBUTE*/
 						Description: "Access key ID.",
+						Optional:    true,
 						Computed:    true,
+						Validators: []validator.String{ /*START VALIDATORS*/
+							fwvalidators.NotNullString(),
+						}, /*END VALIDATORS*/
+						PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
+							stringplanmodifier.UseNonNullStateForUnknown(),
+						}, /*END PLAN MODIFIERS*/
 					}, /*END ATTRIBUTE*/
 					// Property: CreateDate
-					"create_date": schema.StringAttribute{ /*START ATTRIBUTE*/
-						Description: "Access key creation time.",
-						Computed:    true,
-					}, /*END ATTRIBUTE*/
 					// Property: Region
-					"region": schema.StringAttribute{ /*START ATTRIBUTE*/
-						Description: "Most recently used service region.",
-						Computed:    true,
-					}, /*END ATTRIBUTE*/
 					// Property: RequestTime
-					"request_time": schema.StringAttribute{ /*START ATTRIBUTE*/
-						Description: "Last used time of the access key.",
-						Computed:    true,
-					}, /*END ATTRIBUTE*/
 					// Property: Service
-					"service": schema.StringAttribute{ /*START ATTRIBUTE*/
-						Description: "Name of the most recently used service.",
-						Computed:    true,
-					}, /*END ATTRIBUTE*/
 					// Property: Status
 					"status": schema.StringAttribute{ /*START ATTRIBUTE*/
-						Description: "Access key status. 'Active' means enabled, 'Inactive' means disabled.",
+						Description: "Access key status. 'active' means enabled, 'inactive' means disabled.",
+						Optional:    true,
 						Computed:    true,
+						Validators: []validator.String{ /*START VALIDATORS*/
+							fwvalidators.NotNullString(),
+						}, /*END VALIDATORS*/
+						PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
+							stringplanmodifier.UseNonNullStateForUnknown(),
+						}, /*END PLAN MODIFIERS*/
 					}, /*END ATTRIBUTE*/
 					// Property: UpdateDate
-					"update_date": schema.StringAttribute{ /*START ATTRIBUTE*/
-						Description: "Access key update time.",
-						Computed:    true,
-					}, /*END ATTRIBUTE*/
 					// Property: UserName
-					"user_name": schema.StringAttribute{ /*START ATTRIBUTE*/
-						Description: "Access key Secret.",
-						Computed:    true,
-					}, /*END ATTRIBUTE*/
 				}, /*END SCHEMA*/
 			}, /*END NESTED OBJECT*/
-			Description: "Sub-user's access key.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
+			Description: "Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
+			Optional:    true,
 			Computed:    true,
 			PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
 				setplanmodifier.UseStateForUnknown(),
@@ -820,7 +815,12 @@ func userResource(ctx context.Context) (resource.Resource, error) {
 		"/properties/UpdateDate",
 		"/properties/SecurityConfig/SafeAuthClose",
 		"/properties/SecurityConfig/SafeAuthExemptDuration",
-		"/properties/AccessKey",
+		"/properties/AccessKey/*/UserName",
+		"/properties/AccessKey/*/CreateDate",
+		"/properties/AccessKey/*/UpdateDate",
+		"/properties/AccessKey/*/RequestTime",
+		"/properties/AccessKey/*/Service",
+		"/properties/AccessKey/*/Region",
 		"/properties/MobilePhoneIsVerify",
 		"/properties/LoginProfile/LastResetPasswordTime",
 		"/properties/LoginProfile/CreateDate",

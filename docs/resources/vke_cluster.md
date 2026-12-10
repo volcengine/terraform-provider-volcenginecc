@@ -17,6 +17,8 @@ resource "volcenginecc_vke_cluster" "VKEClusterDemo" {
   name                      = "VKEClusterDemo"
   description               = "VKEClusterDemo"
   delete_protection_enabled = true
+  kubernetes_version_create = "1.36"
+
   cluster_config = {
     subnet_ids = [
       "subnet-***"
@@ -31,25 +33,44 @@ resource "volcenginecc_vke_cluster" "VKEClusterDemo" {
     }
     resource_public_access_default_enabled = true
   }
+
   pods_config = {
     pod_network_mode = "VpcCniShared"
     vpc_cni_config = {
       subnet_ids = [
         "subnet-***"
       ]
-      trunk_eni_enabled = false
     }
   }
+
   services_config = {
     service_cidrsv_4 = ["172.22.xxx.0/22"]
   }
+
+  kubernetes_config = {
+    control_plane_config = {
+      kube_api_server_config = {
+        feature_gates = {
+          # 1.36 对应以下 3 个开关；若创建 1.34 集群则改为 image_volume / sidecar_set_serverless_pod
+          cluster_trust_bundle            = true
+          cluster_trust_bundle_projection = true
+          pod_certificate_request         = true
+        }
+      }
+    }
+  }
+
+  maintenance_window_config = {
+    exempt_start_date = "20261217"
+    exempt_end_date   = "20261219"
+  }
+
   tags = [
     {
       key   = "env"
       value = "test"
     }
   ]
-  kubernetes_version_create = "1.30"
 }
 ```
 
