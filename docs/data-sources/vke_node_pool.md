@@ -30,7 +30,6 @@ Data Source schema for Volcengine::VKE::NodePool
 - `node_config` (Attributes) Cloud server (ECS) instance configuration in the node pool (see [below for nested schema](#nestedatt--node_config))
 - `node_pool_id` (String) Node pool ID
 - `node_statistics` (Attributes) Node statistics in the node pool. (see [below for nested schema](#nestedatt--node_statistics))
-- `retain_resources` (Set of String) When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.
 - `status` (Attributes) Node pool status (see [below for nested schema](#nestedatt--status))
 - `tags` (Attributes Set) Custom resource tags for classifying, searching, and aggregating node pools with similar characteristics from different dimensions, enabling flexible node pool management. Note: Each Key in Tags must be unique; if a resource already has the same Tags.Key, rebinding will not cause an error and will update to the latest Tags.Value; a single resource supports up to 50 Tags; do not enter spaces at the beginning or end of Keys or Values in Tags. (see [below for nested schema](#nestedatt--tags))
 - `updated_time` (String) Node pool update time
@@ -89,7 +88,7 @@ Read-Only:
 
 - `cpu_manager_policy` (String) CPU manager policy. Options: none: Default policy. static: Allows Pods with certain resource characteristics on the node to have stronger CPU affinity and exclusivity.
 - `eviction_hard` (Attributes Set) A set of hard thresholds that trigger Pod eviction. For detailed parameter explanations, see the Kubernetes official documentation (https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/). To explicitly disable, set the threshold for any resource to 0% or 100%. Default values: memory.available: "100Mi", nodefs.available: "10%", nodefs.inodesFree: "5%", imagefs.available: "15%". (see [below for nested schema](#nestedatt--kubernetes_config--kubelet_config--eviction_hard))
-- `feature_gates` (Attributes) Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier. (see [below for nested schema](#nestedatt--kubernetes_config--kubelet_config--feature_gates))
+- `feature_gates` (Attributes) Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version. (see [below for nested schema](#nestedatt--kubernetes_config--kubelet_config--feature_gates))
 - `kube_api_burst` (Number) Maximum burst request count sent to APIServer per second. Integer value, range: 1–100, default is 10. Note: This value must be greater than or equal to the value of the KubeApiQps parameter.
 - `kube_api_qps` (Number) Number of queries per second (QPS) to APIServer. Integer, range: 1–50, default is 5.
 - `kube_reserved` (Attributes Set) Resources reserved for Kubernetes system components on the node. By default, reserves half of the default value specified in the node resource reservation policy. (see [below for nested schema](#nestedatt--kubernetes_config--kubelet_config--kube_reserved))
@@ -115,7 +114,10 @@ Read-Only:
 
 Read-Only:
 
+- `cluster_trust_bundle` (Boolean) Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+- `cluster_trust_bundle_projection` (Boolean) Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
 - `in_place_pod_vertical_scaling` (Boolean) Enable Pod vertical scaling. Options: true: enabled. false: disabled.
+- `pod_certificate_request` (Boolean) Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
 - `qo_s_resource_manager` (Boolean) Whether to enable the QoS resource manager to support micro-topology scheduling. Values: true: Enable the QoS resource manager. false: (default) Do not enable the QoS resource manager.
 
 

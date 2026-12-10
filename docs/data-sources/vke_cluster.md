@@ -27,9 +27,11 @@ Data Source schema for Volcengine::VKE::Cluster
 - `delete_protection_enabled` (Boolean) Cluster deletion protection. Values: false (default): Deletion protection is disabled. true: Deletion protection is enabled; the cluster cannot be deleted directly.
 - `description` (String) Cluster description. Maximum length is 300 characters.
 - `irsa_config` (Attributes) IRSA (IAM Role for Service Account) capability parameter configuration (see [below for nested schema](#nestedatt--irsa_config))
+- `kubernetes_config` (Attributes) Cluster Kubernetes-related parameter settings (see [below for nested schema](#nestedatt--kubernetes_config))
 - `kubernetes_version` (String) Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)
 - `kubernetes_version_create` (String) Kubernetes version of the cluster, in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version. (For creation)
 - `logging_config` (Attributes) Cluster log configuration information. (see [below for nested schema](#nestedatt--logging_config))
+- `maintenance_window_config` (Attributes) Cluster maintenance configuration information (see [below for nested schema](#nestedatt--maintenance_window_config))
 - `message` (String) Cluster status description.
 - `monitoring_config` (Attributes) Monitoring configuration information. (see [below for nested schema](#nestedatt--monitoring_config))
 - `name` (String) Cluster name. Must be unique within the same region. Supports uppercase and lowercase English letters, Chinese characters, numbers, and hyphens (-). Length must be 2–64 characters.
@@ -114,6 +116,53 @@ Read-Only:
 - `open_id_config_url` (String) OIDC provider configuration document in JSON format, containing information about the OIDC provider.
 
 
+<a id="nestedatt--kubernetes_config"></a>
+### Nested Schema for `kubernetes_config`
+
+Read-Only:
+
+- `control_plane_config` (Attributes) Custom parameter configuration for Kubernetes core components (see [below for nested schema](#nestedatt--kubernetes_config--control_plane_config))
+
+<a id="nestedatt--kubernetes_config--control_plane_config"></a>
+### Nested Schema for `kubernetes_config.control_plane_config`
+
+Read-Only:
+
+- `kube_api_server_config` (Attributes) Custom parameter configuration for the kube-apiserver component (see [below for nested schema](#nestedatt--kubernetes_config--control_plane_config--kube_api_server_config))
+
+<a id="nestedatt--kubernetes_config--control_plane_config--kube_api_server_config"></a>
+### Nested Schema for `kubernetes_config.control_plane_config.kube_api_server_config`
+
+Read-Only:
+
+- `admission_plugins` (Attributes) Status of additional admission control plugins enabled in kube-apiserver beyond the default plugins (see [below for nested schema](#nestedatt--kubernetes_config--control_plane_config--kube_api_server_config--admission_plugins))
+- `feature_gates` (Attributes) Feature gate configuration for kube-apiserver (see [below for nested schema](#nestedatt--kubernetes_config--control_plane_config--kube_api_server_config--feature_gates))
+
+<a id="nestedatt--kubernetes_config--control_plane_config--kube_api_server_config--admission_plugins"></a>
+### Nested Schema for `kubernetes_config.control_plane_config.kube_api_server_config.admission_plugins`
+
+Read-Only:
+
+- `always_pull_images` (Boolean) Status of the AlwaysPullImages admission control plugin; when enabled, forces image pull on Pod modification
+- `pod_node_selector` (Boolean) Status of the PodNodeSelector admission control plugin; when enabled, attaches node selectors to Pods within a Namespace to restrict scheduling to nodes with specified labels
+- `pod_toleration_restriction` (Boolean) Status of the PodTolerationRestriction admission control plugin, used to centrally manage taint tolerations for Pods within a Namespace and prevent abuse of high-privilege tolerations
+
+
+<a id="nestedatt--kubernetes_config--control_plane_config--kube_api_server_config--feature_gates"></a>
+### Nested Schema for `kubernetes_config.control_plane_config.kube_api_server_config.feature_gates`
+
+Read-Only:
+
+- `cluster_trust_bundle` (Boolean) Enable cluster-level ClusterTrustBundle API for centralized management of PEM-formatted X.509 trust anchors
+- `cluster_trust_bundle_projection` (Boolean) Allow Pods to reference ClusterTrustBundle via projected volumes, mounting certificate bundles into containers and updating them as the bundle changes
+- `image_volume` (Boolean) Allow Pods to mount OCI images or artifact contents as read-only volumes in containers via spec.volumes[].image
+- `pod_certificate_request` (Boolean) Enable X.509 certificate request, mounting, and automatic rotation capabilities for Pods
+- `sidecar_set_serverless_pod` (Boolean) Allow SidecarSet to automatically inject and manage sidecar containers for Pods running on VCI
+
+
+
+
+
 <a id="nestedatt--logging_config"></a>
 ### Nested Schema for `logging_config`
 
@@ -132,6 +181,15 @@ Read-Only:
 - `log_ttl` (Number) Retention period of logs in log service, in days. 3650 days means permanent storage.
 - `log_type` (String) Currently enabled log types. Parameter values: Audit: cluster audit log; KubeApiServer: kube-apiserver component log; KubeScheduler: kube-scheduler component log; KubeControllerManager: kube-controller-manager component log.
 
+
+
+<a id="nestedatt--maintenance_window_config"></a>
+### Nested Schema for `maintenance_window_config`
+
+Read-Only:
+
+- `exempt_end_date` (String) End date of the automatic maintenance exemption window, specifying the deadline for pausing automatic maintenance tasks
+- `exempt_start_date` (String) Start date of the automatic maintenance exemption window, specifying the start time for pausing automatic maintenance tasks
 
 
 <a id="nestedatt--monitoring_config"></a>

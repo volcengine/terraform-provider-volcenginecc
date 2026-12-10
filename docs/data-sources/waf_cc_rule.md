@@ -42,6 +42,7 @@ Data Source schema for Volcengine::WAF::CcRule
 - `single_threshold` (Number) Threshold for a single statistical object. Range: 1–300000, unit: times.
 - `update_time` (String) Last rule update time.
 - `url` (String) URL match path. Supports wildcards * and ?, where * matches zero or more characters and ? matches a single character. When AccurateGroup exists, Url and AccurateGroup are in an AND relationship.
+- `waf_instance_id` (String) WAF instance ID. Used to locate instances across regions.
 - `ws_cdn_byte_threshold` (Number) Websocket traffic threshold. Unit specified by WSCdnUnit. Required only when WSCdnEnable=1
 - `ws_cdn_enable` (Number) Websocket traffic statistics switch. 0: Off (default); 1: On. If enabled, WSCdnByteThreshold/WSCdnFrameThreshold/WSCdnUnit must also be configured
 - `ws_cdn_frame_threshold` (Number) Websocket connection frame threshold. Required only when WSCdnEnable=1.

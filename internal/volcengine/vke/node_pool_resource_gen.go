@@ -65,10 +65,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 		//	    },
 		//	    "SubnetPolicy": {
 		//	      "description": "Multi-subnet scheduling strategy for the node pool. Parameter values: ZoneBalance: availability zone balancing strategy. Priority: subnet priority strategy.",
-		//	      "enum": [
-		//	        "ZoneBalance",
-		//	        "Priority"
-		//	      ],
 		//	      "type": "string"
 		//	    }
 		//	  },
@@ -124,7 +120,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 				// Property: ScalingGroupId
 				"scaling_group_id": schema.StringAttribute{ /*START ATTRIBUTE*/
 					Description: "Scaling group ID associated with the node pool.",
-					Optional:    true,
 					Computed:    true,
 					PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 						stringplanmodifier.UseNonNullStateForUnknown(),
@@ -135,12 +130,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 					Description: "Multi-subnet scheduling strategy for the node pool. Parameter values: ZoneBalance: availability zone balancing strategy. Priority: subnet priority strategy.",
 					Optional:    true,
 					Computed:    true,
-					Validators: []validator.String{ /*START VALIDATORS*/
-						stringvalidator.OneOf(
-							"ZoneBalance",
-							"Priority",
-						),
-					}, /*END VALIDATORS*/
 					PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 						stringplanmodifier.UseNonNullStateForUnknown(),
 					}, /*END PLAN MODIFIERS*/
@@ -247,12 +236,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 		//	            "properties": {
 		//	              "Key": {
 		//	                "description": "Hard threshold name. Options: memory.available, nodefs.available, nodefs.inodesFree, imagefs.available",
-		//	                "enum": [
-		//	                  "memory.available",
-		//	                  "nodefs.available",
-		//	                  "nodefs.inodesFree",
-		//	                  "imagefs.available"
-		//	                ],
 		//	                "type": "string"
 		//	              },
 		//	              "Value": {
@@ -270,10 +253,22 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 		//	          "uniqueItems": true
 		//	        },
 		//	        "FeatureGates": {
-		//	          "description": "Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.",
+		//	          "description": "Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.",
 		//	          "properties": {
+		//	            "ClusterTrustBundle": {
+		//	              "description": "Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.",
+		//	              "type": "boolean"
+		//	            },
+		//	            "ClusterTrustBundleProjection": {
+		//	              "description": "Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.",
+		//	              "type": "boolean"
+		//	            },
 		//	            "InPlacePodVerticalScaling": {
 		//	              "description": "Enable Pod vertical scaling. Options: true: enabled. false: disabled.",
+		//	              "type": "boolean"
+		//	            },
+		//	            "PodCertificateRequest": {
+		//	              "description": "Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.",
 		//	              "type": "boolean"
 		//	            },
 		//	            "QoSResourceManager": {
@@ -355,20 +350,10 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 		//	        },
 		//	        "TopologyManagerPolicy": {
 		//	          "description": "Topology management policy. Values: none (default): disables topology management policy. restricted: kubelet only accepts Pods that achieve optimal NUMA (Non-Uniform Memory Access) on requested resources. best-effort: kubelet prioritizes Pods that achieve NUMA on CPU and device resources. single-numa-node: kubelet only allows Pods that achieve NUMA on CPU and device resources within the same node",
-		//	          "enum": [
-		//	            "none",
-		//	            "restricted",
-		//	            "best-effort",
-		//	            "single-numa-node"
-		//	          ],
 		//	          "type": "string"
 		//	        },
 		//	        "TopologyManagerScope": {
 		//	          "description": "Resource granularity for topology management policy. Values: container: resource alignment at container level pod: resource alignment at Pod level",
-		//	          "enum": [
-		//	            "container",
-		//	            "pod"
-		//	          ],
 		//	          "type": "string"
 		//	        }
 		//	      },
@@ -414,11 +399,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 		//	        "properties": {
 		//	          "Effect": {
 		//	            "description": "Taint effect. Values: NoSchedule: (default) Do not schedule. NoExecute: Evict pods that do not tolerate the taint. PreferNoSchedule: Prefer not to schedule.",
-		//	            "enum": [
-		//	              "NoSchedule",
-		//	              "NoExecute",
-		//	              "PreferNoSchedule"
-		//	            ],
 		//	            "type": "string"
 		//	          },
 		//	          "Key": {
@@ -533,12 +513,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 										Optional:    true,
 										Computed:    true,
 										Validators: []validator.String{ /*START VALIDATORS*/
-											stringvalidator.OneOf(
-												"memory.available",
-												"nodefs.available",
-												"nodefs.inodesFree",
-												"imagefs.available",
-											),
 											fwvalidators.NotNullString(),
 										}, /*END VALIDATORS*/
 										PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
@@ -569,9 +543,36 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 						// Property: FeatureGates
 						"feature_gates": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 							Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+								// Property: ClusterTrustBundle
+								"cluster_trust_bundle": schema.BoolAttribute{ /*START ATTRIBUTE*/
+									Description: "Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.",
+									Optional:    true,
+									Computed:    true,
+									PlanModifiers: []planmodifier.Bool{ /*START PLAN MODIFIERS*/
+										boolplanmodifier.UseNonNullStateForUnknown(),
+									}, /*END PLAN MODIFIERS*/
+								}, /*END ATTRIBUTE*/
+								// Property: ClusterTrustBundleProjection
+								"cluster_trust_bundle_projection": schema.BoolAttribute{ /*START ATTRIBUTE*/
+									Description: "Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.",
+									Optional:    true,
+									Computed:    true,
+									PlanModifiers: []planmodifier.Bool{ /*START PLAN MODIFIERS*/
+										boolplanmodifier.UseNonNullStateForUnknown(),
+									}, /*END PLAN MODIFIERS*/
+								}, /*END ATTRIBUTE*/
 								// Property: InPlacePodVerticalScaling
 								"in_place_pod_vertical_scaling": schema.BoolAttribute{ /*START ATTRIBUTE*/
 									Description: "Enable Pod vertical scaling. Options: true: enabled. false: disabled.",
+									Optional:    true,
+									Computed:    true,
+									PlanModifiers: []planmodifier.Bool{ /*START PLAN MODIFIERS*/
+										boolplanmodifier.UseNonNullStateForUnknown(),
+									}, /*END PLAN MODIFIERS*/
+								}, /*END ATTRIBUTE*/
+								// Property: PodCertificateRequest
+								"pod_certificate_request": schema.BoolAttribute{ /*START ATTRIBUTE*/
+									Description: "Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.",
 									Optional:    true,
 									Computed:    true,
 									PlanModifiers: []planmodifier.Bool{ /*START PLAN MODIFIERS*/
@@ -588,7 +589,7 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 									}, /*END PLAN MODIFIERS*/
 								}, /*END ATTRIBUTE*/
 							}, /*END SCHEMA*/
-							Description: "Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.",
+							Description: "Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.",
 							Optional:    true,
 							Computed:    true,
 							PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
@@ -728,14 +729,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 							Description: "Topology management policy. Values: none (default): disables topology management policy. restricted: kubelet only accepts Pods that achieve optimal NUMA (Non-Uniform Memory Access) on requested resources. best-effort: kubelet prioritizes Pods that achieve NUMA on CPU and device resources. single-numa-node: kubelet only allows Pods that achieve NUMA on CPU and device resources within the same node",
 							Optional:    true,
 							Computed:    true,
-							Validators: []validator.String{ /*START VALIDATORS*/
-								stringvalidator.OneOf(
-									"none",
-									"restricted",
-									"best-effort",
-									"single-numa-node",
-								),
-							}, /*END VALIDATORS*/
 							PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 								stringplanmodifier.UseNonNullStateForUnknown(),
 							}, /*END PLAN MODIFIERS*/
@@ -745,12 +738,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 							Description: "Resource granularity for topology management policy. Values: container: resource alignment at container level pod: resource alignment at Pod level",
 							Optional:    true,
 							Computed:    true,
-							Validators: []validator.String{ /*START VALIDATORS*/
-								stringvalidator.OneOf(
-									"container",
-									"pod",
-								),
-							}, /*END VALIDATORS*/
 							PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 								stringplanmodifier.UseNonNullStateForUnknown(),
 							}, /*END PLAN MODIFIERS*/
@@ -830,13 +817,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 								Description: "Taint effect. Values: NoSchedule: (default) Do not schedule. NoExecute: Evict pods that do not tolerate the taint. PreferNoSchedule: Prefer not to schedule.",
 								Optional:    true,
 								Computed:    true,
-								Validators: []validator.String{ /*START VALIDATORS*/
-									stringvalidator.OneOf(
-										"NoSchedule",
-										"NoExecute",
-										"PreferNoSchedule",
-									),
-								}, /*END VALIDATORS*/
 								PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 									stringplanmodifier.UseNonNullStateForUnknown(),
 								}, /*END PLAN MODIFIERS*/
@@ -1059,10 +1039,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 		//	    },
 		//	    "InstanceChargeType": {
 		//	      "description": "ECS instance billing type. Values: PostPaid (default): pay-as-you-go. PrePaid: subscription.",
-		//	      "enum": [
-		//	        "PostPaid",
-		//	        "PrePaid"
-		//	      ],
 		//	      "type": "string"
 		//	    },
 		//	    "InstanceName": {
@@ -1133,9 +1109,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 		//	        },
 		//	        "Isp": {
 		//	          "description": "Public IP line type. Parameter value description: BGP: BGP (multi-line).",
-		//	          "enum": [
-		//	            "BGP"
-		//	          ],
 		//	          "type": "string"
 		//	        }
 		//	      },
@@ -1193,10 +1166,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 		//	    },
 		//	    "SpotStrategy": {
 		//	      "description": "Spot pricing strategy for on-demand billing applies only when InstanceChargeType=PostPaid. Options: NoSpot (default): standard on-demand instance. SpotAsPriceGo: system automatically bids, following the current market price.",
-		//	      "enum": [
-		//	        "NoSpot",
-		//	        "SpotAsPriceGo"
-		//	      ],
 		//	      "type": "string"
 		//	    },
 		//	    "SubnetIds": {
@@ -1225,10 +1194,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 		//	        },
 		//	        "Type": {
 		//	          "description": "Cloud disk types: ESSD_PL0: (default) Ultra-fast SSD cloud disk with performance level PL0. ESSD_FlexPL: Ultra-fast SSD cloud disk with performance level PL1.",
-		//	          "enum": [
-		//	            "ESSD_PL0",
-		//	            "ESSD_FlexPL"
-		//	          ],
 		//	          "type": "string"
 		//	        }
 		//	      },
@@ -1428,12 +1393,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 					Description: "ECS instance billing type. Values: PostPaid (default): pay-as-you-go. PrePaid: subscription.",
 					Optional:    true,
 					Computed:    true,
-					Validators: []validator.String{ /*START VALIDATORS*/
-						stringvalidator.OneOf(
-							"PostPaid",
-							"PrePaid",
-						),
-					}, /*END VALIDATORS*/
 					PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 						stringplanmodifier.UseNonNullStateForUnknown(),
 					}, /*END PLAN MODIFIERS*/
@@ -1577,11 +1536,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 							Description: "Public IP line type. Parameter value description: BGP: BGP (multi-line).",
 							Optional:    true,
 							Computed:    true,
-							Validators: []validator.String{ /*START VALIDATORS*/
-								stringvalidator.OneOf(
-									"BGP",
-								),
-							}, /*END VALIDATORS*/
 							PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 								stringplanmodifier.UseNonNullStateForUnknown(),
 							}, /*END PLAN MODIFIERS*/
@@ -1685,12 +1639,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 					Description: "Spot pricing strategy for on-demand billing applies only when InstanceChargeType=PostPaid. Options: NoSpot (default): standard on-demand instance. SpotAsPriceGo: system automatically bids, following the current market price.",
 					Optional:    true,
 					Computed:    true,
-					Validators: []validator.String{ /*START VALIDATORS*/
-						stringvalidator.OneOf(
-							"NoSpot",
-							"SpotAsPriceGo",
-						),
-					}, /*END VALIDATORS*/
 					PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 						stringplanmodifier.UseNonNullStateForUnknown(),
 						stringplanmodifier.RequiresReplaceIfConfigured(),
@@ -1741,12 +1689,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 							Description: "Cloud disk types: ESSD_PL0: (default) Ultra-fast SSD cloud disk with performance level PL0. ESSD_FlexPL: Ultra-fast SSD cloud disk with performance level PL1.",
 							Optional:    true,
 							Computed:    true,
-							Validators: []validator.String{ /*START VALIDATORS*/
-								stringvalidator.OneOf(
-									"ESSD_PL0",
-									"ESSD_FlexPL",
-								),
-							}, /*END VALIDATORS*/
 							PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 								stringplanmodifier.UseNonNullStateForUnknown(),
 							}, /*END PLAN MODIFIERS*/
@@ -1885,27 +1827,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
 				objectplanmodifier.UseStateForUnknown(),
-			}, /*END PLAN MODIFIERS*/
-		}, /*END ATTRIBUTE*/
-		// Property: RetainResources
-		// Cloud Control resource type schema:
-		//
-		//	{
-		//	  "description": "When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.",
-		//	  "insertionOrder": false,
-		//	  "items": {
-		//	    "type": "string"
-		//	  },
-		//	  "type": "array",
-		//	  "uniqueItems": true
-		//	}
-		"retain_resources": schema.SetAttribute{ /*START ATTRIBUTE*/
-			ElementType: types.StringType,
-			Description: "When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.",
-			Optional:    true,
-			Computed:    true,
-			PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
-				setplanmodifier.UseStateForUnknown(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: Status
@@ -2068,6 +1989,8 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 		"billing_type":                         "BillingType",
 		"capacity_rebalance":                   "CapacityRebalance",
 		"cluster_id":                           "ClusterId",
+		"cluster_trust_bundle":                 "ClusterTrustBundle",
+		"cluster_trust_bundle_projection":      "ClusterTrustBundleProjection",
 		"compensate_with_on_demand":            "CompensateWithOnDemand",
 		"conditions":                           "Conditions",
 		"containerd_config":                    "ContainerdConfig",
@@ -2124,6 +2047,7 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 		"period":                    "Period",
 		"phase":                     "Phase",
 		"placement_group_id":        "PlacementGroupId",
+		"pod_certificate_request":   "PodCertificateRequest",
 		"pre_script":                "PreScript",
 		"priority":                  "Priority",
 		"project_name":              "ProjectName",
@@ -2138,7 +2062,6 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 		"registry_pull_qps":         "RegistryPullQps",
 		"remedy_config":             "RemedyConfig",
 		"remedy_id":                 "RemedyId",
-		"retain_resources":          "RetainResources",
 		"running_count":             "RunningCount",
 		"scaling_group_id":          "ScalingGroupId",
 		"security":                  "Security",
@@ -2175,6 +2098,7 @@ func nodePoolResource(ctx context.Context) (resource.Resource, error) {
 	})
 
 	opts = opts.WithReadOnlyPropertyPaths([]string{
+		"/properties/AutoScaling/ScalingGroupId",
 		"/properties/CreatedTime",
 		"/properties/NodePoolId",
 		"/properties/NodeStatistics",

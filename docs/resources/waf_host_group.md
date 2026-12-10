@@ -32,6 +32,7 @@ resource "volcenginecc_waf_host_group" "Example" {
 
 - `description` (String) Domain group description.
 - `project_name` (String) Project name.
+- `waf_instance_id` (String) WAF instance ID. Used to locate instances across regions.
 
 ### Read-Only
 
@@ -56,5 +57,5 @@ Read-Only:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import volcenginecc_waf_host_group.example "host_group_id"
+$ terraform import volcenginecc_waf_host_group.example "host_group_id|waf_instance_id"
 ```

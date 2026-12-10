@@ -1,1 +1,1 @@
-$ terraform import volcenginecc_waf_cc_rule.example "host|rule_id"
+$ terraform import volcenginecc_waf_cc_rule.example "host|rule_id|waf_instance_id"

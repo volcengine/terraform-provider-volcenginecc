@@ -43,6 +43,7 @@ Data Source schema for Volcengine::WAF::BotAnalyseProtectRule
 - `statistical_duration` (Number) Statistical time window, in seconds. Frequency limit scenario (StatisticalType=1): 5~1800; repeat statistics scenario (StatisticalType=2/3): 1~60.
 - `statistical_type` (String) Statistical method. "1": access frequency; "2": repeat count; "3": repeat ratio.
 - `update_time` (String) Last update time of the rule.
+- `waf_instance_id` (String) WAF instance ID. Used to locate the instance across regions.
 
 <a id="nestedatt--accurate_group"></a>
 ### Nested Schema for `accurate_group`

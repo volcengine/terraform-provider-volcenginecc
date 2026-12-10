@@ -149,6 +149,21 @@ func ipGroupResource(ctx context.Context) (resource.Resource, error) {
 				stringplanmodifier.UseStateForUnknown(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
+		// Property: WAFInstanceId
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "WAF instance ID. Used to locate the instance across Regions.",
+		//	  "type": "string"
+		//	}
+		"waf_instance_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "WAF instance ID. Used to locate the instance across Regions.",
+			Optional:    true,
+			Computed:    true,
+			PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
+				stringplanmodifier.UseStateForUnknown(),
+			}, /*END PLAN MODIFIERS*/
+		}, /*END ATTRIBUTE*/
 	} /*END SCHEMA*/
 
 	// Corresponds to Cloud Control primaryIdentifier.
@@ -171,15 +186,16 @@ func ipGroupResource(ctx context.Context) (resource.Resource, error) {
 	opts = opts.WithCloudControlTypeName("Volcengine::WAF::IpGroup").WithTerraformTypeName("volcenginecc_waf_ip_group")
 	opts = opts.WithTerraformSchema(schema)
 	opts = opts.WithAttributeNameMap(map[string]string{
-		"ip_count":      "IpCount",
-		"ip_group_id":   "IpGroupId",
-		"ip_list":       "IpList",
-		"name":          "Name",
-		"related_rules": "RelatedRules",
-		"rule_name":     "RuleName",
-		"rule_tag":      "RuleTag",
-		"rule_type":     "RuleType",
-		"update_time":   "UpdateTime",
+		"ip_count":        "IpCount",
+		"ip_group_id":     "IpGroupId",
+		"ip_list":         "IpList",
+		"name":            "Name",
+		"related_rules":   "RelatedRules",
+		"rule_name":       "RuleName",
+		"rule_tag":        "RuleTag",
+		"rule_type":       "RuleType",
+		"update_time":     "UpdateTime",
+		"waf_instance_id": "WAFInstanceId",
 	})
 
 	opts = opts.WithReadOnlyPropertyPaths([]string{

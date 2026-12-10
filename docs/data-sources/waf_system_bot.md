@@ -32,5 +32,6 @@ Data Source schema for Volcengine::WAF::SystemBot
 - `ip_match` (Boolean) Whether this sub-rule supports IP-based matching.
 - `name` (String) Sub-rule name.
 - `project_name` (String) Project name to which the resource belongs.
-- `rule_tag` (String) Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.
+- `rule_tag` (String) The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.
 - `verification_exemption_time` (Number) Verification exemption duration, in seconds. The period during which verification is not required after a hit and successful verification.
+- `waf_instance_id` (String) WAF instance ID. Used to locate instances across regions.

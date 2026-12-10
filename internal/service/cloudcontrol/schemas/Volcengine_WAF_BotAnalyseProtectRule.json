@@ -106,7 +106,8 @@
   "primaryIdentifier": [
     "/properties/Host",
     "/properties/RuleId",
-    "/properties/StatisticalType"
+    "/properties/StatisticalType",
+    "/properties/WAFInstanceId"
   ],
   "properties": {
     "AccurateGroup": {
@@ -212,6 +213,10 @@
     "UpdateTime": {
       "description": "Last update time of the rule.",
       "semantic": "updatedTime",
+      "type": "string"
+    },
+    "WAFInstanceId": {
+      "description": "WAF instance ID. Used to locate the instance across regions.",
       "type": "string"
     }
   },

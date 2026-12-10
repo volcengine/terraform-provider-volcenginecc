@@ -50,11 +50,9 @@ func systemBotResource(ctx context.Context) (resource.Resource, error) {
 		//	}
 		"bot_type": schema.StringAttribute{ /*START ATTRIBUTE*/
 			Description: "Category of the system Bot rule, such as llm_crawler_bot (large model crawler), user_bot (user-triggered crawling), search_engine_bot (search engine), marketing (marketing tool), etc.",
-			Optional:    true,
 			Computed:    true,
 			PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 				stringplanmodifier.UseStateForUnknown(),
-				stringplanmodifier.RequiresReplaceIfConfigured(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: Description
@@ -148,11 +146,11 @@ func systemBotResource(ctx context.Context) (resource.Resource, error) {
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.",
+		//	  "description": "The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.",
 		//	  "type": "string"
 		//	}
 		"rule_tag": schema.StringAttribute{ /*START ATTRIBUTE*/
-			Description: "Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.",
+			Description: "The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.",
 			Required:    true,
 			PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 				stringplanmodifier.RequiresReplace(),
@@ -173,6 +171,21 @@ func systemBotResource(ctx context.Context) (resource.Resource, error) {
 				int64planmodifier.UseStateForUnknown(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
+		// Property: WAFInstanceId
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "WAF instance ID. Used to locate instances across regions.",
+		//	  "type": "string"
+		//	}
+		"waf_instance_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "WAF instance ID. Used to locate instances across regions.",
+			Optional:    true,
+			Computed:    true,
+			PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
+				stringplanmodifier.UseStateForUnknown(),
+			}, /*END PLAN MODIFIERS*/
+		}, /*END ATTRIBUTE*/
 	} /*END SCHEMA*/
 
 	// Corresponds to Cloud Control primaryIdentifier.
@@ -185,7 +198,7 @@ func systemBotResource(ctx context.Context) (resource.Resource, error) {
 	}
 
 	schema := schema.Schema{
-		Description: "Volcengine WAF system Bot rule configuration. System Bot rules are built-in bot detection rules in WAF, categorized by BotType. Each category contains several independently configurable sub-rules (SubRule), each uniquely identified by a RuleTag. Use UpdateSystemBotConfig to set the action and switch for a sub-rule (RuleTag) under a specified domain (Host) (Enable=1 means enabled and considered created, Enable=0 means disabled and considered deleted), and use ListSystemBotConfig to query the current configuration of each sub-rule. Resource granularity is 'domain name + sub-rule tag'.",
+		Description: "Volcengine WAF system Bot rule configuration. System Bot rules are built-in bot detection rules in WAF, categorized by bot type. Each category contains several independently configurable sub-rules (SubRule), each uniquely identified by a RuleTag. Use UpdateSystemBotConfig to set the disposal action and switch (Enable=1 means enabled and is considered as created, Enable=0 means disabled and is considered as deleted) for a specific sub-rule (RuleTag) under a specified domain name (Host), and use ListSystemBotConfig to query the current configuration of each sub-rule. The resource granularity is \"domain name + sub-rule tag\".",
 		Version:     1,
 		Attributes:  attributes,
 	}
@@ -205,6 +218,7 @@ func systemBotResource(ctx context.Context) (resource.Resource, error) {
 		"project_name":                "ProjectName",
 		"rule_tag":                    "RuleTag",
 		"verification_exemption_time": "VerificationExemptionTime",
+		"waf_instance_id":             "WAFInstanceId",
 	})
 
 	opts = opts.WithWriteOnlyPropertyPaths([]string{
@@ -216,10 +230,10 @@ func systemBotResource(ctx context.Context) (resource.Resource, error) {
 		"/properties/Name",
 		"/properties/Description",
 		"/properties/IPMatch",
+		"/properties/BotType",
 	})
 
 	opts = opts.WithCreateOnlyPropertyPaths([]string{
-		"/properties/BotType",
 		"/properties/Host",
 		"/properties/ProjectName",
 		"/properties/RuleTag",

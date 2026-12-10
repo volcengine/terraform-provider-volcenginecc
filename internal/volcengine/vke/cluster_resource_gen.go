@@ -437,6 +437,189 @@ func clusterResource(ctx context.Context) (resource.Resource, error) {
 				objectplanmodifier.UseStateForUnknown(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
+		// Property: KubernetesConfig
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Cluster Kubernetes-related parameter settings",
+		//	  "properties": {
+		//	    "ControlPlaneConfig": {
+		//	      "description": "Custom parameter configuration for Kubernetes core components",
+		//	      "properties": {
+		//	        "KubeApiServerConfig": {
+		//	          "description": "Custom parameter configuration for the kube-apiserver component",
+		//	          "properties": {
+		//	            "AdmissionPlugins": {
+		//	              "description": "Status of additional admission control plugins enabled in kube-apiserver beyond the default plugins",
+		//	              "properties": {
+		//	                "AlwaysPullImages": {
+		//	                  "description": "Status of the AlwaysPullImages admission control plugin; when enabled, forces image pull on Pod modification",
+		//	                  "type": "boolean"
+		//	                },
+		//	                "PodNodeSelector": {
+		//	                  "description": "Status of the PodNodeSelector admission control plugin; when enabled, attaches node selectors to Pods within a Namespace to restrict scheduling to nodes with specified labels",
+		//	                  "type": "boolean"
+		//	                },
+		//	                "PodTolerationRestriction": {
+		//	                  "description": "Status of the PodTolerationRestriction admission control plugin, used to centrally manage taint tolerations for Pods within a Namespace and prevent abuse of high-privilege tolerations",
+		//	                  "type": "boolean"
+		//	                }
+		//	              },
+		//	              "type": "object"
+		//	            },
+		//	            "FeatureGates": {
+		//	              "description": "Feature gate configuration for kube-apiserver",
+		//	              "properties": {
+		//	                "ClusterTrustBundle": {
+		//	                  "description": "Enable cluster-level ClusterTrustBundle API for centralized management of PEM-formatted X.509 trust anchors",
+		//	                  "type": "boolean"
+		//	                },
+		//	                "ClusterTrustBundleProjection": {
+		//	                  "description": "Allow Pods to reference ClusterTrustBundle via projected volumes, mounting certificate bundles into containers and updating them as the bundle changes",
+		//	                  "type": "boolean"
+		//	                },
+		//	                "ImageVolume": {
+		//	                  "description": "Allow Pods to mount OCI images or artifact contents as read-only volumes in containers via spec.volumes[].image",
+		//	                  "type": "boolean"
+		//	                },
+		//	                "PodCertificateRequest": {
+		//	                  "description": "Enable X.509 certificate request, mounting, and automatic rotation capabilities for Pods",
+		//	                  "type": "boolean"
+		//	                },
+		//	                "SidecarSetServerlessPod": {
+		//	                  "description": "Allow SidecarSet to automatically inject and manage sidecar containers for Pods running on VCI",
+		//	                  "type": "boolean"
+		//	                }
+		//	              },
+		//	              "type": "object"
+		//	            }
+		//	          },
+		//	          "type": "object"
+		//	        }
+		//	      },
+		//	      "type": "object"
+		//	    }
+		//	  },
+		//	  "type": "object"
+		//	}
+		"kubernetes_config": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
+			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+				// Property: ControlPlaneConfig
+				"control_plane_config": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
+					Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+						// Property: KubeApiServerConfig
+						"kube_api_server_config": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
+							Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+								// Property: AdmissionPlugins
+								"admission_plugins": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
+									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+										// Property: AlwaysPullImages
+										"always_pull_images": schema.BoolAttribute{ /*START ATTRIBUTE*/
+											Description: "Status of the AlwaysPullImages admission control plugin; when enabled, forces image pull on Pod modification",
+											Computed:    true,
+										}, /*END ATTRIBUTE*/
+										// Property: PodNodeSelector
+										"pod_node_selector": schema.BoolAttribute{ /*START ATTRIBUTE*/
+											Description: "Status of the PodNodeSelector admission control plugin; when enabled, attaches node selectors to Pods within a Namespace to restrict scheduling to nodes with specified labels",
+											Computed:    true,
+										}, /*END ATTRIBUTE*/
+										// Property: PodTolerationRestriction
+										"pod_toleration_restriction": schema.BoolAttribute{ /*START ATTRIBUTE*/
+											Description: "Status of the PodTolerationRestriction admission control plugin, used to centrally manage taint tolerations for Pods within a Namespace and prevent abuse of high-privilege tolerations",
+											Computed:    true,
+										}, /*END ATTRIBUTE*/
+									}, /*END SCHEMA*/
+									Description: "Status of additional admission control plugins enabled in kube-apiserver beyond the default plugins",
+									Computed:    true,
+									PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
+										objectplanmodifier.UseNonNullStateForUnknown(),
+									}, /*END PLAN MODIFIERS*/
+								}, /*END ATTRIBUTE*/
+								// Property: FeatureGates
+								"feature_gates": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
+									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+										// Property: ClusterTrustBundle
+										"cluster_trust_bundle": schema.BoolAttribute{ /*START ATTRIBUTE*/
+											Description: "Enable cluster-level ClusterTrustBundle API for centralized management of PEM-formatted X.509 trust anchors",
+											Optional:    true,
+											Computed:    true,
+											PlanModifiers: []planmodifier.Bool{ /*START PLAN MODIFIERS*/
+												boolplanmodifier.UseNonNullStateForUnknown(),
+											}, /*END PLAN MODIFIERS*/
+											// ClusterTrustBundle is a write-only property.
+										}, /*END ATTRIBUTE*/
+										// Property: ClusterTrustBundleProjection
+										"cluster_trust_bundle_projection": schema.BoolAttribute{ /*START ATTRIBUTE*/
+											Description: "Allow Pods to reference ClusterTrustBundle via projected volumes, mounting certificate bundles into containers and updating them as the bundle changes",
+											Optional:    true,
+											Computed:    true,
+											PlanModifiers: []planmodifier.Bool{ /*START PLAN MODIFIERS*/
+												boolplanmodifier.UseNonNullStateForUnknown(),
+											}, /*END PLAN MODIFIERS*/
+											// ClusterTrustBundleProjection is a write-only property.
+										}, /*END ATTRIBUTE*/
+										// Property: ImageVolume
+										"image_volume": schema.BoolAttribute{ /*START ATTRIBUTE*/
+											Description: "Allow Pods to mount OCI images or artifact contents as read-only volumes in containers via spec.volumes[].image",
+											Optional:    true,
+											Computed:    true,
+											PlanModifiers: []planmodifier.Bool{ /*START PLAN MODIFIERS*/
+												boolplanmodifier.UseNonNullStateForUnknown(),
+											}, /*END PLAN MODIFIERS*/
+											// ImageVolume is a write-only property.
+										}, /*END ATTRIBUTE*/
+										// Property: PodCertificateRequest
+										"pod_certificate_request": schema.BoolAttribute{ /*START ATTRIBUTE*/
+											Description: "Enable X.509 certificate request, mounting, and automatic rotation capabilities for Pods",
+											Optional:    true,
+											Computed:    true,
+											PlanModifiers: []planmodifier.Bool{ /*START PLAN MODIFIERS*/
+												boolplanmodifier.UseNonNullStateForUnknown(),
+											}, /*END PLAN MODIFIERS*/
+											// PodCertificateRequest is a write-only property.
+										}, /*END ATTRIBUTE*/
+										// Property: SidecarSetServerlessPod
+										"sidecar_set_serverless_pod": schema.BoolAttribute{ /*START ATTRIBUTE*/
+											Description: "Allow SidecarSet to automatically inject and manage sidecar containers for Pods running on VCI",
+											Optional:    true,
+											Computed:    true,
+											PlanModifiers: []planmodifier.Bool{ /*START PLAN MODIFIERS*/
+												boolplanmodifier.UseNonNullStateForUnknown(),
+											}, /*END PLAN MODIFIERS*/
+											// SidecarSetServerlessPod is a write-only property.
+										}, /*END ATTRIBUTE*/
+									}, /*END SCHEMA*/
+									Description: "Feature gate configuration for kube-apiserver",
+									Optional:    true,
+									Computed:    true,
+									PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
+										objectplanmodifier.UseNonNullStateForUnknown(),
+									}, /*END PLAN MODIFIERS*/
+								}, /*END ATTRIBUTE*/
+							}, /*END SCHEMA*/
+							Description: "Custom parameter configuration for the kube-apiserver component",
+							Optional:    true,
+							Computed:    true,
+							PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
+								objectplanmodifier.UseNonNullStateForUnknown(),
+							}, /*END PLAN MODIFIERS*/
+						}, /*END ATTRIBUTE*/
+					}, /*END SCHEMA*/
+					Description: "Custom parameter configuration for Kubernetes core components",
+					Optional:    true,
+					Computed:    true,
+					PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
+						objectplanmodifier.UseNonNullStateForUnknown(),
+					}, /*END PLAN MODIFIERS*/
+				}, /*END ATTRIBUTE*/
+			}, /*END SCHEMA*/
+			Description: "Cluster Kubernetes-related parameter settings",
+			Optional:    true,
+			Computed:    true,
+			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
+				objectplanmodifier.UseStateForUnknown(),
+			}, /*END PLAN MODIFIERS*/
+		}, /*END ATTRIBUTE*/
 		// Property: KubernetesVersion
 		// Cloud Control resource type schema:
 		//
@@ -569,6 +752,51 @@ func clusterResource(ctx context.Context) (resource.Resource, error) {
 				}, /*END ATTRIBUTE*/
 			}, /*END SCHEMA*/
 			Description: "Cluster log configuration information.",
+			Optional:    true,
+			Computed:    true,
+			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
+				objectplanmodifier.UseStateForUnknown(),
+			}, /*END PLAN MODIFIERS*/
+		}, /*END ATTRIBUTE*/
+		// Property: MaintenanceWindowConfig
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Cluster maintenance configuration information",
+		//	  "properties": {
+		//	    "ExemptEndDate": {
+		//	      "description": "End date of the automatic maintenance exemption window, specifying the deadline for pausing automatic maintenance tasks",
+		//	      "type": "string"
+		//	    },
+		//	    "ExemptStartDate": {
+		//	      "description": "Start date of the automatic maintenance exemption window, specifying the start time for pausing automatic maintenance tasks",
+		//	      "type": "string"
+		//	    }
+		//	  },
+		//	  "type": "object"
+		//	}
+		"maintenance_window_config": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
+			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+				// Property: ExemptEndDate
+				"exempt_end_date": schema.StringAttribute{ /*START ATTRIBUTE*/
+					Description: "End date of the automatic maintenance exemption window, specifying the deadline for pausing automatic maintenance tasks",
+					Optional:    true,
+					Computed:    true,
+					PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
+						stringplanmodifier.UseNonNullStateForUnknown(),
+					}, /*END PLAN MODIFIERS*/
+				}, /*END ATTRIBUTE*/
+				// Property: ExemptStartDate
+				"exempt_start_date": schema.StringAttribute{ /*START ATTRIBUTE*/
+					Description: "Start date of the automatic maintenance exemption window, specifying the start time for pausing automatic maintenance tasks",
+					Optional:    true,
+					Computed:    true,
+					PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
+						stringplanmodifier.UseNonNullStateForUnknown(),
+					}, /*END PLAN MODIFIERS*/
+				}, /*END ATTRIBUTE*/
+			}, /*END SCHEMA*/
+			Description: "Cluster maintenance configuration information",
 			Optional:    true,
 			Computed:    true,
 			PlanModifiers: []planmodifier.Object{ /*START PLAN MODIFIERS*/
@@ -933,11 +1161,9 @@ func clusterResource(ctx context.Context) (resource.Resource, error) {
 						// Property: TrunkEniEnabled
 						"trunk_eni_enabled": schema.BoolAttribute{ /*START ATTRIBUTE*/
 							Description: "Whether to enable Trunk mode for the VPC-CNI container network model",
-							Optional:    true,
 							Computed:    true,
 							PlanModifiers: []planmodifier.Bool{ /*START PLAN MODIFIERS*/
 								boolplanmodifier.UseNonNullStateForUnknown(),
-								boolplanmodifier.RequiresReplaceIfConfigured(),
 							}, /*END PLAN MODIFIERS*/
 						}, /*END ATTRIBUTE*/
 					}, /*END SCHEMA*/
@@ -1200,6 +1426,8 @@ func clusterResource(ctx context.Context) (resource.Resource, error) {
 	opts = opts.WithCloudControlTypeName("Volcengine::VKE::Cluster").WithTerraformTypeName("volcenginecc_vke_cluster")
 	opts = opts.WithTerraformSchema(schema)
 	opts = opts.WithAttributeNameMap(map[string]string{
+		"admission_plugins":                      "AdmissionPlugins",
+		"always_pull_images":                     "AlwaysPullImages",
 		"api_server_endpoints":                   "ApiServerEndpoints",
 		"api_server_public_access_config":        "ApiServerPublicAccessConfig",
 		"api_server_public_access_enabled":       "ApiServerPublicAccessEnabled",
@@ -1208,8 +1436,11 @@ func clusterResource(ctx context.Context) (resource.Resource, error) {
 		"billing_type":                           "BillingType",
 		"cluster_config":                         "ClusterConfig",
 		"cluster_id":                             "ClusterId",
+		"cluster_trust_bundle":                   "ClusterTrustBundle",
+		"cluster_trust_bundle_projection":        "ClusterTrustBundleProjection",
 		"component_configs":                      "ComponentConfigs",
 		"conditions":                             "Conditions",
+		"control_plane_config":                   "ControlPlaneConfig",
 		"created_time":                           "CreatedTime",
 		"creating_count":                         "CreatingCount",
 		"delete_protection_enabled":              "DeleteProtectionEnabled",
@@ -1217,8 +1448,12 @@ func clusterResource(ctx context.Context) (resource.Resource, error) {
 		"description":                            "Description",
 		"enable_metrics_external_collection":     "EnableMetricsExternalCollection",
 		"enabled":                                "Enabled",
+		"exempt_end_date":                        "ExemptEndDate",
+		"exempt_start_date":                      "ExemptStartDate",
 		"failed_count":                           "FailedCount",
+		"feature_gates":                          "FeatureGates",
 		"flannel_config":                         "FlannelConfig",
+		"image_volume":                           "ImageVolume",
 		"ip_family":                              "IpFamily",
 		"ipv_4":                                  "Ipv4",
 		"irsa_config":                            "IrsaConfig",
@@ -1226,6 +1461,8 @@ func clusterResource(ctx context.Context) (resource.Resource, error) {
 		"issuer":                                 "Issuer",
 		"jwks_url":                               "JwksUrl",
 		"key":                                    "Key",
+		"kube_api_server_config":                 "KubeApiServerConfig",
+		"kubernetes_config":                      "KubernetesConfig",
 		"kubernetes_version":                     "KubernetesVersion",
 		"kubernetes_version_create":              "KubernetesVersionCreate",
 		"log_project_id":                         "LogProjectId",
@@ -1234,6 +1471,7 @@ func clusterResource(ctx context.Context) (resource.Resource, error) {
 		"log_ttl":                                "LogTtl",
 		"log_type":                               "LogType",
 		"logging_config":                         "LoggingConfig",
+		"maintenance_window_config":              "MaintenanceWindowConfig",
 		"max_pods_per_node":                      "MaxPodsPerNode",
 		"message":                                "Message",
 		"monitoring_config":                      "MonitoringConfig",
@@ -1242,8 +1480,11 @@ func clusterResource(ctx context.Context) (resource.Resource, error) {
 		"oidc_trn":                               "OidcTrn",
 		"open_id_config_url":                     "OpenIdConfigUrl",
 		"phase":                                  "Phase",
+		"pod_certificate_request":                "PodCertificateRequest",
 		"pod_cidrs":                              "PodCidrs",
 		"pod_network_mode":                       "PodNetworkMode",
+		"pod_node_selector":                      "PodNodeSelector",
+		"pod_toleration_restriction":             "PodTolerationRestriction",
 		"pods_config":                            "PodsConfig",
 		"private_ip":                             "PrivateIp",
 		"project_name":                           "ProjectName",
@@ -1254,6 +1495,7 @@ func clusterResource(ctx context.Context) (resource.Resource, error) {
 		"security_group_ids":                     "SecurityGroupIds",
 		"service_cidrsv_4":                       "ServiceCidrsv4",
 		"services_config":                        "ServicesConfig",
+		"sidecar_set_serverless_pod":             "SidecarSetServerlessPod",
 		"source_region":                          "SourceRegion",
 		"status":                                 "Status",
 		"subnet_ids":                             "SubnetIds",
@@ -1271,9 +1513,16 @@ func clusterResource(ctx context.Context) (resource.Resource, error) {
 
 	opts = opts.WithWriteOnlyPropertyPaths([]string{
 		"/properties/KubernetesVersionCreate",
+		"/properties/KubernetesConfig/ControlPlaneConfig/KubeApiServerConfig/FeatureGates/ClusterTrustBundle",
+		"/properties/KubernetesConfig/ControlPlaneConfig/KubeApiServerConfig/FeatureGates/ClusterTrustBundleProjection",
+		"/properties/KubernetesConfig/ControlPlaneConfig/KubeApiServerConfig/FeatureGates/PodCertificateRequest",
+		"/properties/KubernetesConfig/ControlPlaneConfig/KubeApiServerConfig/FeatureGates/ImageVolume",
+		"/properties/KubernetesConfig/ControlPlaneConfig/KubeApiServerConfig/FeatureGates/SidecarSetServerlessPod",
 	})
 
 	opts = opts.WithReadOnlyPropertyPaths([]string{
+		"/properties/KubernetesConfig/ControlPlaneConfig/KubeApiServerConfig/AdmissionPlugins",
+		"/properties/PodsConfig/VpcCniConfig/TrunkEniEnabled",
 		"/properties/KubernetesVersion",
 		"/properties/ClusterId",
 		"/properties/Message",
@@ -1300,7 +1549,6 @@ func clusterResource(ctx context.Context) (resource.Resource, error) {
 		"/properties/PodsConfig/PodNetworkMode",
 		"/properties/PodsConfig/FlannelConfig/MaxPodsPerNode",
 		"/properties/PodsConfig/FlannelConfig/PodCidrs",
-		"/properties/PodsConfig/VpcCniConfig/TrunkEniEnabled",
 		"/properties/ServicesConfig",
 	})
 	opts = opts.WithCreateTimeoutInMinutes(0).WithDeleteTimeoutInMinutes(0)

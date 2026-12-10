@@ -156,6 +156,17 @@ func hostGroupDataSource(ctx context.Context) (datasource.DataSource, error) {
 			Description: "Domain group update time.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
+		// Property: WAFInstanceId
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "WAF instance ID. Used to locate instances across regions.",
+		//	  "type": "string"
+		//	}
+		"waf_instance_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "WAF instance ID. Used to locate instances across regions.",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
 	} /*END SCHEMA*/
 
 	attributes["id"] = schema.StringAttribute{
@@ -173,17 +184,18 @@ func hostGroupDataSource(ctx context.Context) (datasource.DataSource, error) {
 	opts = opts.WithCloudControlTypeName("Volcengine::WAF::HostGroup").WithTerraformTypeName("volcenginecc_waf_host_group")
 	opts = opts.WithTerraformSchema(schema)
 	opts = opts.WithAttributeNameMap(map[string]string{
-		"description":   "Description",
-		"host_count":    "HostCount",
-		"host_group_id": "HostGroupId",
-		"host_list":     "HostList",
-		"name":          "Name",
-		"project_name":  "ProjectName",
-		"related_rules": "RelatedRules",
-		"rule_name":     "RuleName",
-		"rule_tag":      "RuleTag",
-		"rule_type":     "RuleType",
-		"update_time":   "UpdateTime",
+		"description":     "Description",
+		"host_count":      "HostCount",
+		"host_group_id":   "HostGroupId",
+		"host_list":       "HostList",
+		"name":            "Name",
+		"project_name":    "ProjectName",
+		"related_rules":   "RelatedRules",
+		"rule_name":       "RuleName",
+		"rule_tag":        "RuleTag",
+		"rule_type":       "RuleType",
+		"update_time":     "UpdateTime",
+		"waf_instance_id": "WAFInstanceId",
 	})
 
 	v, err := generic.NewSingularDataSource(ctx, opts...)

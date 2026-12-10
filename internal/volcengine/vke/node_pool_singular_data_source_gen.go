@@ -55,10 +55,6 @@ func nodePoolDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	    },
 		//	    "SubnetPolicy": {
 		//	      "description": "Multi-subnet scheduling strategy for the node pool. Parameter values: ZoneBalance: availability zone balancing strategy. Priority: subnet priority strategy.",
-		//	      "enum": [
-		//	        "ZoneBalance",
-		//	        "Priority"
-		//	      ],
 		//	      "type": "string"
 		//	    }
 		//	  },
@@ -196,12 +192,6 @@ func nodePoolDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	            "properties": {
 		//	              "Key": {
 		//	                "description": "Hard threshold name. Options: memory.available, nodefs.available, nodefs.inodesFree, imagefs.available",
-		//	                "enum": [
-		//	                  "memory.available",
-		//	                  "nodefs.available",
-		//	                  "nodefs.inodesFree",
-		//	                  "imagefs.available"
-		//	                ],
 		//	                "type": "string"
 		//	              },
 		//	              "Value": {
@@ -219,10 +209,22 @@ func nodePoolDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	          "uniqueItems": true
 		//	        },
 		//	        "FeatureGates": {
-		//	          "description": "Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.",
+		//	          "description": "Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.",
 		//	          "properties": {
+		//	            "ClusterTrustBundle": {
+		//	              "description": "Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.",
+		//	              "type": "boolean"
+		//	            },
+		//	            "ClusterTrustBundleProjection": {
+		//	              "description": "Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.",
+		//	              "type": "boolean"
+		//	            },
 		//	            "InPlacePodVerticalScaling": {
 		//	              "description": "Enable Pod vertical scaling. Options: true: enabled. false: disabled.",
+		//	              "type": "boolean"
+		//	            },
+		//	            "PodCertificateRequest": {
+		//	              "description": "Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.",
 		//	              "type": "boolean"
 		//	            },
 		//	            "QoSResourceManager": {
@@ -304,20 +306,10 @@ func nodePoolDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        },
 		//	        "TopologyManagerPolicy": {
 		//	          "description": "Topology management policy. Values: none (default): disables topology management policy. restricted: kubelet only accepts Pods that achieve optimal NUMA (Non-Uniform Memory Access) on requested resources. best-effort: kubelet prioritizes Pods that achieve NUMA on CPU and device resources. single-numa-node: kubelet only allows Pods that achieve NUMA on CPU and device resources within the same node",
-		//	          "enum": [
-		//	            "none",
-		//	            "restricted",
-		//	            "best-effort",
-		//	            "single-numa-node"
-		//	          ],
 		//	          "type": "string"
 		//	        },
 		//	        "TopologyManagerScope": {
 		//	          "description": "Resource granularity for topology management policy. Values: container: resource alignment at container level pod: resource alignment at Pod level",
-		//	          "enum": [
-		//	            "container",
-		//	            "pod"
-		//	          ],
 		//	          "type": "string"
 		//	        }
 		//	      },
@@ -363,11 +355,6 @@ func nodePoolDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "properties": {
 		//	          "Effect": {
 		//	            "description": "Taint effect. Values: NoSchedule: (default) Do not schedule. NoExecute: Evict pods that do not tolerate the taint. PreferNoSchedule: Prefer not to schedule.",
-		//	            "enum": [
-		//	              "NoSchedule",
-		//	              "NoExecute",
-		//	              "PreferNoSchedule"
-		//	            ],
 		//	            "type": "string"
 		//	          },
 		//	          "Key": {
@@ -462,9 +449,24 @@ func nodePoolDataSource(ctx context.Context) (datasource.DataSource, error) {
 						// Property: FeatureGates
 						"feature_gates": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 							Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+								// Property: ClusterTrustBundle
+								"cluster_trust_bundle": schema.BoolAttribute{ /*START ATTRIBUTE*/
+									Description: "Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.",
+									Computed:    true,
+								}, /*END ATTRIBUTE*/
+								// Property: ClusterTrustBundleProjection
+								"cluster_trust_bundle_projection": schema.BoolAttribute{ /*START ATTRIBUTE*/
+									Description: "Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.",
+									Computed:    true,
+								}, /*END ATTRIBUTE*/
 								// Property: InPlacePodVerticalScaling
 								"in_place_pod_vertical_scaling": schema.BoolAttribute{ /*START ATTRIBUTE*/
 									Description: "Enable Pod vertical scaling. Options: true: enabled. false: disabled.",
+									Computed:    true,
+								}, /*END ATTRIBUTE*/
+								// Property: PodCertificateRequest
+								"pod_certificate_request": schema.BoolAttribute{ /*START ATTRIBUTE*/
+									Description: "Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.",
 									Computed:    true,
 								}, /*END ATTRIBUTE*/
 								// Property: QoSResourceManager
@@ -473,7 +475,7 @@ func nodePoolDataSource(ctx context.Context) (datasource.DataSource, error) {
 									Computed:    true,
 								}, /*END ATTRIBUTE*/
 							}, /*END SCHEMA*/
-							Description: "Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.",
+							Description: "Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.",
 							Computed:    true,
 						}, /*END ATTRIBUTE*/
 						// Property: KubeApiBurst
@@ -776,10 +778,6 @@ func nodePoolDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	    },
 		//	    "InstanceChargeType": {
 		//	      "description": "ECS instance billing type. Values: PostPaid (default): pay-as-you-go. PrePaid: subscription.",
-		//	      "enum": [
-		//	        "PostPaid",
-		//	        "PrePaid"
-		//	      ],
 		//	      "type": "string"
 		//	    },
 		//	    "InstanceName": {
@@ -850,9 +848,6 @@ func nodePoolDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        },
 		//	        "Isp": {
 		//	          "description": "Public IP line type. Parameter value description: BGP: BGP (multi-line).",
-		//	          "enum": [
-		//	            "BGP"
-		//	          ],
 		//	          "type": "string"
 		//	        }
 		//	      },
@@ -910,10 +905,6 @@ func nodePoolDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	    },
 		//	    "SpotStrategy": {
 		//	      "description": "Spot pricing strategy for on-demand billing applies only when InstanceChargeType=PostPaid. Options: NoSpot (default): standard on-demand instance. SpotAsPriceGo: system automatically bids, following the current market price.",
-		//	      "enum": [
-		//	        "NoSpot",
-		//	        "SpotAsPriceGo"
-		//	      ],
 		//	      "type": "string"
 		//	    },
 		//	    "SubnetIds": {
@@ -942,10 +933,6 @@ func nodePoolDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        },
 		//	        "Type": {
 		//	          "description": "Cloud disk types: ESSD_PL0: (default) Ultra-fast SSD cloud disk with performance level PL0. ESSD_FlexPL: Ultra-fast SSD cloud disk with performance level PL1.",
-		//	          "enum": [
-		//	            "ESSD_PL0",
-		//	            "ESSD_FlexPL"
-		//	          ],
 		//	          "type": "string"
 		//	        }
 		//	      },
@@ -1351,23 +1338,6 @@ func nodePoolDataSource(ctx context.Context) (datasource.DataSource, error) {
 			Description: "Node statistics in the node pool.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
-		// Property: RetainResources
-		// Cloud Control resource type schema:
-		//
-		//	{
-		//	  "description": "When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.",
-		//	  "insertionOrder": false,
-		//	  "items": {
-		//	    "type": "string"
-		//	  },
-		//	  "type": "array",
-		//	  "uniqueItems": true
-		//	}
-		"retain_resources": schema.SetAttribute{ /*START ATTRIBUTE*/
-			ElementType: types.StringType,
-			Description: "When deleting a node pool, specify related resources to retain. Values: Empty value (default): delete associated resources Ecs: when deleting the node pool, retain ECS instances in the node pool. If the node pool contains prepaid ECS instances and retaining ECS is not selected, this API only removes the ECS instance from the node pool and does not delete it. You can query the instance via the ECS console or ECS API and perform subsequent operations as needed.",
-			Computed:    true,
-		}, /*END ATTRIBUTE*/
 		// Property: Status
 		// Cloud Control resource type schema:
 		//
@@ -1502,6 +1472,8 @@ func nodePoolDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"billing_type":                         "BillingType",
 		"capacity_rebalance":                   "CapacityRebalance",
 		"cluster_id":                           "ClusterId",
+		"cluster_trust_bundle":                 "ClusterTrustBundle",
+		"cluster_trust_bundle_projection":      "ClusterTrustBundleProjection",
 		"compensate_with_on_demand":            "CompensateWithOnDemand",
 		"conditions":                           "Conditions",
 		"containerd_config":                    "ContainerdConfig",
@@ -1558,6 +1530,7 @@ func nodePoolDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"period":                    "Period",
 		"phase":                     "Phase",
 		"placement_group_id":        "PlacementGroupId",
+		"pod_certificate_request":   "PodCertificateRequest",
 		"pre_script":                "PreScript",
 		"priority":                  "Priority",
 		"project_name":              "ProjectName",
@@ -1572,7 +1545,6 @@ func nodePoolDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"registry_pull_qps":         "RegistryPullQps",
 		"remedy_config":             "RemedyConfig",
 		"remedy_id":                 "RemedyId",
-		"retain_resources":          "RetainResources",
 		"running_count":             "RunningCount",
 		"scaling_group_id":          "ScalingGroupId",
 		"security":                  "Security",

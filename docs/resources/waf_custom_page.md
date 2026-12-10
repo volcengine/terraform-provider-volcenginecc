@@ -49,6 +49,7 @@ resource "volcenginecc_waf_custom_page" "example" {
 - `enable` (Number) Rule switch. 0: Off; 1: On.
 - `project_name` (String) Project name, which is the project associated with the current resource. Only projects with permissions under the current identity can be associated. Default is default.
 - `redirect_url` (String) Redirect target URL. Only effective when PageMode=2.
+- `waf_instance_id` (String) WAF instance ID. Used to locate instances across Regions.
 
 ### Read-Only
 
@@ -82,5 +83,5 @@ Optional:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import volcenginecc_waf_custom_page.example "host|rule_id"
+$ terraform import volcenginecc_waf_custom_page.example "host|rule_id|waf_instance_id"
 ```

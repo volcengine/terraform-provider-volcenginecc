@@ -407,6 +407,17 @@ func botAnalyseProtectRuleDataSource(ctx context.Context) (datasource.DataSource
 			Description: "Last update time of the rule.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
+		// Property: WAFInstanceId
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "WAF instance ID. Used to locate the instance across regions.",
+		//	  "type": "string"
+		//	}
+		"waf_instance_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "WAF instance ID. Used to locate the instance across regions.",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
 	} /*END SCHEMA*/
 
 	attributes["id"] = schema.StringAttribute{
@@ -456,6 +467,7 @@ func botAnalyseProtectRuleDataSource(ctx context.Context) (datasource.DataSource
 		"statistical_type":          "StatisticalType",
 		"update_time":               "UpdateTime",
 		"value_string":              "ValueString",
+		"waf_instance_id":           "WAFInstanceId",
 	})
 
 	v, err := generic.NewSingularDataSource(ctx, opts...)

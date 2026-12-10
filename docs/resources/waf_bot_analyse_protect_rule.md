@@ -54,6 +54,7 @@ resource "volcenginecc_waf_bot_analyse_protect_rule" "example" {
 - `project_name` (String) Project name, which is the project associated with the current resource. Only projects with permissions under the current identity can be associated.
 - `single_proportion` (Number) Ratio threshold for a single statistical object. Enabled only when StatisticalType=3 (repeat ratio). Value range: [0, 1).
 - `single_threshold` (Number) Threshold for the number of times per statistical object. Used only when StatisticalType=1. Range 1~300000.
+- `waf_instance_id` (String) WAF instance ID. Used to locate the instance across regions.
 
 ### Read-Only
 
@@ -105,5 +106,5 @@ Optional:
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import volcenginecc_waf_bot_analyse_protect_rule.example "host|rule_id|statistical_type"
+$ terraform import volcenginecc_waf_bot_analyse_protect_rule.example "host|rule_id|statistical_type|waf_instance_id"
 ```

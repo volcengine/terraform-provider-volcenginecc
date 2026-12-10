@@ -24,7 +24,8 @@
     "filterableProperties": [
       "/properties/IpGroupId",
       "/properties/RelatedRules/0/RuleTag",
-      "/properties/IpList/0"
+      "/properties/IpList/0",
+      "/properties/WAFInstanceId"
     ]
   },
   "handlers": {
@@ -61,7 +62,8 @@
     }
   },
   "primaryIdentifier": [
-    "/properties/IpGroupId"
+    "/properties/IpGroupId",
+    "/properties/WAFInstanceId"
   ],
   "properties": {
     "IpCount": {
@@ -99,6 +101,10 @@
     "UpdateTime": {
       "description": "Last Updated",
       "semantic": "updatedTime",
+      "type": "string"
+    },
+    "WAFInstanceId": {
+      "description": "WAF instance ID. Used to locate the instance across Regions.",
       "type": "string"
     }
   },

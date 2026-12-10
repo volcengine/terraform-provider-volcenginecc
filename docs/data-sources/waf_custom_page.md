@@ -39,6 +39,7 @@ Data Source schema for Volcengine::WAF::CustomPage
 - `rule_tag` (String) Rule display ID. The RuleTag prefix for custom interception response rules is always B, consisting of the prefix B and a 12-digit RuleId (zero-padded in the middle if fewer than 12 digits). For example, RuleId=116869 corresponds to RuleTag=B000000116869.
 - `update_time` (String) Last updated time of the rule.
 - `url` (String) URL path where the rule takes effect.
+- `waf_instance_id` (String) WAF instance ID. Used to locate instances across Regions.
 
 <a id="nestedatt--accurate"></a>
 ### Nested Schema for `accurate`

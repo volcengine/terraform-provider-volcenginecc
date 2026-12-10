@@ -55,7 +55,8 @@
     "filterableProperties": [
       "/properties/Host",
       "/properties/RuleTag",
-      "/properties/ProjectName"
+      "/properties/ProjectName",
+      "/properties/WAFInstanceId"
     ],
     "required": [
       "/properties/Host"
@@ -93,7 +94,8 @@
   },
   "primaryIdentifier": [
     "/properties/Host",
-    "/properties/RuleId"
+    "/properties/RuleId",
+    "/properties/WAFInstanceId"
   ],
   "properties": {
     "Accurate": {
@@ -176,6 +178,10 @@
     },
     "Url": {
       "description": "URL path where the rule takes effect.",
+      "type": "string"
+    },
+    "WAFInstanceId": {
+      "description": "WAF instance ID. Used to locate instances across Regions.",
       "type": "string"
     }
   },

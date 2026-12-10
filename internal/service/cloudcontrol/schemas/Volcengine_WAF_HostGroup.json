@@ -27,7 +27,8 @@
       "/properties/HostList",
       "/properties/Name",
       "/properties/HostGroupId",
-      "/properties/RelatedRules/*/RuleTag"
+      "/properties/RelatedRules/*/RuleTag",
+      "/properties/WAFInstanceId"
     ]
   },
   "handlers": {
@@ -61,7 +62,8 @@
     }
   },
   "primaryIdentifier": [
-    "/properties/HostGroupId"
+    "/properties/HostGroupId",
+    "/properties/WAFInstanceId"
   ],
   "properties": {
     "Description": {
@@ -109,6 +111,10 @@
     "UpdateTime": {
       "description": "Domain group update time.",
       "semantic": "updatedTime",
+      "type": "string"
+    },
+    "WAFInstanceId": {
+      "description": "WAF instance ID. Used to locate instances across regions.",
       "type": "string"
     }
   },

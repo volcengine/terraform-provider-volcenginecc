@@ -114,11 +114,11 @@ func systemBotDataSource(ctx context.Context) (datasource.DataSource, error) {
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.",
+		//	  "description": "The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.",
 		//	  "type": "string"
 		//	}
 		"rule_tag": schema.StringAttribute{ /*START ATTRIBUTE*/
-			Description: "Unique tag for the system Bot sub-rule, such as J000000001026. Used to uniquely identify a sub-rule within a BotType category.",
+			Description: "The unique tag for a system Bot sub-rule, for example, J000000001026. Used to uniquely identify a sub-rule within a specific bot type category.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: VerificationExemptionTime
@@ -130,6 +130,17 @@ func systemBotDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	}
 		"verification_exemption_time": schema.Int64Attribute{ /*START ATTRIBUTE*/
 			Description: "Verification exemption duration, in seconds. The period during which verification is not required after a hit and successful verification.",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
+		// Property: WAFInstanceId
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "WAF instance ID. Used to locate instances across regions.",
+		//	  "type": "string"
+		//	}
+		"waf_instance_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "WAF instance ID. Used to locate instances across regions.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 	} /*END SCHEMA*/
@@ -159,6 +170,7 @@ func systemBotDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"project_name":                "ProjectName",
 		"rule_tag":                    "RuleTag",
 		"verification_exemption_time": "VerificationExemptionTime",
+		"waf_instance_id":             "WAFInstanceId",
 	})
 
 	v, err := generic.NewSingularDataSource(ctx, opts...)
