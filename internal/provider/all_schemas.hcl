@@ -1319,3 +1319,7 @@ resource_schema "volcengine_tidb_allowlist" {
 resource_schema "volcengine_cloudmonitor_aggregation_policy" {
   cloudcontrol_type_name = "Volcengine::CloudMonitor::AggregationPolicy"
 }
+
+resource_schema "volcengine_rdsmssql_ssl" {
+  cloudcontrol_type_name = "Volcengine::RDSMsSQL::ssl"
+}

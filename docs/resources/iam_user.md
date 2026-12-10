@@ -42,6 +42,8 @@ resource "volcenginecc_iam_user" "UserDemo" {
 
 ### Optional
 
+- `access_key` (Attributes Set) Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.
+ Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--access_key))
 - `description` (String) Description for the sub-user, up to 255 characters.
 - `display_name` (String) Display name for the sub-user, user display name. Length 1–128. Supports Chinese, English, numbers, spaces, and .-_@ characters only.
 - `email` (String) Sub-user's email address.
@@ -57,8 +59,6 @@ resource "volcenginecc_iam_user" "UserDemo" {
 
 ### Read-Only
 
-- `access_key` (Attributes Set) Sub-user's access key.
- Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--access_key))
 - `account_id` (Number) Main account to which the sub-user belongs.
 - `create_date` (String) Sub-user's creation time.
 - `id` (String) Uniquely identifies the resource.
@@ -66,6 +66,15 @@ resource "volcenginecc_iam_user" "UserDemo" {
 - `trn` (String) TRN expression for the sub-user.
 - `update_date` (String) Update time for the sub-user.
 - `user_id` (Number) Sub-user's ID.
+
+<a id="nestedatt--access_key"></a>
+### Nested Schema for `access_key`
+
+Optional:
+
+- `access_key_id` (String) Access key ID.
+- `status` (String) Access key status. 'active' means enabled, 'inactive' means disabled.
+
 
 <a id="nestedatt--login_profile"></a>
 ### Nested Schema for `login_profile`
@@ -121,21 +130,6 @@ Optional:
 
 - `key` (String) Tag key.
 - `value` (String) Tag value.
-
-
-<a id="nestedatt--access_key"></a>
-### Nested Schema for `access_key`
-
-Read-Only:
-
-- `access_key_id` (String) Access key ID.
-- `create_date` (String) Access key creation time.
-- `region` (String) Most recently used service region.
-- `request_time` (String) Last used time of the access key.
-- `service` (String) Name of the most recently used service.
-- `status` (String) Access key status. 'Active' means enabled, 'Inactive' means disabled.
-- `update_date` (String) Access key update time.
-- `user_name` (String) Access key Secret.
 
 ## Import
 

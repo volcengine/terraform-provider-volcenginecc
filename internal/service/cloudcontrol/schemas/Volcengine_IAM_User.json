@@ -28,7 +28,7 @@
           "type": "string"
         },
         "Status": {
-          "description": "Access key status. 'Active' means enabled, 'Inactive' means disabled.",
+          "description": "Access key status. 'active' means enabled, 'inactive' means disabled.",
           "type": "string"
         },
         "UpdateDate": {
@@ -40,6 +40,10 @@
           "type": "string"
         }
       },
+      "required": [
+        "AccessKeyId",
+        "Status"
+      ],
       "type": "object"
     },
     "LoginProfile": {
@@ -229,6 +233,7 @@
         "iam:UpdateLoginProfile",
         "iam:GetSecurityConfig",
         "iam:SetSecurityConfig",
+        "iam:UpdateAccessKey",
         "iam:ListAccessKeys",
         "iam:GetAccessKeyLastUsed"
       ]
@@ -239,7 +244,7 @@
   ],
   "properties": {
     "AccessKey": {
-      "description": "Sub-user's access key.",
+      "description": "Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.",
       "insertionOrder": false,
       "items": {
         "$ref": "#/definitions/AccessKey"
@@ -352,7 +357,12 @@
     "/properties/UpdateDate",
     "/properties/SecurityConfig/SafeAuthClose",
     "/properties/SecurityConfig/SafeAuthExemptDuration",
-    "/properties/AccessKey",
+    "/properties/AccessKey/*/UserName",
+    "/properties/AccessKey/*/CreateDate",
+    "/properties/AccessKey/*/UpdateDate",
+    "/properties/AccessKey/*/RequestTime",
+    "/properties/AccessKey/*/Service",
+    "/properties/AccessKey/*/Region",
     "/properties/MobilePhoneIsVerify",
     "/properties/LoginProfile/LastResetPasswordTime",
     "/properties/LoginProfile/CreateDate",

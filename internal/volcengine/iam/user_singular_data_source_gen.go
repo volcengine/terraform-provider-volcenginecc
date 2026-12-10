@@ -27,7 +27,7 @@ func userDataSource(ctx context.Context) (datasource.DataSource, error) {
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Sub-user's access key.",
+		//	  "description": "Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.",
 		//	  "insertionOrder": false,
 		//	  "items": {
 		//	    "description": "Sub-user's access key.",
@@ -53,7 +53,7 @@ func userDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "type": "string"
 		//	      },
 		//	      "Status": {
-		//	        "description": "Access key status. 'Active' means enabled, 'Inactive' means disabled.",
+		//	        "description": "Access key status. 'active' means enabled, 'inactive' means disabled.",
 		//	        "type": "string"
 		//	      },
 		//	      "UpdateDate": {
@@ -65,6 +65,10 @@ func userDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "type": "string"
 		//	      }
 		//	    },
+		//	    "required": [
+		//	      "AccessKeyId",
+		//	      "Status"
+		//	    ],
 		//	    "type": "object"
 		//	  },
 		//	  "type": "array",
@@ -100,7 +104,7 @@ func userDataSource(ctx context.Context) (datasource.DataSource, error) {
 					}, /*END ATTRIBUTE*/
 					// Property: Status
 					"status": schema.StringAttribute{ /*START ATTRIBUTE*/
-						Description: "Access key status. 'Active' means enabled, 'Inactive' means disabled.",
+						Description: "Access key status. 'active' means enabled, 'inactive' means disabled.",
 						Computed:    true,
 					}, /*END ATTRIBUTE*/
 					// Property: UpdateDate
@@ -115,7 +119,7 @@ func userDataSource(ctx context.Context) (datasource.DataSource, error) {
 					}, /*END ATTRIBUTE*/
 				}, /*END SCHEMA*/
 			}, /*END NESTED OBJECT*/
-			Description: "Sub-user's access key.",
+			Description: "Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: AccountId

@@ -21,7 +21,7 @@ Data Source schema for Volcengine::IAM::User
 
 ### Read-Only
 
-- `access_key` (Attributes Set) Sub-user's access key. (see [below for nested schema](#nestedatt--access_key))
+- `access_key` (Attributes Set) Access key for the sub-user. Only supports specifying an existing key via AccessKeyId and modifying Status during updates; does not create or delete keys. (see [below for nested schema](#nestedatt--access_key))
 - `account_id` (Number) Main account to which the sub-user belongs.
 - `create_date` (String) Sub-user's creation time.
 - `description` (String) Description for the sub-user, up to 255 characters.
@@ -50,7 +50,7 @@ Read-Only:
 - `region` (String) Most recently used service region.
 - `request_time` (String) Last used time of the access key.
 - `service` (String) Name of the most recently used service.
-- `status` (String) Access key status. 'Active' means enabled, 'Inactive' means disabled.
+- `status` (String) Access key status. 'active' means enabled, 'inactive' means disabled.
 - `update_date` (String) Access key update time.
 - `user_name` (String) Access key Secret.
 

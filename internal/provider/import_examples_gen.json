@@ -1628,5 +1628,10 @@
         "resource": "volcenginecc_cloudmonitor_aggregation_policy",
         "identifier": ["ResourceId"],
         "path": "./examples/resources/volcenginecc_cloudmonitor_aggregation_policy/import.sh"
+    },
+    {
+        "resource": "volcenginecc_rdsmssql_ssl",
+        "identifier": ["InstanceId"],
+        "path": "./examples/resources/volcenginecc_rdsmssql_ssl/import.sh"
     }
 ]
