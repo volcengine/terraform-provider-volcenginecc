@@ -27,8 +27,8 @@ resource "volcenginecc_rdspostgresql_instance" "RDSPostgreSQLInstanceDemo" {
     }
   ]
   storage_type = "LocalSSD"
-  vpc_id       = "vpc-***"
-  subnet_id    = "subnet-***"
+  vpc_id       = "vpc-example"
+  subnet_id    = "subnet-example"
   charge_detail = {
     charge_type = "PostPaid"
   }
@@ -54,6 +54,8 @@ resource "volcenginecc_rdspostgresql_instance" "RDSPostgreSQLInstanceDemo" {
 - `instance_name` (String) Instance name
 - `kms_trn` (String) KMS key ring TRN, format: trn:kms:<region>:<account_id>:keyrings/<ring_name>/keys/<key_name>. This parameter is required when TDEEnable is true.
 - `maintenance_window` (Attributes) Instance maintenance window (see [below for nested schema](#nestedatt--maintenance_window))
+- `parameters` (Attributes Set) Configuration Parameter (Kernel Parameter)
+ Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--parameters))
 - `project_name` (String) Project. Default value: default project
 - `replication_slots` (Attributes Set) Replication slot list for the instance
  Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--replication_slots))
@@ -76,6 +78,8 @@ resource "volcenginecc_rdspostgresql_instance" "RDSPostgreSQLInstanceDemo" {
 - `memory` (Number) Memory size, unit: GB
 - `node_number` (Number) Number of nodes
 - `node_spec` (String) Primary node specification
+- `running_parameters` (Attributes Set) Current Instance Parameter Configuration (Kernel Parameter)
+ Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability. (see [below for nested schema](#nestedatt--running_parameters))
 - `storage_data_use` (Number) Data file space used by the primary node. Unit: Byte
 - `storage_log_use` (Number) Log file space used by the primary node. Unit: Byte
 - `storage_temp_use` (Number) Temporary file space used by the primary node. Unit: Byte
@@ -148,6 +152,15 @@ Optional:
 - `maintenance_window_start_time` (String) Start time of the maintenance window on the maintenance day. Format: HH:mmZ (UTC time). Currently, only start times between 16:00Z and 20:00Z are supported.
 - `period` (Number) Duration of the maintenance window on the maintenance day. Minimum duration is 2 hours, maximum is 6 hours.
 
+
+
+<a id="nestedatt--parameters"></a>
+### Nested Schema for `parameters`
+
+Optional:
+
+- `name` (String) Parameter Name
+- `value` (String) Parameter Value (current instance value)
 
 
 <a id="nestedatt--replication_slots"></a>
@@ -242,6 +255,22 @@ Read-Only:
 - `node_id` (String) Read-only nodes require NodeId
 - `node_type` (String) Node type
 - `weight` (Number) Node read weight, increases by 100, maximum value is 10000
+
+
+
+<a id="nestedatt--running_parameters"></a>
+### Nested Schema for `running_parameters`
+
+Read-Only:
+
+- `checking_code` (String) Parameter Value Range
+- `default_value` (String) Default Parameter Value (as provided in the default template for this instance)
+- `description` (String) Parameter Description (English)
+- `description_zh` (String) Parameter Description (Chinese)
+- `force_restart` (Boolean) Takes effect after restart: `true` or `false`
+- `name` (String) Parameter Name
+- `type` (String) Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`
+- `value` (String) Parameter Value (current instance value)
 
 ## Import
 

@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_cloudtrail_trail.example "trail_name"

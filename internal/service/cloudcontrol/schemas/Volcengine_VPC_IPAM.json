@@ -96,7 +96,7 @@
     },
     "IpamName": {
       "description": "IPAM Name",
-      "maxLength": 255,
+      "maxLength": 128,
       "minLength": 1,
       "semantic": "resourceName",
       "type": "string"

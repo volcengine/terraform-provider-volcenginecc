@@ -94,7 +94,7 @@ func iPAMDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//
 		//	{
 		//	  "description": "IPAM Name",
-		//	  "maxLength": 255,
+		//	  "maxLength": 128,
 		//	  "minLength": 1,
 		//	  "type": "string"
 		//	}

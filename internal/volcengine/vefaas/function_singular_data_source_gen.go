@@ -311,6 +311,17 @@ func functionDataSource(ctx context.Context) (datasource.DataSource, error) {
 			Description: "Function ID",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
+		// Property: FunctionType
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Function Type",
+		//	  "type": "string"
+		//	}
+		"function_type": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "Function Type",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
 		// Property: InitializerSec
 		// Cloud Control resource type schema:
 		//
@@ -979,6 +990,7 @@ func functionDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"file_system_id":                "FileSystemId",
 		"finish_time":                   "FinishTime",
 		"function_id":                   "FunctionId",
+		"function_type":                 "FunctionType",
 		"gid":                           "Gid",
 		"initializer_sec":               "InitializerSec",
 		"instance_type":                 "InstanceType",

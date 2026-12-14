@@ -329,6 +329,8 @@
 //go:generate go run generators/resource/main.go -resource volcenginecc_tidb_allowlist -ccschema ../service/cloudcontrol/schemas/Volcengine_TiDB_allowlist.json -package tidb -- ../volcengine/tidb/allowlist_resource_gen.go ../volcengine/tidb/allowlist_resource_gen_test.go
 //go:generate go run generators/resource/main.go -resource volcenginecc_cloudmonitor_aggregation_policy -ccschema ../service/cloudcontrol/schemas/Volcengine_CloudMonitor_AggregationPolicy.json -package cloudmonitor -- ../volcengine/cloudmonitor/aggregation_policy_resource_gen.go ../volcengine/cloudmonitor/aggregation_policy_resource_gen_test.go
 //go:generate go run generators/resource/main.go -resource volcenginecc_rdsmssql_ssl -ccschema ../service/cloudcontrol/schemas/Volcengine_RDSMsSQL_ssl.json -package rdsmssql -- ../volcengine/rdsmssql/ssl_resource_gen.go ../volcengine/rdsmssql/ssl_resource_gen_test.go
+//go:generate go run generators/resource/main.go -resource volcenginecc_cloudtrail_trail -ccschema ../service/cloudcontrol/schemas/Volcengine_CloudTrail_Trail.json -package cloudtrail -- ../volcengine/cloudtrail/trail_resource_gen.go ../volcengine/cloudtrail/trail_resource_gen_test.go
+//go:generate go run generators/resource/main.go -resource volcenginecc_securitycenter_baseline_check_config -ccschema ../service/cloudcontrol/schemas/Volcengine_SecurityCenter_BaselineCheckConfig.json -package securitycenter -- ../volcengine/securitycenter/baseline_check_config_resource_gen.go ../volcengine/securitycenter/baseline_check_config_resource_gen_test.go
 
 package provider
 
@@ -346,6 +348,7 @@ import (
 	_ "github.com/volcengine/terraform-provider-volcenginecc/internal/volcengine/clb"
 	_ "github.com/volcengine/terraform-provider-volcenginecc/internal/volcengine/cloudidentity"
 	_ "github.com/volcengine/terraform-provider-volcenginecc/internal/volcengine/cloudmonitor"
+	_ "github.com/volcengine/terraform-provider-volcenginecc/internal/volcengine/cloudtrail"
 	_ "github.com/volcengine/terraform-provider-volcenginecc/internal/volcengine/config"
 	_ "github.com/volcengine/terraform-provider-volcenginecc/internal/volcengine/cr"
 	_ "github.com/volcengine/terraform-provider-volcenginecc/internal/volcengine/directconnect"

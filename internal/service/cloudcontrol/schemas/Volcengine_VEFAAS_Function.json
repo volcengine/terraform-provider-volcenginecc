@@ -440,6 +440,10 @@
       "semantic": "resourceId",
       "type": "string"
     },
+    "FunctionType": {
+      "description": "Function Type",
+      "type": "string"
+    },
     "InitializerSec": {
       "description": "Function initialization timeout configuration",
       "type": "integer"
@@ -557,6 +561,7 @@
   },
   "readOnlyProperties": [
     "/properties/FunctionId",
+    "/properties/FunctionType",
     "/properties/CodeSize",
     "/properties/CodeSizeLimit",
     "/properties/CreationTime",
