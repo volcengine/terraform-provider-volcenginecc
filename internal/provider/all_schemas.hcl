@@ -1323,3 +1323,11 @@ resource_schema "volcengine_cloudmonitor_aggregation_policy" {
 resource_schema "volcengine_rdsmssql_ssl" {
   cloudcontrol_type_name = "Volcengine::RDSMsSQL::ssl"
 }
+
+resource_schema "volcengine_cloudtrail_trail" {
+  cloudcontrol_type_name = "Volcengine::CloudTrail::Trail"
+}
+
+resource_schema "volcengine_securitycenter_baseline_check_config" {
+  cloudcontrol_type_name = "Volcengine::SecurityCenter::BaselineCheckConfig"
+}

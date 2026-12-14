@@ -13,8 +13,8 @@ resource "volcenginecc_rdspostgresql_instance" "RDSPostgreSQLInstanceDemo" {
     }
   ]
   storage_type = "LocalSSD"
-  vpc_id       = "vpc-***"
-  subnet_id    = "subnet-***"
+  vpc_id       = "vpc-example"
+  subnet_id    = "subnet-example"
   charge_detail = {
     charge_type = "PostPaid"
   }

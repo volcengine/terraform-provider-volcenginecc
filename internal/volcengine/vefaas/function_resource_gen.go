@@ -419,6 +419,20 @@ func functionResource(ctx context.Context) (resource.Resource, error) {
 				stringplanmodifier.UseStateForUnknown(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
+		// Property: FunctionType
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Function Type",
+		//	  "type": "string"
+		//	}
+		"function_type": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "Function Type",
+			Computed:    true,
+			PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
+				stringplanmodifier.UseStateForUnknown(),
+			}, /*END PLAN MODIFIERS*/
+		}, /*END ATTRIBUTE*/
 		// Property: InitializerSec
 		// Cloud Control resource type schema:
 		//
@@ -1371,6 +1385,7 @@ func functionResource(ctx context.Context) (resource.Resource, error) {
 		"file_system_id":                "FileSystemId",
 		"finish_time":                   "FinishTime",
 		"function_id":                   "FunctionId",
+		"function_type":                 "FunctionType",
 		"gid":                           "Gid",
 		"initializer_sec":               "InitializerSec",
 		"instance_type":                 "InstanceType",
@@ -1424,6 +1439,7 @@ func functionResource(ctx context.Context) (resource.Resource, error) {
 
 	opts = opts.WithReadOnlyPropertyPaths([]string{
 		"/properties/FunctionId",
+		"/properties/FunctionType",
 		"/properties/CodeSize",
 		"/properties/CodeSizeLimit",
 		"/properties/CreationTime",

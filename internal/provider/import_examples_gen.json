@@ -1633,5 +1633,15 @@
         "resource": "volcenginecc_rdsmssql_ssl",
         "identifier": ["InstanceId"],
         "path": "./examples/resources/volcenginecc_rdsmssql_ssl/import.sh"
+    },
+    {
+        "resource": "volcenginecc_cloudtrail_trail",
+        "identifier": ["TrailName"],
+        "path": "./examples/resources/volcenginecc_cloudtrail_trail/import.sh"
+    },
+    {
+        "resource": "volcenginecc_securitycenter_baseline_check_config",
+        "identifier": ["ConfigId"],
+        "path": "./examples/resources/volcenginecc_securitycenter_baseline_check_config/import.sh"
     }
 ]

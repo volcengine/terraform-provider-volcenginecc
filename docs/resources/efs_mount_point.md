@@ -13,12 +13,11 @@ EFS file storage mount point, used to mount the file system on the client within
 
 ```terraform
 resource "volcenginecc_efs_mount_point" "primary_efs_mountpoint_case_1" {
-  file_system_id      = "vol-1234567890abcdef"
+  file_system_id      = "vol-example"
   mount_point_name    = "test-dx-full"
-  permission_group_id = "pgroup-default"
-  vpc_id              = "vpc-1234567890abcdef"
-  subnet_id           = "subnet-1234567890abcdef"
-
+  permission_group_id = "pgroup-example"
+  vpc_id              = "vpc-example"
+  subnet_id           = "subnet-example"
 }
 ```
 
@@ -44,7 +43,7 @@ resource "volcenginecc_efs_mount_point" "primary_efs_mountpoint_case_1" {
 - `ip` (String) IP address of the mount point
 - `mount_point_id` (String) ID of the mount point
 - `permission_group_name` (String) Name of the permission group bound to the mount point
-- `status` (String) Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+- `status` (String) Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
 - `subnet_name` (String) Name of the subnet associated with the mount point
 - `update_time` (String) Last update time of the mount point
 - `vpc_name` (String) Name of the VPC associated with the mount point

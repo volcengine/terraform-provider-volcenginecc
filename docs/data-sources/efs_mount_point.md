@@ -29,7 +29,7 @@ Data Source schema for Volcengine::EFS::MountPoint
 - `mount_point_name` (String) Name of the mount point
 - `permission_group_id` (String) ID of the permission group bound to the mount point
 - `permission_group_name` (String) Name of the permission group bound to the mount point
-- `status` (String) Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+- `status` (String) Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
 - `subnet_id` (String) ID of the subnet associated with the mount point
 - `subnet_name` (String) Name of the subnet associated with the mount point
 - `update_time` (String) Last update time of the mount point

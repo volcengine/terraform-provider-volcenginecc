@@ -1,0 +1,194 @@
+{
+  "additionalProperties": false,
+  "definitions": {
+    "BaselineGroup": {
+      "description": "Baseline scope, at least one item is required; each item consists of a policy group GroupID and a baseline ID list BaselineIDList",
+      "properties": {
+        "BaselineIdList": {
+          "description": "BaselineIDList identifier value, can be obtained from the corresponding resource list API",
+          "insertionOrder": false,
+          "items": {
+            "type": "integer"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "GroupId": {
+          "description": "GroupID identifier value, can be obtained from the corresponding resource list API",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "description": "Create a baseline scan configuration, set the name, associate baselines, execution scope, schedule, and enable status",
+  "handlers": {
+    "create": {
+      "permissions": [
+        "seccenter:AddBaselineCheckConfig",
+        "seccenter:DetectBaselineByCheckConfig",
+        "seccenter:GetBaselineCheckConfig"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "seccenter:DeleteBaselineCheckConfig",
+        "seccenter:GetBaselineCheckConfig"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "seccenter:ListBaselineCheckConfig"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "seccenter:GetBaselineCheckConfig"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "seccenter:EditBaselineCheckConfig",
+        "seccenter:DetectBaselineByCheckConfig",
+        "seccenter:GetBaselineCheckConfig"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ConfigId"
+  ],
+  "properties": {
+    "AccountId": {
+      "description": "Tenant",
+      "type": "string"
+    },
+    "AgentIdList": {
+      "description": "Associated host Agent ID list; if not provided or empty, host list is not applied",
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "BaselineList": {
+      "description": "Baseline scope, at least one item is required; each item consists of a policy group GroupID and a baseline ID list BaselineIDList",
+      "elementIdentifier": [
+        "/GroupId"
+      ],
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/BaselineGroup"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "ConfigId": {
+      "description": "Configuration ID",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "ConfigName": {
+      "description": "Configuration name",
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "ConfigNameEn": {
+      "description": "Configuration Name_English",
+      "type": "string"
+    },
+    "Enable": {
+      "description": "Enable or not; if not provided, treated as false (disabled)",
+      "type": "boolean"
+    },
+    "EndTime": {
+      "description": "End check time for timer mode (minutes, range 0–1439); if not provided, treated as 0; ignored in loop/manual mode",
+      "type": "integer"
+    },
+    "IfAllHost": {
+      "description": "Apply globally or not; if not provided, treated as false. When enabled, applies to all hosts; when disabled, applies to specified groups or host lists. If both are empty, no hosts are associated",
+      "type": "boolean"
+    },
+    "IsDefaultConfig": {
+      "description": "Is default configuration",
+      "type": "boolean"
+    },
+    "LastCheckTime": {
+      "description": "Last check time (immediate execution operation)",
+      "type": "integer"
+    },
+    "LeafGroupIds": {
+      "description": "Leaf group ID list (host group ID); if not provided or empty, grouping is not applied",
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Model": {
+      "description": "Check mode: loop for recurring checks, timer for scheduled checks, manual for manual checks (not automatic); if not provided, check mode is not specified",
+      "type": "string"
+    },
+    "Period": {
+      "description": "Check schedule: timer mode uses day of week index (0 for daily, 1 for Monday, 2 for Tuesday, 3 for Wednesday, 4 for Thursday, 5 for Friday, 6 for Saturday, 7 for Sunday; Sunday is 7); loop mode uses check interval (hours); manual mode is ignored; if not provided, schedule is not specified",
+      "type": "string"
+    },
+    "Remark": {
+      "description": "Remarks; if not provided, remains empty",
+      "semantic": "description",
+      "type": "string"
+    },
+    "SingleGroupPath": {
+      "description": "When LeafGroupIDList length is 1, display the specific group list name",
+      "type": "string"
+    },
+    "SingleHostname": {
+      "description": "When the number of hosts is 1, display specific host information",
+      "type": "string"
+    },
+    "Start": {
+      "description": "Whether to trigger a baseline check immediately after Create/Update succeeds. Used only as a write trigger, will not be returned on read",
+      "type": "boolean"
+    },
+    "StartTime": {
+      "description": "Start check time for timer mode (minutes, range 0–1439); if not provided, treated as 0; ignored in loop/manual mode",
+      "type": "integer"
+    },
+    "Status": {
+      "description": "Status, running: in progress, finished: not executed or execution completed, you can click to execute immediately",
+      "type": "string"
+    },
+    "UpdateTime": {
+      "description": "Update time",
+      "semantic": "updatedTime",
+      "type": "integer"
+    },
+    "UpdateUser": {
+      "description": "Updater",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/AccountId",
+    "/properties/ConfigId",
+    "/properties/ConfigNameEn",
+    "/properties/IsDefaultConfig",
+    "/properties/LastCheckTime",
+    "/properties/SingleGroupPath",
+    "/properties/SingleHostname",
+    "/properties/Status",
+    "/properties/UpdateTime",
+    "/properties/UpdateUser"
+  ],
+  "required": [
+    "BaselineList"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::SecurityCenter::BaselineCheckConfig",
+  "writeOnlyProperties": [
+    "/properties/Start"
+  ]
+}

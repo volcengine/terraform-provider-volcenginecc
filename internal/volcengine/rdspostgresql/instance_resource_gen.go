@@ -923,6 +923,73 @@ func instanceResource(ctx context.Context) (resource.Resource, error) {
 				stringplanmodifier.UseStateForUnknown(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
+		// Property: Parameters
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Configuration Parameter (Kernel Parameter)",
+		//	  "elementIdentifier": [
+		//	    "/Name"
+		//	  ],
+		//	  "insertionOrder": false,
+		//	  "items": {
+		//	    "description": "Instance Parameter Information",
+		//	    "properties": {
+		//	      "Name": {
+		//	        "description": "Parameter Name",
+		//	        "type": "string"
+		//	      },
+		//	      "Value": {
+		//	        "description": "Parameter Value (current instance value)",
+		//	        "type": "string"
+		//	      }
+		//	    },
+		//	    "required": [
+		//	      "Name",
+		//	      "Value"
+		//	    ],
+		//	    "type": "object"
+		//	  },
+		//	  "type": "array",
+		//	  "uniqueItems": true
+		//	}
+		"parameters": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
+				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+					// Property: Name
+					"name": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Parameter Name",
+						Optional:    true,
+						Computed:    true,
+						Validators: []validator.String{ /*START VALIDATORS*/
+							fwvalidators.NotNullString(),
+						}, /*END VALIDATORS*/
+						PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
+							stringplanmodifier.UseNonNullStateForUnknown(),
+						}, /*END PLAN MODIFIERS*/
+					}, /*END ATTRIBUTE*/
+					// Property: Value
+					"value": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Parameter Value (current instance value)",
+						Optional:    true,
+						Computed:    true,
+						Validators: []validator.String{ /*START VALIDATORS*/
+							fwvalidators.NotNullString(),
+						}, /*END VALIDATORS*/
+						PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
+							stringplanmodifier.UseNonNullStateForUnknown(),
+						}, /*END PLAN MODIFIERS*/
+					}, /*END ATTRIBUTE*/
+				}, /*END SCHEMA*/
+			}, /*END NESTED OBJECT*/
+			Description: "Configuration Parameter (Kernel Parameter)\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
+			Optional:    true,
+			Computed:    true,
+			PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
+				setplanmodifier.UseStateForUnknown(),
+			}, /*END PLAN MODIFIERS*/
+			// Parameters is a write-only property.
+		}, /*END ATTRIBUTE*/
 		// Property: ProjectName
 		// Cloud Control resource type schema:
 		//
@@ -1198,6 +1265,111 @@ func instanceResource(ctx context.Context) (resource.Resource, error) {
 				objectplanmodifier.UseStateForUnknown(),
 			}, /*END PLAN MODIFIERS*/
 			// RestoreToExistedInstance is a write-only property.
+		}, /*END ATTRIBUTE*/
+		// Property: RunningParameters
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Current Instance Parameter Configuration (Kernel Parameter)",
+		//	  "elementIdentifier": [
+		//	    "/Name"
+		//	  ],
+		//	  "insertionOrder": false,
+		//	  "items": {
+		//	    "description": "Instance Parameter Information",
+		//	    "properties": {
+		//	      "CheckingCode": {
+		//	        "description": "Parameter Value Range",
+		//	        "type": "string"
+		//	      },
+		//	      "DefaultValue": {
+		//	        "description": "Default Parameter Value (as provided in the default template for this instance)",
+		//	        "type": "string"
+		//	      },
+		//	      "Description": {
+		//	        "description": "Parameter Description (English)",
+		//	        "type": "string"
+		//	      },
+		//	      "DescriptionZH": {
+		//	        "description": "Parameter Description (Chinese)",
+		//	        "type": "string"
+		//	      },
+		//	      "ForceRestart": {
+		//	        "description": "Takes effect after restart: `true` or `false`",
+		//	        "type": "boolean"
+		//	      },
+		//	      "Name": {
+		//	        "description": "Parameter Name",
+		//	        "type": "string"
+		//	      },
+		//	      "Type": {
+		//	        "description": "Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`",
+		//	        "type": "string"
+		//	      },
+		//	      "Value": {
+		//	        "description": "Parameter Value (current instance value)",
+		//	        "type": "string"
+		//	      }
+		//	    },
+		//	    "required": [
+		//	      "Name",
+		//	      "Value"
+		//	    ],
+		//	    "type": "object"
+		//	  },
+		//	  "type": "array",
+		//	  "uniqueItems": true
+		//	}
+		"running_parameters": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
+				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+					// Property: CheckingCode
+					"checking_code": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Parameter Value Range",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: DefaultValue
+					"default_value": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Default Parameter Value (as provided in the default template for this instance)",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: Description
+					"description": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Parameter Description (English)",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: DescriptionZH
+					"description_zh": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Parameter Description (Chinese)",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: ForceRestart
+					"force_restart": schema.BoolAttribute{ /*START ATTRIBUTE*/
+						Description: "Takes effect after restart: `true` or `false`",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: Name
+					"name": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Parameter Name",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: Type
+					"type": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: Value
+					"value": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Parameter Value (current instance value)",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+				}, /*END SCHEMA*/
+			}, /*END NESTED OBJECT*/
+			Description: "Current Instance Parameter Configuration (Kernel Parameter)\n Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.",
+			Computed:    true,
+			PlanModifiers: []planmodifier.Set{ /*START PLAN MODIFIERS*/
+				setplanmodifier.UseStateForUnknown(),
+			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: StorageDataUse
 		// Cloud Control resource type schema:
@@ -1480,6 +1652,7 @@ func instanceResource(ctx context.Context) (resource.Resource, error) {
 		"charge_start_time":                "ChargeStartTime",
 		"charge_status":                    "ChargeStatus",
 		"charge_type":                      "ChargeType",
+		"checking_code":                    "CheckingCode",
 		"create_time":                      "CreateTime",
 		"cross_region_domain":              "CrossRegionDomain",
 		"data_sync_mode":                   "DataSyncMode",
@@ -1490,7 +1663,9 @@ func instanceResource(ctx context.Context) (resource.Resource, error) {
 		"day_of_week_maintenance_time":     "DayOfWeekMaintenanceTime",
 		"db_engine_version":                "DBEngineVersion",
 		"db_name":                          "DBName",
+		"default_value":                    "DefaultValue",
 		"description":                      "Description",
+		"description_zh":                   "DescriptionZH",
 		"dns_visibility":                   "DNSVisibility",
 		"domain":                           "Domain",
 		"domain_visibility_setting":        "DomainVisibilitySetting",
@@ -1501,6 +1676,7 @@ func instanceResource(ctx context.Context) (resource.Resource, error) {
 		"endpoint_name":                    "EndpointName",
 		"endpoint_type":                    "EndpointType",
 		"endpoints":                        "Endpoints",
+		"force_restart":                    "ForceRestart",
 		"instance_id":                      "InstanceId",
 		"instance_name":                    "InstanceName",
 		"instance_status":                  "InstanceStatus",
@@ -1511,6 +1687,7 @@ func instanceResource(ctx context.Context) (resource.Resource, error) {
 		"maintenance_window":               "MaintenanceWindow",
 		"maintenance_window_start_time":    "MaintenanceWindowStartTime",
 		"memory":                           "Memory",
+		"name":                             "Name",
 		"network_type":                     "NetworkType",
 		"new_db_name":                      "NewDBName",
 		"node_id":                          "NodeId",
@@ -1521,6 +1698,7 @@ func instanceResource(ctx context.Context) (resource.Resource, error) {
 		"node_type":                        "NodeType",
 		"overdue_reclaim_time":             "OverdueReclaimTime",
 		"overdue_time":                     "OverdueTime",
+		"parameters":                       "Parameters",
 		"period":                           "Period",
 		"period_unit":                      "PeriodUnit",
 		"plugin":                           "Plugin",
@@ -1534,6 +1712,7 @@ func instanceResource(ctx context.Context) (resource.Resource, error) {
 		"region_id":                        "RegionId",
 		"replication_slots":                "ReplicationSlots",
 		"restore_to_existed_instance":      "RestoreToExistedInstance",
+		"running_parameters":               "RunningParameters",
 		"slot_name":                        "SlotName",
 		"slot_status":                      "SlotStatus",
 		"slot_type":                        "SlotType",
@@ -1552,6 +1731,7 @@ func instanceResource(ctx context.Context) (resource.Resource, error) {
 		"temp_modify_end_time":             "TempModifyEndTime",
 		"temp_modify_start_time":           "TempModifyStartTime",
 		"temporary":                        "Temporary",
+		"type":                             "Type",
 		"update_time":                      "UpdateTime",
 		"value":                            "Value",
 		"vcpu":                             "VCPU",
@@ -1563,6 +1743,7 @@ func instanceResource(ctx context.Context) (resource.Resource, error) {
 	})
 
 	opts = opts.WithWriteOnlyPropertyPaths([]string{
+		"/properties/Parameters",
 		"/properties/AllowListIds",
 		"/properties/RestoreToExistedInstance",
 	})
@@ -1585,6 +1766,7 @@ func instanceResource(ctx context.Context) (resource.Resource, error) {
 		"/properties/NodeInfo/*/Memory",
 		"/properties/NodeInfo/*/CreateTime",
 		"/properties/NodeInfo/*/UpdateTime",
+		"/properties/RunningParameters",
 		"/properties/ChargeDetail/ChargeStatus",
 		"/properties/ChargeDetail/ChargeStartTime",
 		"/properties/ChargeDetail/ChargeEndTime",
@@ -1611,6 +1793,22 @@ func instanceResource(ctx context.Context) (resource.Resource, error) {
 		"/properties/StorageType",
 		"/properties/TDEEnable",
 		"/properties/KMSTrn",
+	})
+	opts = opts.WithCollectionIdentities([]generic.CollectionIdentity{
+		{
+			PropertyPath: "/Parameters",
+			IdentifierPaths: []string{
+				"/Name",
+			},
+			UniqueItems: true,
+		},
+		{
+			PropertyPath: "/RunningParameters",
+			IdentifierPaths: []string{
+				"/Name",
+			},
+			UniqueItems: true,
+		},
 	})
 	opts = opts.WithCreateTimeoutInMinutes(0).WithDeleteTimeoutInMinutes(0)
 

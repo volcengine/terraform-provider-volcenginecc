@@ -1,0 +1,205 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/TrailName",
+    "/properties/TrailType"
+  ],
+  "description": "Cloud Audit Trail",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/TrailName"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "cloud_trail:CreateTrail",
+        "cloud_trail:StartLogging",
+        "cloud_trail:DescribeTrails"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "cloud_trail:DeleteTrail",
+        "cloud_trail:DescribeTrails"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "cloud_trail:DescribeTrails"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "cloud_trail:DescribeTrails"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "cloud_trail:UpdateTrail",
+        "cloud_trail:StartLogging",
+        "cloud_trail:StopLogging",
+        "cloud_trail:DescribeTrails"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/TrailName"
+  ],
+  "properties": {
+    "CreatedTime": {
+      "description": "Creation time of the trail",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "CreatorId": {
+      "description": "Account ID that created the trail",
+      "type": "integer"
+    },
+    "EventRW": {
+      "description": "Read/write type for management events. Values: All (read/write), Read (read-only), Write (write-only)",
+      "type": "string"
+    },
+    "EventSources": {
+      "description": "Event source list for management events",
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "IncludeAllEventSources": {
+      "default": false,
+      "description": "Whether management events include all event sources",
+      "type": "boolean"
+    },
+    "LatestDeliveryError": {
+      "description": "Reason for the most recent log delivery failure",
+      "type": "string"
+    },
+    "LatestDeliveryTime": {
+      "description": "Time of the most recent log delivery",
+      "type": "string"
+    },
+    "LoggingStatus": {
+      "default": "Disable",
+      "description": "Log delivery status of the trail. Values: Enable (delivering), Disable (delivery stopped)",
+      "enum": [
+        "Enable",
+        "Disable"
+      ],
+      "semantic": "status",
+      "type": "string"
+    },
+    "OrganizationId": {
+      "description": "Organization ID that created the trail. For multi-account trails, created by the organization",
+      "type": "integer"
+    },
+    "StartLoggingTime": {
+      "description": "Time of the most recent log delivery start",
+      "type": "string"
+    },
+    "StopLoggingTime": {
+      "description": "Time of the most recent log delivery stop",
+      "type": "string"
+    },
+    "TlsAccountId": {
+      "description": "Account ID where the TLS project resides. If empty, defaults to the account where the trail resides",
+      "type": "string"
+    },
+    "TlsProjectName": {
+      "description": "TLS project name",
+      "type": "string"
+    },
+    "TlsProjectRegion": {
+      "description": "Region where the TLS project is located",
+      "type": "string"
+    },
+    "TlsProjectTopicProject": {
+      "description": "IAM project associated with the TLS project and topic",
+      "type": "string"
+    },
+    "TlsTopicName": {
+      "description": "TLS topic name",
+      "type": "string"
+    },
+    "TlsWriteRoleTrn": {
+      "description": "Service role Trn used for delivering logs to TLS. If empty, the service-linked role of the account where the trail resides is used by default. Required for cross-account delivery",
+      "type": "string"
+    },
+    "TosAccountId": {
+      "description": "Account ID where the TOS bucket resides. If empty, defaults to the account where the trail resides",
+      "type": "string"
+    },
+    "TosBucketName": {
+      "description": "TOS bucket name",
+      "type": "string"
+    },
+    "TosBucketProject": {
+      "description": "IAM project associated with the TOS bucket",
+      "type": "string"
+    },
+    "TosBucketRegion": {
+      "description": "Region where the TOS bucket is located",
+      "type": "string"
+    },
+    "TosKeyPrefix": {
+      "description": "TOS object key prefix",
+      "type": "string"
+    },
+    "TosSSEAlgorithm": {
+      "description": "TOS encryption method. If empty, no encryption; AES256 indicates SSE-TOS encryption; kms indicates SSE-KMS encryption",
+      "type": "string"
+    },
+    "TosSSEKMSKeyId": {
+      "description": "KMS Key ID used for TOS SSE-KMS encryption",
+      "type": "string"
+    },
+    "TosWriteRoleTrn": {
+      "description": "Service role Trn used for delivering logs to TOS. If empty, the service-linked role of the account where the trail resides is used by default. Required for cross-account delivery",
+      "type": "string"
+    },
+    "TrailName": {
+      "description": "Trail name",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "TrailRegion": {
+      "description": "Region where the trail is located",
+      "type": "string"
+    },
+    "TrailType": {
+      "description": "Trail type: 0 for single-account trail, 1 for multi-account trail",
+      "type": "integer"
+    },
+    "UpdatedTime": {
+      "description": "Last update time of the trail",
+      "semantic": "updatedTime",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/TrailRegion",
+    "/properties/CreatedTime",
+    "/properties/UpdatedTime",
+    "/properties/LatestDeliveryError",
+    "/properties/LatestDeliveryTime",
+    "/properties/StartLoggingTime",
+    "/properties/StopLoggingTime",
+    "/properties/CreatorId",
+    "/properties/OrganizationId"
+  ],
+  "required": [
+    "TrailName",
+    "EventRW"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::CloudTrail::Trail",
+  "writeOnlyProperties": [
+    "/properties/TlsProjectTopicProject",
+    "/properties/TosBucketProject"
+  ]
+}

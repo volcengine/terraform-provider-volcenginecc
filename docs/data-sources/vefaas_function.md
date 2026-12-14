@@ -34,6 +34,7 @@ Data Source schema for Volcengine::VEFAAS::Function
 - `envs` (Attributes Set) Environment variables. (see [below for nested schema](#nestedatt--envs))
 - `exclusive_mode` (Boolean) Exclusive mode switch. true: disables multi-concurrency per instance, i.e., exclusive mode where a single instance can only handle one request at a time. false (default): enables multi-concurrency per instance, i.e., non-exclusive mode where a single instance can handle multiple requests at the same time. You can set the maximum concurrent requests per instance using MaxConcurrency.
 - `function_id` (String) Function ID
+- `function_type` (String) Function Type
 - `initializer_sec` (Number) Function initialization timeout configuration
 - `instance_type` (String) Instance type of the function instance. Null value: CPU instance. Non-null value: GPU instance.
 - `last_update_time` (String) Function update time.

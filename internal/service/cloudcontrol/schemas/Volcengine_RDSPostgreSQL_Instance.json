@@ -282,6 +282,24 @@
       ],
       "type": "object"
     },
+    "Parameter": {
+      "description": "Instance Parameter Information",
+      "properties": {
+        "Name": {
+          "description": "Parameter Name",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Parameter Value (current instance value)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Name",
+        "Value"
+      ],
+      "type": "object"
+    },
     "ReadOnlyNodeWeight": {
       "description": "List of nodes configured for the endpoint and their corresponding read-only weights",
       "properties": {
@@ -385,6 +403,48 @@
       ],
       "type": "object"
     },
+    "RunningParameter": {
+      "description": "Instance Parameter Information",
+      "properties": {
+        "CheckingCode": {
+          "description": "Parameter Value Range",
+          "type": "string"
+        },
+        "DefaultValue": {
+          "description": "Default Parameter Value (as provided in the default template for this instance)",
+          "type": "string"
+        },
+        "Description": {
+          "description": "Parameter Description (English)",
+          "type": "string"
+        },
+        "DescriptionZH": {
+          "description": "Parameter Description (Chinese)",
+          "type": "string"
+        },
+        "ForceRestart": {
+          "description": "Takes effect after restart: `true` or `false`",
+          "type": "boolean"
+        },
+        "Name": {
+          "description": "Parameter Name",
+          "type": "string"
+        },
+        "Type": {
+          "description": "Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Parameter Value (current instance value)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Name",
+        "Value"
+      ],
+      "type": "object"
+    },
     "Tag": {
       "description": "Resource tag",
       "properties": {
@@ -423,14 +483,17 @@
       "permissions": [
         "rds_postgresql:DescribeDBInstanceDetail",
         "rds_postgresql:CreateDBInstance",
-        "rds_postgresql:DescribeSlots"
+        "rds_postgresql:DescribeSlots",
+        "rds_postgresql:DescribeDBInstanceParameters",
+        "rds_postgresql:ModifyDBInstanceParameters"
       ]
     },
     "delete": {
       "permissions": [
         "rds_postgresql:DescribeDBInstanceDetail",
         "rds_postgresql:DeleteDBInstance",
-        "rds_postgresql:DescribeSlots"
+        "rds_postgresql:DescribeSlots",
+        "rds_postgresql:DescribeDBInstanceParameters"
       ]
     },
     "list": {
@@ -441,7 +504,8 @@
     "read": {
       "permissions": [
         "rds_postgresql:DescribeDBInstanceDetail",
-        "rds_postgresql:DescribeSlots"
+        "rds_postgresql:DescribeSlots",
+        "rds_postgresql:DescribeDBInstanceParameters"
       ]
     },
     "update": {
@@ -456,7 +520,9 @@
         "rds_postgresql:ModifyDBInstanceMaintenanceWindow",
         "rds_postgresql:DescribeSlots",
         "rds_postgresql:DeleteSlot",
-        "rds_postgresql:RestoreToExistedInstance"
+        "rds_postgresql:RestoreToExistedInstance",
+        "rds_postgresql:DescribeDBInstanceParameters",
+        "rds_postgresql:ModifyDBInstanceParameters"
       ]
     }
   },
@@ -549,6 +615,18 @@
       "description": "Primary node specification",
       "type": "string"
     },
+    "Parameters": {
+      "description": "Configuration Parameter (Kernel Parameter)",
+      "elementIdentifier": [
+        "/Name"
+      ],
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Parameter"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
     "ProjectName": {
       "description": "Project. Default value: default project",
       "semantic": "projectName",
@@ -567,6 +645,18 @@
       "$ref": "#/definitions/RestoreToExistedInstance",
       "description": "Restore backup data to the current instance",
       "type": "object"
+    },
+    "RunningParameters": {
+      "description": "Current Instance Parameter Configuration (Kernel Parameter)",
+      "elementIdentifier": [
+        "/Name"
+      ],
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/RunningParameter"
+      },
+      "type": "array",
+      "uniqueItems": true
     },
     "StorageDataUse": {
       "description": "Data file space used by the primary node. Unit: Byte",
@@ -652,6 +742,7 @@
     "/properties/NodeInfo/*/Memory",
     "/properties/NodeInfo/*/CreateTime",
     "/properties/NodeInfo/*/UpdateTime",
+    "/properties/RunningParameters",
     "/properties/ChargeDetail/ChargeStatus",
     "/properties/ChargeDetail/ChargeStartTime",
     "/properties/ChargeDetail/ChargeEndTime",
@@ -683,6 +774,7 @@
   },
   "typeName": "Volcengine::RDSPostgreSQL::Instance",
   "writeOnlyProperties": [
+    "/properties/Parameters",
     "/properties/AllowListIds",
     "/properties/RestoreToExistedInstance"
   ]

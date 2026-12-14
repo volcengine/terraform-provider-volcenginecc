@@ -37,9 +37,11 @@ Data Source schema for Volcengine::RDSPostgreSQL::Instance
 - `node_info` (Attributes List) Instance specification configuration (see [below for nested schema](#nestedatt--node_info))
 - `node_number` (Number) Number of nodes
 - `node_spec` (String) Primary node specification
+- `parameters` (Attributes Set) Configuration Parameter (Kernel Parameter) (see [below for nested schema](#nestedatt--parameters))
 - `project_name` (String) Project. Default value: default project
 - `replication_slots` (Attributes Set) Replication slot list for the instance (see [below for nested schema](#nestedatt--replication_slots))
 - `restore_to_existed_instance` (Attributes) Restore backup data to the current instance (see [below for nested schema](#nestedatt--restore_to_existed_instance))
+- `running_parameters` (Attributes Set) Current Instance Parameter Configuration (Kernel Parameter) (see [below for nested schema](#nestedatt--running_parameters))
 - `storage_data_use` (Number) Data file space used by the primary node. Unit: Byte
 - `storage_log_use` (Number) Log file space used by the primary node. Unit: Byte
 - `storage_space` (Number) Instance storage space. Value range: [20, 3000], unit: GB, increment: 10GB. Default value is 100
@@ -158,6 +160,15 @@ Read-Only:
 - `zone_id` (String) Availability zone of the node
 
 
+<a id="nestedatt--parameters"></a>
+### Nested Schema for `parameters`
+
+Read-Only:
+
+- `name` (String) Parameter Name
+- `value` (String) Parameter Value (current instance value)
+
+
 <a id="nestedatt--replication_slots"></a>
 ### Nested Schema for `replication_slots`
 
@@ -191,6 +202,21 @@ Read-Only:
 - `db_name` (String) Source database name
 - `new_db_name` (String) Name of the new database after restoration
 
+
+
+<a id="nestedatt--running_parameters"></a>
+### Nested Schema for `running_parameters`
+
+Read-Only:
+
+- `checking_code` (String) Parameter Value Range
+- `default_value` (String) Default Parameter Value (as provided in the default template for this instance)
+- `description` (String) Parameter Description (English)
+- `description_zh` (String) Parameter Description (Chinese)
+- `force_restart` (Boolean) Takes effect after restart: `true` or `false`
+- `name` (String) Parameter Name
+- `type` (String) Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`
+- `value` (String) Parameter Value (current instance value)
 
 
 <a id="nestedatt--tags"></a>

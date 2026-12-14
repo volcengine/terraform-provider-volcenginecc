@@ -119,7 +119,7 @@ func iPAMResource(ctx context.Context) (resource.Resource, error) {
 		//
 		//	{
 		//	  "description": "IPAM Name",
-		//	  "maxLength": 255,
+		//	  "maxLength": 128,
 		//	  "minLength": 1,
 		//	  "type": "string"
 		//	}
@@ -128,7 +128,7 @@ func iPAMResource(ctx context.Context) (resource.Resource, error) {
 			Optional:    true,
 			Computed:    true,
 			Validators: []validator.String{ /*START VALIDATORS*/
-				stringvalidator.LengthBetween(1, 255),
+				stringvalidator.LengthBetween(1, 128),
 			}, /*END VALIDATORS*/
 			PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 				stringplanmodifier.UseStateForUnknown(),

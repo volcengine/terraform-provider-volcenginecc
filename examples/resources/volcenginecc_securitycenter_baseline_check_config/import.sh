@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_securitycenter_baseline_check_config.example "config_id"

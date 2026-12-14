@@ -770,6 +770,54 @@ func instanceDataSource(ctx context.Context) (datasource.DataSource, error) {
 			Description: "Primary node specification",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
+		// Property: Parameters
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Configuration Parameter (Kernel Parameter)",
+		//	  "elementIdentifier": [
+		//	    "/Name"
+		//	  ],
+		//	  "insertionOrder": false,
+		//	  "items": {
+		//	    "description": "Instance Parameter Information",
+		//	    "properties": {
+		//	      "Name": {
+		//	        "description": "Parameter Name",
+		//	        "type": "string"
+		//	      },
+		//	      "Value": {
+		//	        "description": "Parameter Value (current instance value)",
+		//	        "type": "string"
+		//	      }
+		//	    },
+		//	    "required": [
+		//	      "Name",
+		//	      "Value"
+		//	    ],
+		//	    "type": "object"
+		//	  },
+		//	  "type": "array",
+		//	  "uniqueItems": true
+		//	}
+		"parameters": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
+				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+					// Property: Name
+					"name": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Parameter Name",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: Value
+					"value": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Parameter Value (current instance value)",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+				}, /*END SCHEMA*/
+			}, /*END NESTED OBJECT*/
+			Description: "Configuration Parameter (Kernel Parameter)",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
 		// Property: ProjectName
 		// Cloud Control resource type schema:
 		//
@@ -961,6 +1009,108 @@ func instanceDataSource(ctx context.Context) (datasource.DataSource, error) {
 				}, /*END ATTRIBUTE*/
 			}, /*END SCHEMA*/
 			Description: "Restore backup data to the current instance",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
+		// Property: RunningParameters
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Current Instance Parameter Configuration (Kernel Parameter)",
+		//	  "elementIdentifier": [
+		//	    "/Name"
+		//	  ],
+		//	  "insertionOrder": false,
+		//	  "items": {
+		//	    "description": "Instance Parameter Information",
+		//	    "properties": {
+		//	      "CheckingCode": {
+		//	        "description": "Parameter Value Range",
+		//	        "type": "string"
+		//	      },
+		//	      "DefaultValue": {
+		//	        "description": "Default Parameter Value (as provided in the default template for this instance)",
+		//	        "type": "string"
+		//	      },
+		//	      "Description": {
+		//	        "description": "Parameter Description (English)",
+		//	        "type": "string"
+		//	      },
+		//	      "DescriptionZH": {
+		//	        "description": "Parameter Description (Chinese)",
+		//	        "type": "string"
+		//	      },
+		//	      "ForceRestart": {
+		//	        "description": "Takes effect after restart: `true` or `false`",
+		//	        "type": "boolean"
+		//	      },
+		//	      "Name": {
+		//	        "description": "Parameter Name",
+		//	        "type": "string"
+		//	      },
+		//	      "Type": {
+		//	        "description": "Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`",
+		//	        "type": "string"
+		//	      },
+		//	      "Value": {
+		//	        "description": "Parameter Value (current instance value)",
+		//	        "type": "string"
+		//	      }
+		//	    },
+		//	    "required": [
+		//	      "Name",
+		//	      "Value"
+		//	    ],
+		//	    "type": "object"
+		//	  },
+		//	  "type": "array",
+		//	  "uniqueItems": true
+		//	}
+		"running_parameters": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
+				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+					// Property: CheckingCode
+					"checking_code": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Parameter Value Range",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: DefaultValue
+					"default_value": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Default Parameter Value (as provided in the default template for this instance)",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: Description
+					"description": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Parameter Description (English)",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: DescriptionZH
+					"description_zh": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Parameter Description (Chinese)",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: ForceRestart
+					"force_restart": schema.BoolAttribute{ /*START ATTRIBUTE*/
+						Description: "Takes effect after restart: `true` or `false`",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: Name
+					"name": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Parameter Name",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: Type
+					"type": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: Value
+					"value": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Parameter Value (current instance value)",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+				}, /*END SCHEMA*/
+			}, /*END NESTED OBJECT*/
+			Description: "Current Instance Parameter Configuration (Kernel Parameter)",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: StorageDataUse
@@ -1179,6 +1329,7 @@ func instanceDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"charge_start_time":                "ChargeStartTime",
 		"charge_status":                    "ChargeStatus",
 		"charge_type":                      "ChargeType",
+		"checking_code":                    "CheckingCode",
 		"create_time":                      "CreateTime",
 		"cross_region_domain":              "CrossRegionDomain",
 		"data_sync_mode":                   "DataSyncMode",
@@ -1189,7 +1340,9 @@ func instanceDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"day_of_week_maintenance_time":     "DayOfWeekMaintenanceTime",
 		"db_engine_version":                "DBEngineVersion",
 		"db_name":                          "DBName",
+		"default_value":                    "DefaultValue",
 		"description":                      "Description",
+		"description_zh":                   "DescriptionZH",
 		"dns_visibility":                   "DNSVisibility",
 		"domain":                           "Domain",
 		"domain_visibility_setting":        "DomainVisibilitySetting",
@@ -1200,6 +1353,7 @@ func instanceDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"endpoint_name":                    "EndpointName",
 		"endpoint_type":                    "EndpointType",
 		"endpoints":                        "Endpoints",
+		"force_restart":                    "ForceRestart",
 		"instance_id":                      "InstanceId",
 		"instance_name":                    "InstanceName",
 		"instance_status":                  "InstanceStatus",
@@ -1210,6 +1364,7 @@ func instanceDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"maintenance_window":               "MaintenanceWindow",
 		"maintenance_window_start_time":    "MaintenanceWindowStartTime",
 		"memory":                           "Memory",
+		"name":                             "Name",
 		"network_type":                     "NetworkType",
 		"new_db_name":                      "NewDBName",
 		"node_id":                          "NodeId",
@@ -1220,6 +1375,7 @@ func instanceDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"node_type":                        "NodeType",
 		"overdue_reclaim_time":             "OverdueReclaimTime",
 		"overdue_time":                     "OverdueTime",
+		"parameters":                       "Parameters",
 		"period":                           "Period",
 		"period_unit":                      "PeriodUnit",
 		"plugin":                           "Plugin",
@@ -1233,6 +1389,7 @@ func instanceDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"region_id":                        "RegionId",
 		"replication_slots":                "ReplicationSlots",
 		"restore_to_existed_instance":      "RestoreToExistedInstance",
+		"running_parameters":               "RunningParameters",
 		"slot_name":                        "SlotName",
 		"slot_status":                      "SlotStatus",
 		"slot_type":                        "SlotType",
@@ -1251,6 +1408,7 @@ func instanceDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"temp_modify_end_time":             "TempModifyEndTime",
 		"temp_modify_start_time":           "TempModifyStartTime",
 		"temporary":                        "Temporary",
+		"type":                             "Type",
 		"update_time":                      "UpdateTime",
 		"value":                            "Value",
 		"vcpu":                             "VCPU",
