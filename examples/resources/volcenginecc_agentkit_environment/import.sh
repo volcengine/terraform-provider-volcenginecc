@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_agentkit_environment.example "environment_id"

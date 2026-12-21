@@ -1,0 +1,1180 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/AuthorizerConfiguration/KeyAuth/ApiKeyName",
+    "/properties/AuthorizerConfiguration/KeyAuth/ApiKeyLocation",
+    "/properties/AuthorizerConfiguration/CustomJwtAuthorizer/DiscoveryUrl",
+    "/properties/AuthorizerConfiguration/CustomJwtAuthorizer/AllowedClients",
+    "/properties/GatewayInstanceId",
+    "/properties/GatewayMode",
+    "/properties/Name",
+    "/properties/ProjectName",
+    "/properties/RoleName",
+    "/properties/NetworkConfiguration"
+  ],
+  "definitions": {
+    "AuthorizerConfiguration": {
+      "description": "Inbound request authentication configuration",
+      "properties": {
+        "CustomJwtAuthorizer": {
+          "$ref": "#/definitions/AuthorizerConfigurationCustomJwtAuthorizer",
+          "description": "OAuth JWT inbound authentication configuration.",
+          "type": "object"
+        },
+        "KeyAuth": {
+          "$ref": "#/definitions/AuthorizerConfigurationKeyAuth",
+          "description": "API Key inbound authentication configuration.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "AuthorizerConfigurationCustomJwtAuthorizer": {
+      "description": "OAuth JWT inbound authentication configuration.",
+      "properties": {
+        "AllowedClients": {
+          "description": "List of allowed clients for inbound authentication using OAuth JWT. Leave empty to allow all clients.",
+          "insertionOrder": true,
+          "items": {
+            "description": "Client identifier allowed to access.",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "DiscoveryUrl": {
+          "description": "Token signature key URL for inbound authentication using OAuth JWT",
+          "type": "string"
+        }
+      },
+      "required": [
+        "DiscoveryUrl"
+      ],
+      "type": "object"
+    },
+    "AuthorizerConfigurationKeyAuth": {
+      "description": "API Key inbound authentication configuration",
+      "properties": {
+        "ApiKeyLocation": {
+          "description": "Location of API Key in inbound requests; currently only supports Header",
+          "type": "string"
+        },
+        "ApiKeyName": {
+          "description": "API Key name. Cannot be empty when provided; must be 4–64 characters long and consist of letters, numbers, hyphens (-), and underscores (_).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ItemEnvs": {
+      "description": "Runtime environment variables",
+      "properties": {
+        "Key": {
+          "description": "Runtime environment variable key",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Runtime environment variable value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key"
+      ],
+      "type": "object"
+    },
+    "ItemNetworkConfigurationsEntry": {
+      "description": "Actual network access address and VPC configuration for the runtime.",
+      "properties": {
+        "Endpoint": {
+          "description": "Runtime access domain name",
+          "type": "string"
+        },
+        "NetworkType": {
+          "description": "Runtime access domain type. public: public network access; private: private network access",
+          "type": "string"
+        },
+        "VpcConfiguration": {
+          "$ref": "#/definitions/ItemNetworkConfigurationsVpcConfiguration",
+          "description": "VPC private network configuration.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "ItemNetworkConfigurationsVpcConfiguration": {
+      "description": "VPC private network configuration.",
+      "properties": {
+        "EnableSharedInternetAccess": {
+          "description": "Use platform-provided public network egress. true: use platform public egress; false: use the public NAT gateway egress configured in the private network",
+          "type": "boolean"
+        },
+        "SecurityGroupIds": {
+          "description": "Security group ID list",
+          "insertionOrder": true,
+          "items": {
+            "description": "Security group ID",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "SubnetIds": {
+          "description": "Subnet ID list",
+          "insertionOrder": true,
+          "items": {
+            "description": "Subnet ID.",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "VpcId": {
+          "description": "VPC ID",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ItemTags": {
+      "description": "Runtime resource tags.",
+      "properties": {
+        "Key": {
+          "description": "Tag key added to the resource.",
+          "type": "string"
+        },
+        "Type": {
+          "description": "Tag type added to the resource",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Tag value added to the resource.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key"
+      ],
+      "type": "object"
+    },
+    "NetworkConfiguration": {
+      "description": "Network mode and VPC configuration set at creation",
+      "properties": {
+        "EnablePrivateNetwork": {
+          "description": "Enable private network access for the runtime. true: enabled; false: disabled (default at creation).",
+          "type": "boolean"
+        },
+        "EnablePublicNetwork": {
+          "description": "Enable public network access for the runtime. true: enabled (default at creation); false: disabled.",
+          "type": "boolean"
+        },
+        "VpcConfiguration": {
+          "$ref": "#/definitions/NetworkConfigurationVpcConfiguration",
+          "description": "Private network configuration. Specify VPC and subnet when enabling private network access",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "NetworkConfigurationVpcConfiguration": {
+      "description": "Private network configuration, including VPC, subnet, and public egress settings",
+      "properties": {
+        "EnableSharedInternetAccess": {
+          "description": "Whether to use the platform-provided public network egress. true: use platform public egress (default at creation); false: use public NAT gateway egress configured in the private network. Only effective when private network access is enabled",
+          "type": "boolean"
+        },
+        "SubnetIds": {
+          "description": "Subnet ID list. Only one subnet ID can be specified per availability zone.",
+          "insertionOrder": true,
+          "items": {
+            "description": "Subnet ID.",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "VpcId": {
+          "description": "Private network ID.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "VpcId"
+      ],
+      "type": "object"
+    },
+    "RequestModifierConfig": {
+      "description": "Runtime request modification configuration",
+      "properties": {
+        "FunctionId": {
+          "description": "Function identifier responsible for modifying runtime requests.",
+          "type": "string"
+        },
+        "Path": {
+          "description": "Custom path for accessing the HTTP server. Used to specify the request path affected by the request modifier.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RuntimeInstances": {
+      "description": "Instance list and statistics returned by ListRuntimeInstances",
+      "properties": {
+        "AccumulateCpu": {
+          "description": "Cumulative CPU usage",
+          "type": "integer"
+        },
+        "AccumulateInstance": {
+          "description": "Total number of instances.",
+          "type": "integer"
+        },
+        "AccumulateMemory": {
+          "description": "Total memory usage.",
+          "type": "integer"
+        },
+        "AccumulatePublicNetwork": {
+          "description": "Total public network traffic.",
+          "type": "integer"
+        },
+        "InstanceItems": {
+          "description": "Runtime instance details list",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/RuntimeInstancesInstanceItemsItem",
+            "description": "Runtime instance details, including WebShell access address supplemented via GetRuntimeWebshellEndpoint."
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "RunningInstance": {
+          "description": "Number of running instances",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "RuntimeInstancesInstanceItemsItem": {
+      "description": "Runtime instance details, including WebShell access address supplemented via GetRuntimeWebshellEndpoint",
+      "properties": {
+        "AliasName": {
+          "description": "Instance alias.",
+          "type": "string"
+        },
+        "CreateTime": {
+          "description": "Instance creation time",
+          "type": "string"
+        },
+        "Endpoint": {
+          "description": "WebShell access address for this instance returned by GetRuntimeWebshellEndpoint; not returned if not found",
+          "type": "string"
+        },
+        "InstanceName": {
+          "description": "Instance name.",
+          "type": "string"
+        },
+        "InstanceStatus": {
+          "description": "Instance status. Valid values: Starting, Ready, Failed, Terminating, Unknown.",
+          "type": "string"
+        },
+        "RevisionNumber": {
+          "description": "Instance version number.",
+          "type": "integer"
+        },
+        "RuntimeId": {
+          "description": "Runtime ID to which the instance belongs",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RuntimeRelease": {
+      "properties": {
+        "AbortRuntimeRelease": {
+          "description": "Cancel release when true, executed after initiating release and adjusting traffic.",
+          "type": "boolean"
+        },
+        "ReleaseRuntime": {
+          "$ref": "#/definitions/RuntimeReleaseStart",
+          "description": "Initiate release and its parameters"
+        },
+        "UpdateRuntimeRelease": {
+          "$ref": "#/definitions/RuntimeReleaseTraffic",
+          "description": "Adjust target traffic for the current release."
+        }
+      },
+      "type": "object"
+    },
+    "RuntimeReleaseRecord": {
+      "properties": {
+        "CreationTime": {
+          "description": "Release record creation time.",
+          "type": "string"
+        },
+        "Description": {
+          "description": "Description of this release",
+          "type": "string"
+        },
+        "Id": {
+          "description": "Publish record ID.",
+          "type": "string"
+        },
+        "LastUpdateTime": {
+          "description": "Last update time of the release record",
+          "type": "string"
+        },
+        "NewVersionNumber": {
+          "description": "Target version number for this release",
+          "type": "integer"
+        },
+        "OldVersionNumber": {
+          "description": "Historical version number before this release",
+          "type": "integer"
+        },
+        "RuntimeId": {
+          "description": "Runtime ID associated with the release record.",
+          "type": "string"
+        },
+        "Status": {
+          "description": "Release record status",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RuntimeReleaseRecords": {
+      "properties": {
+        "Items": {
+          "description": "Release record list for the current page",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/RuntimeReleaseRecord"
+          },
+          "type": "array"
+        },
+        "Total": {
+          "description": "Total number of release records matching the query conditions.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "RuntimeReleaseStart": {
+      "properties": {
+        "Description": {
+          "description": "Description for this release, used only by ReleaseRuntime. Does not modify the runtime Description.",
+          "type": "string"
+        },
+        "Enabled": {
+          "description": "Publish when true",
+          "type": "boolean"
+        },
+        "RollingStep": {
+          "description": "Rolling release step size, used only by ReleaseRuntime",
+          "type": "integer"
+        },
+        "TargetTrafficWeight": {
+          "description": "Initial target traffic weight when initiating release",
+          "type": "integer"
+        },
+        "VersionNumber": {
+          "description": "Target runtime version number, used only by ReleaseRuntime. Whether this is required is determined by the server.",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "Enabled"
+      ],
+      "type": "object"
+    },
+    "RuntimeReleaseStatus": {
+      "properties": {
+        "CurrentTrafficWeight": {
+          "description": "Percentage of traffic for the currently releasing version; returned only when the release status is inprogress or failed.",
+          "type": "integer"
+        },
+        "ErrorCode": {
+          "description": "Error code for failed deployment.",
+          "type": "string"
+        },
+        "FailedInstanceLogs": {
+          "description": "Log download link for failed deployment instance.",
+          "type": "string"
+        },
+        "NewVersionNumber": {
+          "description": "Target version number for this release",
+          "type": "integer"
+        },
+        "OldVersionNumber": {
+          "description": "Historical version number before this release; not returned when release status is pending",
+          "type": "integer"
+        },
+        "ReleaseRecordId": {
+          "description": "Current release record ID",
+          "type": "string"
+        },
+        "RuntimeId": {
+          "description": "Runtime ID associated with the release",
+          "type": "string"
+        },
+        "StableVersionNumber": {
+          "description": "Current stable online version number; -1 if pending before initial release",
+          "type": "integer"
+        },
+        "StartTime": {
+          "description": "Current publish start time; not returned when publish status is pending.",
+          "type": "string"
+        },
+        "Status": {
+          "description": "Current release status: pending (never released), inprogress (releasing), done (release successful), failed (release failed)",
+          "type": "string"
+        },
+        "StatusMessage": {
+          "description": "Details of the current release status",
+          "type": "string"
+        },
+        "TargetTrafficWeight": {
+          "description": "Target traffic percentage for this release, range 1 to 100",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "RuntimeReleaseTraffic": {
+      "properties": {
+        "TargetTrafficWeight": {
+          "description": "Target traffic weight; required for UpdateRuntimeRelease, range 1–100.",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "TargetTrafficWeight"
+      ],
+      "type": "object"
+    },
+    "RuntimeVersion": {
+      "description": "Runtime version information returned by GetRuntimeVersion",
+      "properties": {
+        "ApmplusEnable": {
+          "description": "Whether to enable APMPlus and log service for runtime monitoring and log writing. true: enabled; false: disabled.",
+          "type": "boolean"
+        },
+        "ArtifactType": {
+          "description": "Image type. image: custom image; public_image: public image",
+          "type": "string"
+        },
+        "ArtifactUrl": {
+          "description": "Runtime image URL.",
+          "type": "string"
+        },
+        "AuthorizerConfiguration": {
+          "$ref": "#/definitions/RuntimeVersionAuthorizerConfiguration",
+          "description": "Inbound authentication information; supports API Key and OAuth JWT authentication configuration",
+          "type": "object"
+        },
+        "Command": {
+          "description": "Runtime startup command.",
+          "type": "string"
+        },
+        "CpuMilli": {
+          "description": "Maximum CPU per instance, measured in milli CPU",
+          "type": "integer"
+        },
+        "CreatedAt": {
+          "description": "Version creation time",
+          "type": "string"
+        },
+        "Description": {
+          "description": "Runtime description.",
+          "type": "string"
+        },
+        "Endpoint": {
+          "description": "Runtime access domain name",
+          "type": "string"
+        },
+        "Envs": {
+          "description": "Runtime environment variable list",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/RuntimeVersionEnvsItem",
+            "description": "An environment variable for the runtime version.",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "LatencySec": {
+          "description": "Runtime request execution timeout in seconds. Supported only by VEFAAS.",
+          "type": "integer"
+        },
+        "LinkedResources": {
+          "description": "List of component resources associated with the runtime",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/RuntimeVersionLinkedResourcesItem",
+            "description": "Component resources associated with the runtime version.",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "LlmshieldAppId": {
+          "description": "Associated large model guardrail asset ID",
+          "type": "string"
+        },
+        "LlmshieldStatus": {
+          "description": "Large model security guardrail status. 1: enabled; 0: not enabled.",
+          "type": "integer"
+        },
+        "MaxConcurrency": {
+          "description": "Maximum concurrent requests for the instance.",
+          "type": "integer"
+        },
+        "MemoryMb": {
+          "description": "Maximum memory per instance, in MB",
+          "type": "integer"
+        },
+        "ModelAgentName": {
+          "description": "Inference model endpoint.",
+          "type": "string"
+        },
+        "Name": {
+          "description": "Runtime name",
+          "type": "string"
+        },
+        "ProjectName": {
+          "description": "Project name associated with the runtime",
+          "type": "string"
+        },
+        "RoleName": {
+          "description": "IAM role name bound to the runtime.",
+          "type": "string"
+        },
+        "RuntimeId": {
+          "description": "Runtime ID",
+          "type": "string"
+        },
+        "Status": {
+          "description": "Runtime status. Creating: creating; Error: error; Releasing: releasing; Ready: running; Deleting: deleting; Deleted: deleted; Updating: updating; UnReleased: not released.",
+          "type": "string"
+        },
+        "Tags": {
+          "description": "Runtime tag list",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/RuntimeVersionTagsItem",
+            "description": "A resource tag for the runtime version.",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "TosMountConfig": {
+          "$ref": "#/definitions/RuntimeVersionTosMountConfig",
+          "description": "TOS mount configuration",
+          "type": "object"
+        },
+        "UpdatedAt": {
+          "description": "Version update time",
+          "type": "string"
+        },
+        "VersionNumber": {
+          "description": "Runtime version number.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "RuntimeVersionAuthorizerConfiguration": {
+      "description": "Inbound authentication configuration for the runtime version, supports API Key and OAuth JWT",
+      "properties": {
+        "CustomJwtAuthorizer": {
+          "$ref": "#/definitions/RuntimeVersionAuthorizerConfigurationCustomJwtAuthorizer",
+          "description": "OAuth JWT inbound authentication configuration.",
+          "type": "object"
+        },
+        "KeyAuth": {
+          "$ref": "#/definitions/RuntimeVersionAuthorizerConfigurationKeyAuth",
+          "description": "API Key inbound authentication configuration",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "RuntimeVersionAuthorizerConfigurationCustomJwtAuthorizer": {
+      "description": "OAuth JWT inbound authentication configuration for the runtime version",
+      "properties": {
+        "AllowedClients": {
+          "description": "List of allowed clients; an empty list allows access from all clients",
+          "insertionOrder": true,
+          "items": {
+            "description": "Allowed client identifier",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "DiscoveryUrl": {
+          "description": "Token signature key URL, used to obtain OpenID Connect configuration or authorization server metadata and verify incoming tokens. Currently, only signature key URLs from the Volcengine Identity service are supported.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RuntimeVersionAuthorizerConfigurationKeyAuth": {
+      "description": "Inbound authentication configuration for API Key of the runtime version",
+      "properties": {
+        "ApiKey": {
+          "description": "API Key value",
+          "type": "string"
+        },
+        "ApiKeyLocation": {
+          "description": "Location of API Key in inbound requests; currently only supports Header",
+          "type": "string"
+        },
+        "ApiKeyName": {
+          "description": "Name of the API Key",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RuntimeVersionEnvsItem": {
+      "description": "An environment variable for the runtime version.",
+      "properties": {
+        "Key": {
+          "description": "Environment variable key",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Environment variable value",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RuntimeVersionLinkedResourcesItem": {
+      "description": "Component resources associated with the runtime version.",
+      "properties": {
+        "Id": {
+          "description": "Associated component resource ID",
+          "type": "string"
+        },
+        "Name": {
+          "description": "Name of the associated component resource",
+          "type": "string"
+        },
+        "Type": {
+          "description": "Associated component resource type. Knowledge: knowledge base; Memory: memory base; MCPToolset: MCP toolset; BuiltInTool: tool; SessionStore: session resource.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RuntimeVersionTagsItem": {
+      "description": "A resource tag for the runtime version.",
+      "properties": {
+        "Key": {
+          "description": "Tag key",
+          "type": "string"
+        },
+        "Type": {
+          "description": "Tag type. system: system tag; custom: user tag.",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Tag value",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RuntimeVersionTosMountConfig": {
+      "description": "Runtime version TOS mount configuration",
+      "properties": {
+        "Credentials": {
+          "$ref": "#/definitions/RuntimeVersionTosMountConfigCredentials",
+          "description": "Access credentials used for mounting TOS.",
+          "type": "object"
+        },
+        "EnableTos": {
+          "description": "Enable TOS mount. true: enabled; false: disabled. When enabled, data generated in the corresponding directory of the runtime instance is stored in TOS.",
+          "type": "boolean"
+        },
+        "MountPoints": {
+          "description": "TOS mount point list.",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/RuntimeVersionTosMountConfigMountPointsItem",
+            "description": "A TOS mount point for the runtime version"
+          },
+          "type": "array",
+          "uniqueItems": false
+        }
+      },
+      "type": "object"
+    },
+    "RuntimeVersionTosMountConfigCredentials": {
+      "description": "Access credentials used for TOS mount in the runtime version.",
+      "properties": {
+        "AccessKeyId": {
+          "description": "Access Key ID for the Volcengine platform.",
+          "type": "string"
+        },
+        "SecretAccessKey": {
+          "description": "Secret Access Key for the Volcengine platform.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RuntimeVersionTosMountConfigMountPointsItem": {
+      "description": "A TOS mount point for the runtime version",
+      "properties": {
+        "BucketName": {
+          "description": "TOS bucket name",
+          "type": "string"
+        },
+        "BucketPath": {
+          "description": "TOS bucket path.",
+          "type": "string"
+        },
+        "Endpoint": {
+          "description": "TOS bucket subdirectory",
+          "type": "string"
+        },
+        "LocalMountPath": {
+          "description": "Local directory of the runtime instance to be mounted",
+          "type": "string"
+        },
+        "ReadOnly": {
+          "description": "Access permission for the mount directory. true: read-only; false: read-write.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "TosMountConfig": {
+      "description": "TOS mount configuration",
+      "properties": {
+        "Credentials": {
+          "$ref": "#/definitions/TosMountConfigCredentials",
+          "description": "Access credentials used for mounting TOS.",
+          "type": "object"
+        },
+        "EnableTos": {
+          "description": "Enable TOS mount. true: enabled; false: disabled (default at creation). When enabled, data generated in the corresponding directory of the runtime instance is stored in TOS",
+          "type": "boolean"
+        },
+        "MountPoints": {
+          "description": "TOS mount point list.",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/TosMountConfigItemMountPoints",
+            "description": "TOS mount point.",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        }
+      },
+      "type": "object"
+    },
+    "TosMountConfigCredentials": {
+      "description": "Access credentials used for mounting TOS.",
+      "properties": {
+        "AccessKeyId": {
+          "description": "Access key identifier",
+          "type": "string"
+        },
+        "SecretAccessKey": {
+          "description": "Access key used for request signature.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TosMountConfigItemMountPoints": {
+      "description": "TOS mount point",
+      "properties": {
+        "BucketName": {
+          "description": "TOS bucket name",
+          "type": "string"
+        },
+        "BucketPath": {
+          "description": "TOS bucket path.",
+          "type": "string"
+        },
+        "Endpoint": {
+          "description": "TOS bucket subdirectory",
+          "type": "string"
+        },
+        "LocalMountPath": {
+          "description": "Local directory of the runtime instance to be mounted",
+          "type": "string"
+        },
+        "ReadOnly": {
+          "description": "Mount directory access permission. true: read-only; false: read-write (default when created).",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "description": "AgentKit runtime for running agent containers and providing access endpoints.",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/RuntimeId",
+      "/properties/Name",
+      "/properties/Description",
+      "/properties/Status",
+      "/properties/ProjectName",
+      "/properties/Tags"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "agentkit:CreateRuntime",
+        "agentkit:EnableRuntimePreview",
+        "agentkit:GetRuntime",
+        "agentkit:GetRuntimeVersion",
+        "agentkit:ListRuntimeInstances",
+        "agentkit:GetRuntimeWebshellEndpoint",
+        "agentkit:GetRuntimeReleaseStatus",
+        "agentkit:ListRuntimeReleaseRecords",
+        "agentkit:DeleteRuntime"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "agentkit:DeleteRuntime",
+        "agentkit:GetRuntime"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "agentkit:ListRuntimes"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "agentkit:GetRuntime",
+        "agentkit:GetRuntimeVersion",
+        "agentkit:ListRuntimeVersions",
+        "agentkit:ListRuntimeInstances",
+        "agentkit:GetRuntimeWebshellEndpoint",
+        "agentkit:GetRuntimeReleaseStatus",
+        "agentkit:ListRuntimeReleaseRecords"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "agentkit:UpdateRuntime",
+        "agentkit:EnableRuntimePreview",
+        "agentkit:GetRuntime",
+        "agentkit:GetRuntimeVersion",
+        "agentkit:ListRuntimeInstances",
+        "agentkit:GetRuntimeWebshellEndpoint",
+        "agentkit:GetRuntimeReleaseStatus",
+        "agentkit:ListRuntimeReleaseRecords",
+        "agentkit:ReleaseRuntime",
+        "agentkit:UpdateRuntimeRelease",
+        "agentkit:AbortRuntimeRelease"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/RuntimeId"
+  ],
+  "properties": {
+    "AgentSpaceId": {
+      "description": "Associated A2A agent space ID.",
+      "type": "string"
+    },
+    "ApiKey": {
+      "description": "API Key value",
+      "type": "string"
+    },
+    "ApmplusEnable": {
+      "description": "Enable APMPlus and log service for runtime monitoring and log writing. true: enabled (default on creation); false: disabled",
+      "type": "boolean"
+    },
+    "ArtifactType": {
+      "description": "Image type. image: custom image; public_image: public image.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "ArtifactUrl": {
+      "description": "Image address in the format host/namespace/repo:tag",
+      "minLength": 1,
+      "type": "string"
+    },
+    "AuthorizerConfiguration": {
+      "$ref": "#/definitions/AuthorizerConfiguration",
+      "description": "Select either CustomJwtAuthorizer or KeyAuth as the authentication method when creating",
+      "type": "object"
+    },
+    "Command": {
+      "description": "Runtime startup command.",
+      "type": "string"
+    },
+    "CpuMilli": {
+      "description": "Instance vCPU specification, measured in milli cpu.",
+      "type": "integer"
+    },
+    "CreatedAt": {
+      "description": "Runtime creation time",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "CurrentVersionNumber": {
+      "description": "Current effective version number",
+      "type": "integer"
+    },
+    "Description": {
+      "description": "Runtime description",
+      "semantic": "description",
+      "type": "string"
+    },
+    "EnablePreview": {
+      "description": "Set to true to enable one-way preview for the created runtime. If omitted, the current state is maintained.",
+      "type": "boolean"
+    },
+    "Endpoint": {
+      "description": "Agent access domain name.",
+      "type": "string"
+    },
+    "Envs": {
+      "description": "Custom runtime environment variables (used only for create and update operations; when updating, the entire array is replaced—if not provided, the original value is retained; passing an empty array [] clears custom variables; for reading, see EnvsRead)",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/ItemEnvs",
+        "description": "Runtime environment variables",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "EnvsRead": {
+      "description": "Complete list of currently effective runtime environment variables (read-only), including user-defined variables and system environment variables automatically injected by the platform",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/ItemEnvs",
+        "description": "Runtime environment variables",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "FailedLogFileUrl": {
+      "description": "Log file download address for runtime deployment failure.",
+      "type": "string"
+    },
+    "GatewayInstanceId": {
+      "description": "Dedicated gateway instance ID. Required when GatewayMode is set to Exclusive.",
+      "type": "string"
+    },
+    "GatewayMode": {
+      "description": "Gateway mode. Shared: shared gateway (default at creation); Exclusive: dedicated gateway.",
+      "type": "string"
+    },
+    "KnowledgeId": {
+      "description": "Associated knowledge base ID",
+      "type": "string"
+    },
+    "LatencySec": {
+      "description": "VEFAAS request execution timeout in seconds, 1 to 3600; 0 on creation uses the default value",
+      "type": "integer"
+    },
+    "LlmshieldAppId": {
+      "description": "Large model application firewall asset ID",
+      "type": "string"
+    },
+    "LlmshieldStatus": {
+      "description": "Updated status of the large model security fence. 1 for enabled, 0 for disabled.",
+      "type": "integer"
+    },
+    "MCPToolsetId": {
+      "description": "Associated MCP toolkit ID.",
+      "type": "string"
+    },
+    "MaxConcurrency": {
+      "description": "Maximum concurrent requests per instance",
+      "type": "integer"
+    },
+    "MaxInstance": {
+      "description": "Maximum number of instances, default is 10; exceeding the default limit requires a corresponding quota",
+      "type": "integer"
+    },
+    "MemoryId": {
+      "description": "Associated memory repository ID.",
+      "type": "string"
+    },
+    "MemoryMb": {
+      "description": "Instance memory specification. Unit: MiB.",
+      "type": "integer"
+    },
+    "MinInstance": {
+      "description": "Minimum number of instances",
+      "type": "integer"
+    },
+    "ModelAgentName": {
+      "description": "Inference model endpoint",
+      "type": "string"
+    },
+    "Name": {
+      "description": "Runtime name.",
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "NetworkConfiguration": {
+      "$ref": "#/definitions/NetworkConfiguration",
+      "description": "Network configuration at creation. VPC and subnet must be specified when enabling private network; actual network endpoints are returned by NetworkConfigurations",
+      "type": "object"
+    },
+    "NetworkConfigurations": {
+      "description": "Runtime access information, including public network and VPC",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/ItemNetworkConfigurationsEntry",
+        "description": "Actual network access address and VPC configuration for the runtime.",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "ProjectName": {
+      "description": "Project name.",
+      "semantic": "projectName",
+      "type": "string"
+    },
+    "ReleaseEnable": {
+      "description": "Update operation control option to specify whether to publish immediately after updating.",
+      "type": "boolean"
+    },
+    "RequestModifierConfig": {
+      "$ref": "#/definitions/RequestModifierConfig",
+      "description": "Runtime request modification configuration",
+      "type": "object"
+    },
+    "RoleName": {
+      "description": "IAM role name bound to the runtime",
+      "minLength": 1,
+      "type": "string"
+    },
+    "RuntimeId": {
+      "description": "Runtime ID",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "RuntimeInstances": {
+      "$ref": "#/definitions/RuntimeInstances",
+      "description": "Instance list and statistics queried after Runtime creation is complete",
+      "type": "object"
+    },
+    "RuntimeRelease": {
+      "$ref": "#/definitions/RuntimeRelease",
+      "description": "Update only. You can specify release initiation, traffic adjustment, and release cancellation at the same time, executed in this order. In the same Update, you cannot initiate a release with both ReleaseEnable=true and ReleaseRuntime.Enabled=true"
+    },
+    "RuntimeReleaseRecords": {
+      "$ref": "#/definitions/RuntimeReleaseRecords",
+      "description": "Latest 20 release records, sorted by CreationTime in descending order; Items is the first page, Total is the total number of records"
+    },
+    "RuntimeReleaseStatus": {
+      "$ref": "#/definitions/RuntimeReleaseStatus",
+      "description": "Current release status, queried by GetRuntimeReleaseStatus; not returned if no available release status."
+    },
+    "RuntimeVersion": {
+      "$ref": "#/definitions/RuntimeVersion",
+      "description": "Current version information queried after Runtime creation is complete",
+      "type": "object"
+    },
+    "SessionStoreId": {
+      "description": "Associated session resource ID.",
+      "type": "string"
+    },
+    "Status": {
+      "description": "Runtime status. Creating: creating; Error: error; Releasing: releasing; Ready: running; Deleting: deleting; Deleted: deleted; Updating: updating; UnReleased: not released.",
+      "semantic": "status",
+      "type": "string"
+    },
+    "StatusMessage": {
+      "description": "Detailed information about the current status, as a supplement to the deployment status. For example, the reason for startup failure.",
+      "type": "string"
+    },
+    "Tags": {
+      "description": "Runtime resource tags.",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/ItemTags",
+        "description": "Runtime resource tags.",
+        "type": "object"
+      },
+      "semantic": "tags",
+      "type": "array",
+      "uniqueItems": false
+    },
+    "ToolId": {
+      "description": "Associated tool ID",
+      "type": "string"
+    },
+    "TosMountConfig": {
+      "$ref": "#/definitions/TosMountConfig",
+      "description": "TOS mount configuration",
+      "type": "object"
+    },
+    "UpdatedAt": {
+      "description": "Runtime update time",
+      "semantic": "updatedTime",
+      "type": "string"
+    },
+    "WebshellEndpoint": {
+      "description": "WebShell address queried after obtaining InstanceName from the instance list; not returned if no instance exists",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/Command",
+    "/properties/CreatedAt",
+    "/properties/CurrentVersionNumber",
+    "/properties/Endpoint",
+    "/properties/FailedLogFileUrl",
+    "/properties/NetworkConfigurations",
+    "/properties/Status",
+    "/properties/StatusMessage",
+    "/properties/UpdatedAt",
+    "/properties/RuntimeId",
+    "/properties/ApiKey",
+    "/properties/RuntimeVersion",
+    "/properties/RuntimeInstances",
+    "/properties/WebshellEndpoint",
+    "/properties/RuntimeReleaseStatus",
+    "/properties/RuntimeReleaseRecords",
+    "/properties/EnvsRead"
+  ],
+  "required": [
+    "ArtifactType",
+    "ArtifactUrl",
+    "AuthorizerConfiguration",
+    "Envs",
+    "Name",
+    "RoleName",
+    "Tags"
+  ],
+  "tagging": {
+    "tagOnCreate": true,
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "Volcengine::AgentKit::Runtime",
+  "writeOnlyProperties": [
+    "/properties/NetworkConfiguration",
+    "/properties/ReleaseEnable",
+    "/properties/EnablePreview",
+    "/properties/LlmshieldStatus",
+    "/properties/RuntimeRelease",
+    "/properties/Envs"
+  ]
+}

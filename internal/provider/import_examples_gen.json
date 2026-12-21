@@ -1643,5 +1643,155 @@
         "resource": "volcenginecc_securitycenter_baseline_check_config",
         "identifier": ["ConfigId"],
         "path": "./examples/resources/volcenginecc_securitycenter_baseline_check_config/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_api_key",
+        "identifier": ["ApiKeyId"],
+        "path": "./examples/resources/volcenginecc_agentkit_api_key/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_gateway_consumer",
+        "identifier": ["ConsumerId"],
+        "path": "./examples/resources/volcenginecc_agentkit_gateway_consumer/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_gateway_consumer_api_key",
+        "identifier": ["ConsumerApiKeyId"],
+        "path": "./examples/resources/volcenginecc_agentkit_gateway_consumer_api_key/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_workspace_member",
+        "identifier": ["WorkspaceId","UserId"],
+        "path": "./examples/resources/volcenginecc_agentkit_workspace_member/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_e2b_api_key",
+        "identifier": ["E2BAPIKeyId"],
+        "path": "./examples/resources/volcenginecc_agentkit_e2b_api_key/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_environment",
+        "identifier": ["EnvironmentId"],
+        "path": "./examples/resources/volcenginecc_agentkit_environment/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_gateway_plugin_binding",
+        "identifier": ["GatewayPluginBindingId"],
+        "path": "./examples/resources/volcenginecc_agentkit_gateway_plugin_binding/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_memory_store",
+        "identifier": ["MemoryStoreId"],
+        "path": "./examples/resources/volcenginecc_agentkit_memory_store/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_knowledge_base",
+        "identifier": ["KnowledgeId"],
+        "path": "./examples/resources/volcenginecc_agentkit_knowledge_base/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_memory_collection",
+        "identifier": ["MemoryId"],
+        "path": "./examples/resources/volcenginecc_agentkit_memory_collection/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_session_store",
+        "identifier": ["SessionStoreId"],
+        "path": "./examples/resources/volcenginecc_agentkit_session_store/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_agent",
+        "identifier": ["AgentId"],
+        "path": "./examples/resources/volcenginecc_agentkit_agent/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_runtime",
+        "identifier": ["RuntimeId"],
+        "path": "./examples/resources/volcenginecc_agentkit_runtime/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_tool",
+        "identifier": ["ToolId"],
+        "path": "./examples/resources/volcenginecc_agentkit_tool/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_session",
+        "identifier": ["ToolId","SessionId"],
+        "path": "./examples/resources/volcenginecc_agentkit_session/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_mcp_service",
+        "identifier": ["MCPServiceId"],
+        "path": "./examples/resources/volcenginecc_agentkit_mcp_service/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_mcp_toolset",
+        "identifier": ["MCPToolsetId"],
+        "path": "./examples/resources/volcenginecc_agentkit_mcp_toolset/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_workspace",
+        "identifier": ["WorkspaceId"],
+        "path": "./examples/resources/volcenginecc_agentkit_workspace/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_gateway",
+        "identifier": ["GatewayId"],
+        "path": "./examples/resources/volcenginecc_agentkit_gateway/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_model_gateway",
+        "identifier": ["ModelGatewayId"],
+        "path": "./examples/resources/volcenginecc_agentkit_model_gateway/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_model_gateway_provider",
+        "identifier": ["ProviderId"],
+        "path": "./examples/resources/volcenginecc_agentkit_model_gateway_provider/import.sh"
+    },
+    {
+        "resource": "volcenginecc_agentkit_model_gateway_consumer_config",
+        "identifier": ["ConsumerId"],
+        "path": "./examples/resources/volcenginecc_agentkit_model_gateway_consumer_config/import.sh"
+    },
+    {
+        "resource": "volcenginecc_cp_workspace",
+        "identifier": ["WorkspaceId"],
+        "path": "./examples/resources/volcenginecc_cp_workspace/import.sh"
+    },
+    {
+        "resource": "volcenginecc_cp_pipeline",
+        "identifier": ["WorkspaceId","PipelineId"],
+        "path": "./examples/resources/volcenginecc_cp_pipeline/import.sh"
+    },
+    {
+        "resource": "volcenginecc_id_workload_identity",
+        "identifier": ["WorkloadPoolName","Name"],
+        "path": "./examples/resources/volcenginecc_id_workload_identity/import.sh"
+    },
+    {
+        "resource": "volcenginecc_id_user_pool_client",
+        "identifier": ["UserPoolUid","ClientUid"],
+        "path": "./examples/resources/volcenginecc_id_user_pool_client/import.sh"
+    },
+    {
+        "resource": "volcenginecc_id_user",
+        "identifier": ["UserPoolUid","UserUid"],
+        "path": "./examples/resources/volcenginecc_id_user/import.sh"
+    },
+    {
+        "resource": "volcenginecc_id_identity_provider_oauth",
+        "identifier": ["UserPoolUid","ConnectionUid"],
+        "path": "./examples/resources/volcenginecc_id_identity_provider_oauth/import.sh"
+    },
+    {
+        "resource": "volcenginecc_id_policy",
+        "identifier": ["NamespaceName","PolicyName"],
+        "path": "./examples/resources/volcenginecc_id_policy/import.sh"
+    },
+    {
+        "resource": "volcenginecc_redis_ssl",
+        "identifier": ["InstanceId"],
+        "path": "./examples/resources/volcenginecc_redis_ssl/import.sh"
     }
 ]

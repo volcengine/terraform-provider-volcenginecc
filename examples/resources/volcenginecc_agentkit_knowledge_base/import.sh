@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_agentkit_knowledge_base.example "knowledge_id"

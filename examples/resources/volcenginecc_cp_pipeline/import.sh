@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_cp_pipeline.example "workspace_id|pipeline_id"

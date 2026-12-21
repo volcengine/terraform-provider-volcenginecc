@@ -206,15 +206,15 @@ func scheduledInstanceDataSource(ctx context.Context) (datasource.DataSource, er
 			Description: "Instance end delivery time. Must be on a 10-minute mark, and the interval with `StartDeliveryAt` must be 10 minutes\n    - If `ElasticScheduledInstanceType` is `Esi`, the end delivery time must be within 4–8 hours after reservation\n    - If `ElasticScheduledInstanceType` is `Segmented`:\n      - If `DeliveryType` is `Reserve`, the end delivery time must be within 24 hours after reservation\n      - If `DeliveryType` is `Immediate`, this parameter is not required",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
-		// Property: HostName
+		// Property: Hostname
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Instance hostname, which is the computer name inside the instance operating system.\n- Linux instances:\n  - Letters, numbers, periods (\".\"), and hyphens (\"-\") are allowed.\n  - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.\n  - Length must be between 2 and 63 characters for Linux systems.\n- Windows instances:\n  - Letters, numbers, and hyphens (\"-\") are allowed, but the name cannot consist of only numbers.\n  - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.\n  - Length must be between 2 and 15 characters for Windows systems.\n:::tip\n- If left blank, the hostname is automatically generated according to the iv- + initial hostname rule, for example, iv-3tigy72q3u3vj0******.\n- Initial hostname generation logic:\n  - Linux: Extract all characters after the instance ID i-.\n  - Windows: Extract the last 12 characters after the instance ID i-.\n- When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].\n:::",
+		//	  "description": "Instance hostname, which is the computer name within the instance operating system.\n- Linux instances:\n  - Letters, numbers, periods (\".\"), or hyphens (\"-\") are allowed.\n  - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.\n  - Length must be between 2 and 63 characters for Linux systems.\n- Windows instances:\n  - Letters, numbers, or hyphens (\"-\") are allowed, but the name cannot consist entirely of numbers.\n  - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.\n  - Length must be between 2 and 15 characters for Windows systems.\n:::tip\n- If left blank, the hostname will be automatically generated according to the rule iv- + initial hostname, for example: iv-3tigy72q3u3vj0******.\n- Initial hostname generation logic:\n  - Linux: Extract all characters after the instance ID i-.\n  - Windows: Extract the last 12 characters after the instance ID i-.\n- When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].\n:::",
 		//	  "type": "string"
 		//	}
-		"host_name": schema.StringAttribute{ /*START ATTRIBUTE*/
-			Description: "Instance hostname, which is the computer name inside the instance operating system.\n    - Linux instances:\n      - Letters, numbers, periods (\".\"), and hyphens (\"-\") are allowed.\n      - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.\n      - Length must be between 2 and 63 characters for Linux systems.\n    - Windows instances:\n      - Letters, numbers, and hyphens (\"-\") are allowed, but the name cannot consist of only numbers.\n      - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.\n      - Length must be between 2 and 15 characters for Windows systems.\n  \n  **Note:**\n    - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.\n    - Initial hostname generation logic:\n      - Linux: Extract all characters after the instance ID i-.\n      - Windows: Extract the last 12 characters after the instance ID i-.\n    - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].\n  ",
+		"hostname": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "Instance hostname, which is the computer name within the instance operating system.\n    - Linux instances:\n      - Letters, numbers, periods (\".\"), or hyphens (\"-\") are allowed.\n      - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.\n      - Length must be between 2 and 63 characters for Linux systems.\n    - Windows instances:\n      - Letters, numbers, or hyphens (\"-\") are allowed, but the name cannot consist entirely of numbers.\n      - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.\n      - Length must be between 2 and 15 characters for Windows systems.\n  \n  **Note:**\n    - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.\n    - Initial hostname generation logic:\n      - Linux: Extract all characters after the instance ID i-.\n      - Windows: Extract the last 12 characters after the instance ID i-.\n    - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].\n  ",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: HpcClusterId
@@ -310,7 +310,7 @@ func scheduledInstanceDataSource(ctx context.Context) (datasource.DataSource, er
 		//	      },
 		//	      "type": "object"
 		//	    },
-		//	    "HostName": {
+		//	    "Hostname": {
 		//	      "description": "Instance hostname.",
 		//	      "type": "string"
 		//	    },
@@ -464,8 +464,8 @@ func scheduledInstanceDataSource(ctx context.Context) (datasource.DataSource, er
 					Description: "Public IP information bound to the instance.",
 					Computed:    true,
 				}, /*END ATTRIBUTE*/
-				// Property: HostName
-				"host_name": schema.StringAttribute{ /*START ATTRIBUTE*/
+				// Property: Hostname
+				"hostname": schema.StringAttribute{ /*START ATTRIBUTE*/
 					Description: "Instance hostname.",
 					Computed:    true,
 				}, /*END ATTRIBUTE*/
@@ -682,10 +682,6 @@ func scheduledInstanceDataSource(ctx context.Context) (datasource.DataSource, er
 		//	      "SubnetId": {
 		//	        "description": "Private network subnet ID of the instance. When creating an instance, you can bind auxiliary NICs at the same time. - Parameter - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC. - Separate multiple private network subnet IDs with \u0026.",
 		//	        "type": "string"
-		//	      },
-		//	      "VpcId": {
-		//	        "description": "Private network",
-		//	        "type": "string"
 		//	      }
 		//	    },
 		//	    "type": "object"
@@ -716,11 +712,6 @@ func scheduledInstanceDataSource(ctx context.Context) (datasource.DataSource, er
 					// Property: SubnetId
 					"subnet_id": schema.StringAttribute{ /*START ATTRIBUTE*/
 						Description: "Private network subnet ID of the instance. When creating an instance, you can bind auxiliary NICs at the same time.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple private network subnet IDs with &.",
-						Computed:    true,
-					}, /*END ATTRIBUTE*/
-					// Property: VpcId
-					"vpc_id": schema.StringAttribute{ /*START ATTRIBUTE*/
-						Description: "Private network",
 						Computed:    true,
 					}, /*END ATTRIBUTE*/
 				}, /*END SCHEMA*/
@@ -883,11 +874,11 @@ func scheduledInstanceDataSource(ctx context.Context) (datasource.DataSource, er
 		// Cloud Control resource type schema:
 		//
 		//	{
-		//	  "description": "Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values: - true: Enable ordered suffix. - false (default): Disable ordered suffix. :::tip- When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix. - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.:::",
+		//	  "description": "Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:\n- true: Enable ordered suffix.\n- false (default): Disable ordered suffix.\n:::tip\n- When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.\n- When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.\n:::",
 		//	  "type": "boolean"
 		//	}
 		"unique_suffix": schema.BoolAttribute{ /*START ATTRIBUTE*/
-			Description: "Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix. \n  **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.",
+			Description: "Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:\n    - true: Enable ordered suffix.\n    - false (default): Disable ordered suffix.\n  \n  **Note:**\n    - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.\n    - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.\n  ",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: UpdatedAt
@@ -1043,7 +1034,7 @@ func scheduledInstanceDataSource(ctx context.Context) (datasource.DataSource, er
 		"extra_performance_iops":          "ExtraPerformanceIOPS",
 		"extra_performance_throughput_mb": "ExtraPerformanceThroughputMB",
 		"extra_performance_type_id":       "ExtraPerformanceTypeId",
-		"host_name":                       "HostName",
+		"hostname":                        "Hostname",
 		"hpc_cluster_id":                  "HpcClusterId",
 		"http_tokens":                     "HttpTokens",
 		"image_id":                        "ImageId",
@@ -1086,7 +1077,6 @@ func scheduledInstanceDataSource(ctx context.Context) (datasource.DataSource, er
 		"value":                           "Value",
 		"volume_type":                     "VolumeType",
 		"volumes":                         "Volumes",
-		"vpc_id":                          "VpcId",
 		"zone_id":                         "ZoneId",
 	})
 

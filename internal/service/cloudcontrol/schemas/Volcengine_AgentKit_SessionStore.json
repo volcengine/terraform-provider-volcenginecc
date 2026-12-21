@@ -1,0 +1,223 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/DatabaseConfiguration",
+    "/properties/Description",
+    "/properties/Name",
+    "/properties/ProjectName",
+    "/properties/ProviderType",
+    "/properties/VpcConfig"
+  ],
+  "definitions": {
+    "AssociatedAgentsItem": {
+      "description": "Associated agent information",
+      "properties": {
+        "Id": {
+          "description": "Runtime ID",
+          "type": "string"
+        },
+        "Name": {
+          "description": "Runtime name",
+          "type": "string"
+        },
+        "UpdateTime": {
+          "description": "Association time",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "DatabaseConfiguration": {
+      "description": "Database configuration information",
+      "properties": {
+        "AccountName": {
+          "description": "Database account name",
+          "type": "string"
+        },
+        "Database": {
+          "description": "Database name",
+          "type": "string"
+        },
+        "EndpointConfiguration": {
+          "$ref": "#/definitions/EndpointConfiguration",
+          "description": "Database endpoint configuration information",
+          "type": "object"
+        },
+        "InstanceId": {
+          "description": "Database instance ID\n- RDS_MYSQL: InstanceId, for example \"mysql-33f0bf03****\"\n- RDS_PG: InstanceId, for example \"postgres-8a4cf530****\"\n- SERVERLESS_PG: WorkspaceId or BranchId, for example \"valid-peach-80b2****\"",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "EndpointConfiguration": {
+      "description": "Database endpoint configuration information",
+      "properties": {
+        "EndpointId": {
+          "description": "Endpoint ID\n- RDS_MYSQL: EndpointId\n- RDS_PG: EndpointId\n- SERVERLESS_PG: ComputeId",
+          "type": "string"
+        },
+        "PrivateEndpoint": {
+          "description": "Private network connection address",
+          "type": "string"
+        },
+        "PublicEndpoint": {
+          "description": "Public network connection address",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "VpcConfig": {
+      "description": "Private network configuration used for creating managed session storage. Mutually exclusive with DatabaseConfiguration for importing an existing database",
+      "properties": {
+        "SubnetIds": {
+          "description": "Subnet ID list; only one subnet ID can be specified per availability zone",
+          "insertionOrder": false,
+          "items": {
+            "description": "Subnet ID list; only one subnet ID can be specified per availability zone",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "VpcId": {
+          "description": "Private network ID",
+          "type": "string"
+        }
+      },
+      "required": [
+        "VpcId"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "AgentKit session storage. You can create a managed Serverless PostgreSQL or import an existing database to store session data",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/Name",
+      "/properties/ProjectName",
+      "/properties/ProviderType",
+      "/properties/SessionStoreId",
+      "/properties/Status"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "agentkit:CreateSessionStore",
+        "agentkit:AddSessionStore",
+        "agentkit:GetSessionStore"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "agentkit:DeleteSessionStore",
+        "agentkit:GetSessionStore"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "agentkit:ListSessionStores"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "agentkit:GetSessionStore"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/SessionStoreId"
+  ],
+  "properties": {
+    "AssociatedAgents": {
+      "description": "Associated agent information",
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/AssociatedAgentsItem",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "CreateTime": {
+      "description": "Session resource creation time",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "DatabaseConfiguration": {
+      "$ref": "#/definitions/DatabaseConfiguration",
+      "description": "When importing, provide the existing database instance, database, account, and endpoint information. Details return the current database configuration",
+      "type": "object"
+    },
+    "Description": {
+      "description": "Session resource description",
+      "semantic": "description",
+      "type": "string"
+    },
+    "Managed": {
+      "description": "Whether AgentKit manages the underlying resources. Deleting managed session storage deletes its data; deleting imported session storage only removes the association",
+      "type": "boolean"
+    },
+    "Name": {
+      "description": "Session storage name. Required when creating managed storage; optional when importing an existing database",
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "ProjectName": {
+      "description": "Project name",
+      "semantic": "projectName",
+      "type": "string"
+    },
+    "ProviderType": {
+      "description": "Underlying storage type\n- RDS_MYSQL: Relational MySQL, i.e., cloud database MySQL\n- RDS_PG: Relational PostgreSQL, i.e., cloud database PostgreSQL\n- SERVERLESS_PG: Serverless PostgreSQL, i.e., Serverless PostgreSQL on the AIDAP platform",
+      "type": "string"
+    },
+    "SessionStoreId": {
+      "description": "Session resource ID",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "Status": {
+      "description": "Session database status. Values:\n- Creating: Creating\n- CreateFailed: Creation failed\n- Ready: Available\n- Deleting: Deleting\n- DeleteFailed: Deletion failed\n- Deleted: Resource invalid\n- Error: Error",
+      "semantic": "status",
+      "type": "string"
+    },
+    "Trn": {
+      "description": "Resource TRN",
+      "type": "string"
+    },
+    "UpdateTime": {
+      "description": "Session resource update time (RFC3339)",
+      "semantic": "updatedTime",
+      "type": "string"
+    },
+    "VpcConfig": {
+      "$ref": "#/definitions/VpcConfig",
+      "description": "Private network configuration used for creating managed session storage. Mutually exclusive with DatabaseConfiguration for importing an existing database",
+      "type": "object"
+    },
+    "VpcId": {
+      "description": "Private network ID",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/AssociatedAgents",
+    "/properties/CreateTime",
+    "/properties/Managed",
+    "/properties/SessionStoreId",
+    "/properties/Status",
+    "/properties/Trn",
+    "/properties/UpdateTime",
+    "/properties/VpcId"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::AgentKit::SessionStore",
+  "writeOnlyProperties": [
+    "/properties/VpcConfig"
+  ]
+}

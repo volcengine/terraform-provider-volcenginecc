@@ -1,0 +1,529 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/ProjectName",
+    "/properties/RoleName",
+    "/properties/SkillSpaceId",
+    "/properties/Tags",
+    "/properties/UseCodingPlan",
+    "/properties/WorkspaceId"
+  ],
+  "definitions": {
+    "AssociatedRuntimesEntry": {
+      "description": "Agent runtime associated with this tool",
+      "properties": {
+        "Id": {
+          "description": "Runtime ID",
+          "type": "string"
+        },
+        "Name": {
+          "description": "Sandbox tool name. Specify the name and tool type when creating.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AuthorizerConfiguration": {
+      "description": "Inbound identity authentication configuration for the tool",
+      "properties": {
+        "CustomJwtAuthorizer": {
+          "$ref": "#/definitions/AuthorizerConfigurationCustomJwtAuthorizer",
+          "description": "Custom JWT inbound authentication settings",
+          "type": "object"
+        },
+        "KeyAuth": {
+          "$ref": "#/definitions/AuthorizerConfigurationKeyAuth",
+          "description": "API Key inbound authentication settings.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "AuthorizerConfigurationCustomJwtAuthorizer": {
+      "description": "Custom JWT inbound authentication settings",
+      "properties": {
+        "AccessToken": {
+          "description": "Custom JWT authentication token, write-only",
+          "type": "string"
+        },
+        "AllowedClients": {
+          "description": "Allowed client list",
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "DiscoveryUrl": {
+          "description": "Authentication service address",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AuthorizerConfigurationKeyAuth": {
+      "description": "API Key inbound authentication settings.",
+      "properties": {
+        "ApiKey": {
+          "description": "API Key for inbound authentication, write-only.",
+          "type": "string"
+        },
+        "ApiKeyLocation": {
+          "description": "API Key delivery location (currently read-only; do not provide this parameter when creating, the server defaults to query and returns it during queries)",
+          "type": "string"
+        },
+        "ApiKeyName": {
+          "description": "Parameter name used to deliver API Key",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "EnvsEntry": {
+      "description": "Sandbox tool environment variables",
+      "properties": {
+        "Key": {
+          "description": "Environment variable key. Can only contain letters, numbers, and underscores, must start with an underscore or letter, and be 1–63 characters long.",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Tool environment variable value.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "NetworkConfiguration": {
+      "description": "Public and private network access configuration specified when creating the tool",
+      "properties": {
+        "EnablePrivateNetwork": {
+          "description": "Enable private network",
+          "type": "boolean"
+        },
+        "EnablePublicNetwork": {
+          "description": "Enable public network",
+          "type": "boolean"
+        },
+        "VpcConfiguration": {
+          "$ref": "#/definitions/NetworkConfigurationVpcConfiguration",
+          "description": "Private VPC, subnet, and security group configuration",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "NetworkConfigurationVpcConfiguration": {
+      "description": "Private VPC, subnet, and security group configuration",
+      "properties": {
+        "EnableSharedInternetAccess": {
+          "description": "Public network access switch for functions. Whether to access the public network via Agentkit service VPC shared NAT gateway.",
+          "type": "boolean"
+        },
+        "SecurityGroupIds": {
+          "description": "Security group ID list",
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "SubnetIds": {
+          "description": "Subnet ID list",
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "VpcId": {
+          "description": "VPC ID",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "NetworkConfigurationsEntry": {
+      "description": "Access endpoints provided by the tool, including network types and private network configuration for each endpoint",
+      "properties": {
+        "Endpoint": {
+          "description": "Runtime access domain name.",
+          "type": "string"
+        },
+        "NetworkType": {
+          "description": "Type of runtime access domain, private/public network",
+          "type": "string"
+        },
+        "VpcConfiguration": {
+          "$ref": "#/definitions/NetworkConfigurationsEntryVpcConfiguration",
+          "description": "Private VPC, subnet, and security group configuration",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "NetworkConfigurationsEntryVpcConfiguration": {
+      "description": "Private VPC, subnet, and security group configuration",
+      "properties": {
+        "EnableSharedInternetAccess": {
+          "description": "Public network access switch for functions. Whether to access the public network via Agentkit service VPC shared NAT gateway.",
+          "type": "boolean"
+        },
+        "SecurityGroupIds": {
+          "description": "Security group ID list",
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "SubnetIds": {
+          "description": "Subnet ID list",
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "VpcId": {
+          "description": "VPC ID",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TagsEntry": {
+      "description": "Tool resource tags. Supports setting during creation; list queries can filter by tags",
+      "properties": {
+        "Key": {
+          "description": "Tag key added to the resource.",
+          "type": "string"
+        },
+        "Type": {
+          "description": "Tag type",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Tag value added to the resource.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TosMountConfig": {
+      "description": "TOS mount configuration inside the sandbox",
+      "properties": {
+        "CredentialType": {
+          "description": "TOS mount authentication method, accepted only by the write interface",
+          "type": "string"
+        },
+        "Credentials": {
+          "$ref": "#/definitions/TosMountConfigCredentials",
+          "description": "Access credentials used for TOS mount, write-only",
+          "type": "object"
+        },
+        "EnableTos": {
+          "description": "Enable TOS mount",
+          "type": "boolean"
+        },
+        "MountPoints": {
+          "description": "TOS mount point mapped to sandbox local directory",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/TosMountConfigMountPointsEntry",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        }
+      },
+      "type": "object"
+    },
+    "TosMountConfigCredentials": {
+      "description": "Access credentials used for TOS mount, write-only",
+      "properties": {
+        "AccessKeyId": {
+          "description": "Access Key ID for TOS access credentials",
+          "type": "string"
+        },
+        "SecretAccessKey": {
+          "description": "Secret Access Key for TOS access credentials",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TosMountConfigMountPointsEntry": {
+      "description": "TOS mount point mapped to sandbox local directory",
+      "properties": {
+        "BucketName": {
+          "description": "Bucket name",
+          "type": "string"
+        },
+        "BucketPath": {
+          "description": "Bucket path.",
+          "type": "string"
+        },
+        "Endpoint": {
+          "description": "TOS endpoint",
+          "type": "string"
+        },
+        "LocalMountPath": {
+          "description": "Local mount path",
+          "type": "string"
+        },
+        "ReadOnly": {
+          "description": "Read-only",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "description": "Manage creation, query, update, deletion, and paginated listing of AgentKit sandbox tools by ToolId.",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/Name",
+      "/properties/ProjectName",
+      "/properties/Status",
+      "/properties/Tags",
+      "/properties/WorkspaceId"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "agentkit:CreateTool",
+        "agentkit:GetTool"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "agentkit:DeleteTool",
+        "agentkit:GetTool"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "agentkit:ListTools"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "agentkit:GetTool"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "agentkit:UpdateTool",
+        "agentkit:GetTool"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ToolId"
+  ],
+  "properties": {
+    "ApmplusEnable": {
+      "description": "Enable application monitoring capability, enabled by default",
+      "type": "boolean"
+    },
+    "AssociatedRuntimes": {
+      "description": "Agent runtime associated with this tool",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/AssociatedRuntimesEntry",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "AuthorizerConfiguration": {
+      "$ref": "#/definitions/AuthorizerConfiguration",
+      "description": "Inbound identity authentication configuration for the tool",
+      "type": "object"
+    },
+    "Command": {
+      "description": "Tool startup command",
+      "type": "string"
+    },
+    "CpuMilli": {
+      "description": "Instance vCPU specification, measured in milli cpu.",
+      "type": "integer"
+    },
+    "CreatedAt": {
+      "description": "Creation time of the sandbox tool.",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "Description": {
+      "description": "Tool description. Limited to 200 Unicode characters.",
+      "semantic": "description",
+      "type": "string"
+    },
+    "E2BTemplateId": {
+      "description": "E2B Template ID, corresponds to underlying function ID",
+      "type": "string"
+    },
+    "EnableE2B": {
+      "description": "Enable E2B capability. Defaults to false if not specified.",
+      "type": "boolean"
+    },
+    "EnableMcp": {
+      "description": "Whether to enable AgentGateway MCP capability. If not specified, defaults to false.",
+      "type": "boolean"
+    },
+    "EnableSnapshot": {
+      "description": "Automatically create snapshots before instance expiration. Defaults to false if not specified.",
+      "type": "boolean"
+    },
+    "Envs": {
+      "description": "Sandbox tool environment variables",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/EnvsEntry",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "ErrorCode": {
+      "description": "Stable error code for asynchronous tool operations. Only available when the tool status is Error.",
+      "type": "string"
+    },
+    "IdleInstance": {
+      "description": "Number of preheated tool instances. Defaults to 0 if not specified; must be greater than or equal to 0, not exceeding the tool/sessions quota, and cannot exceed the effective max_instance. If max_instance is not specified, the tool/sessions quota is used as the effective max_instance.",
+      "type": "integer"
+    },
+    "ImageUrl": {
+      "description": "Tool image address.",
+      "type": "string"
+    },
+    "MaxInstance": {
+      "description": "Maximum number of tool instances. If not provided, uses the tool/sessions quota; if provided, must be at least 1 and not exceed the quota; after setting, cannot be less than idle_instance.",
+      "type": "integer"
+    },
+    "MemoryMb": {
+      "description": "Instance memory specification, unit: MiB",
+      "type": "integer"
+    },
+    "ModelAgentName": {
+      "description": "Inference model access endpoint",
+      "type": "string"
+    },
+    "Name": {
+      "description": "Sandbox tool name. Specify the name and tool type when creating.",
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "NetworkConfiguration": {
+      "$ref": "#/definitions/NetworkConfiguration",
+      "description": "Public and private network access configuration specified when creating the tool",
+      "type": "object"
+    },
+    "NetworkConfigurations": {
+      "description": "Access endpoints provided by the tool, including network types and private network configuration for each endpoint",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/NetworkConfigurationsEntry",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "Port": {
+      "description": "Tool listening port",
+      "type": "integer"
+    },
+    "ProjectName": {
+      "description": "Project name.",
+      "semantic": "projectName",
+      "type": "string"
+    },
+    "RoleName": {
+      "description": "IAM role name bound to the tool.",
+      "type": "string"
+    },
+    "SkillSpaceId": {
+      "description": "Skill space ID",
+      "type": "string"
+    },
+    "Status": {
+      "description": "Sandbox tool status: Creating, Ready, Updating, Deleting, or Error.",
+      "semantic": "status",
+      "type": "string"
+    },
+    "StatusMessage": {
+      "description": "User-readable English description for tool asynchronous operation failures, corresponding one-to-one with error_code. Only available when tool status is Error",
+      "type": "string"
+    },
+    "Tags": {
+      "description": "Tool resource tags. Supports setting during creation; list queries can filter by tags",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/TagsEntry",
+        "type": "object"
+      },
+      "semantic": "tags",
+      "type": "array",
+      "uniqueItems": false
+    },
+    "ToolId": {
+      "description": "Unique identifier of the sandbox tool, returned by the creation API.",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "ToolType": {
+      "description": "Tool type",
+      "type": "string"
+    },
+    "TosMountConfig": {
+      "$ref": "#/definitions/TosMountConfig",
+      "description": "TOS mount configuration inside the sandbox",
+      "type": "object"
+    },
+    "UpdatedAt": {
+      "description": "Last update time for the sandbox tool",
+      "semantic": "updatedTime",
+      "type": "string"
+    },
+    "UseCodingPlan": {
+      "description": "Whether to use CodingPlan when creating the sandbox tool, write-only.",
+      "type": "boolean"
+    },
+    "WorkspaceId": {
+      "description": "Workspace ID to which the tool belongs. If not provided, the old process is used. When provided, the workspace existence is verified and the ProjectName returned by the workspace is used; if ProjectName is also provided, both must match",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/AssociatedRuntimes",
+    "/properties/AuthorizerConfiguration/KeyAuth/ApiKeyLocation",
+    "/properties/CreatedAt",
+    "/properties/E2BTemplateId",
+    "/properties/ErrorCode",
+    "/properties/NetworkConfigurations",
+    "/properties/Status",
+    "/properties/StatusMessage",
+    "/properties/ToolId",
+    "/properties/UpdatedAt"
+  ],
+  "tagging": {
+    "tagOnCreate": true,
+    "taggable": true
+  },
+  "typeName": "Volcengine::AgentKit::Tool",
+  "writeOnlyProperties": [
+    "/properties/AuthorizerConfiguration/CustomJwtAuthorizer/AccessToken",
+    "/properties/AuthorizerConfiguration/KeyAuth/ApiKey",
+    "/properties/NetworkConfiguration",
+    "/properties/TosMountConfig/CredentialType",
+    "/properties/TosMountConfig/Credentials",
+    "/properties/UseCodingPlan"
+  ]
+}

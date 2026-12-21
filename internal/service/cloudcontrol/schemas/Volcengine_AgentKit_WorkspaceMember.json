@@ -1,0 +1,132 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/WorkspaceId",
+    "/properties/UserId"
+  ],
+  "description": "Manage direct role binding for a single user in the AgentKit workspace",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/WorkspaceId",
+      "/properties/UserId",
+      "/properties/Role",
+      "/properties/Username",
+      "/properties/Email"
+    ],
+    "required": [
+      "/properties/WorkspaceId"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "agentkit:AddWorkspaceMember",
+        "agentkit:GetWorkspaceMember"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "agentkit:RemoveWorkspaceMember",
+        "agentkit:GetWorkspaceMember"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "agentkit:ListWorkspaceMembers"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "agentkit:GetWorkspaceMember"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "agentkit:UpdateWorkspaceMemberRole",
+        "agentkit:GetWorkspaceMember"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/WorkspaceId",
+    "/properties/UserId"
+  ],
+  "properties": {
+    "AccountId": {
+      "description": "Member's account ID",
+      "type": "string"
+    },
+    "BindingId": {
+      "description": "Role binding ID for the user in the workspace",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "CreateTime": {
+      "description": "Creation time of the role binding, in RFC 3339 format",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "EffectiveRoles": {
+      "description": "List of valid roles for the user in this workspace",
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "Email": {
+      "description": "Member's email address",
+      "type": "string"
+    },
+    "Phone": {
+      "description": "Member's phone number",
+      "type": "string"
+    },
+    "PreferredUsername": {
+      "description": "Member's preferred username",
+      "type": "string"
+    },
+    "Role": {
+      "description": "Workspace preset role key directly assigned to the user",
+      "type": "string"
+    },
+    "UpdateTime": {
+      "description": "Last update time of the role binding, in RFC 3339 format",
+      "semantic": "updatedTime",
+      "type": "string"
+    },
+    "UserId": {
+      "description": "Standard user ID for workspace member",
+      "type": "string"
+    },
+    "Username": {
+      "description": "Member's username",
+      "type": "string"
+    },
+    "WorkspaceId": {
+      "description": "ID of the workspace the member belongs to",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/BindingId",
+    "/properties/AccountId",
+    "/properties/Username",
+    "/properties/PreferredUsername",
+    "/properties/Email",
+    "/properties/Phone",
+    "/properties/CreateTime",
+    "/properties/UpdateTime",
+    "/properties/EffectiveRoles"
+  ],
+  "required": [
+    "WorkspaceId",
+    "UserId",
+    "Role"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::AgentKit::WorkspaceMember"
+}

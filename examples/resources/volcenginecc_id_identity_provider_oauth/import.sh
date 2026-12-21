@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_id_identity_provider_oauth.example "user_pool_uid|connection_uid"

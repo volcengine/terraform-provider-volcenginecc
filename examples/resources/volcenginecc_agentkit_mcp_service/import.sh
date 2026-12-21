@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_agentkit_mcp_service.example "mcp_service_id"

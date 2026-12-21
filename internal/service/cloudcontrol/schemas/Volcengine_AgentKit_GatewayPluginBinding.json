@@ -1,0 +1,113 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/GatewayPluginId",
+    "/properties/TargetId"
+  ],
+  "description": "Manage the binding, configuration, and enablement status between the AgentKit gateway plugin and the target MCP service",
+  "handlers": {
+    "create": {
+      "permissions": [
+        "agentkit:CreateGatewayPluginBinding",
+        "agentkit:GetGatewayPluginBinding"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "agentkit:DeleteGatewayPluginBinding",
+        "agentkit:GetGatewayPluginBinding"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "agentkit:GetGatewayPluginBinding"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "agentkit:UpdateGatewayPluginBinding",
+        "agentkit:GetGatewayPluginBinding"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/GatewayPluginBindingId"
+  ],
+  "properties": {
+    "Comments": {
+      "description": "Remarks for the plugin binding",
+      "type": "string"
+    },
+    "CreatedAt": {
+      "description": "Creation time of the binding",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "Enable": {
+      "description": "Whether to enable this plugin binding",
+      "type": "boolean"
+    },
+    "GatewayInstanceId": {
+      "description": "ID of the associated gateway instance",
+      "type": "string"
+    },
+    "GatewayPluginBindingConfig": {
+      "description": "Plugin configuration string applied to this binding",
+      "type": "string"
+    },
+    "GatewayPluginBindingId": {
+      "description": "Unique identifier for the plugin binding",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "GatewayPluginId": {
+      "description": "Gateway plugin ID for the binding",
+      "type": "string"
+    },
+    "GatewayPluginName": {
+      "description": "Name of the gateway plugin",
+      "type": "string"
+    },
+    "Message": {
+      "description": "Description of the binding status returned by the service",
+      "type": "string"
+    },
+    "Status": {
+      "description": "Current status of the plugin binding",
+      "semantic": "status",
+      "type": "string"
+    },
+    "TargetId": {
+      "description": "ID of the binding target",
+      "type": "string"
+    },
+    "TargetName": {
+      "description": "Name of the binding target",
+      "type": "string"
+    },
+    "UpdatedAt": {
+      "description": "Last update time of the binding",
+      "semantic": "updatedTime",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/CreatedAt",
+    "/properties/GatewayInstanceId",
+    "/properties/GatewayPluginBindingId",
+    "/properties/GatewayPluginName",
+    "/properties/Message",
+    "/properties/Status",
+    "/properties/TargetName",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "GatewayPluginId",
+    "TargetId",
+    "GatewayPluginBindingConfig"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::AgentKit::GatewayPluginBinding"
+}

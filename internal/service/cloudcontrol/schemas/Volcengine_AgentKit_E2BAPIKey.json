@@ -1,0 +1,74 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name"
+  ],
+  "description": "AgentKit E2B API Key. Supports creation, reading, deletion, and paginated listing.",
+  "handlers": {
+    "create": {
+      "permissions": [
+        "agentkit:CreateE2BAPIKey",
+        "agentkit:ListE2BAPIKeys"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "agentkit:DeleteE2BAPIKey",
+        "agentkit:ListE2BAPIKeys"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "agentkit:ListE2BAPIKeys"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "agentkit:ListE2BAPIKeys"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/E2BAPIKeyId"
+  ],
+  "properties": {
+    "AccountId": {
+      "description": "Account ID.",
+      "type": "string"
+    },
+    "ApiKey": {
+      "description": "Authentication ApiKey. Returns the plaintext value once upon successful creation; masked value shown when reading or listing.",
+      "type": "string"
+    },
+    "CreatedAt": {
+      "description": "Creation time.",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "E2BAPIKeyId": {
+      "description": "ID of the E2B API Key. Corresponds to the Id returned by the interface.",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "Name": {
+      "description": "Name of the E2B API Key. Supports uppercase and lowercase English letters, numbers, hyphens (-), and underscores (_), with a length of 4–64 characters.",
+      "maxLength": 64,
+      "minLength": 4,
+      "semantic": "resourceName",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/E2BAPIKeyId",
+    "/properties/AccountId",
+    "/properties/ApiKey",
+    "/properties/CreatedAt"
+  ],
+  "required": [
+    "Name"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::AgentKit::E2BAPIKey"
+}

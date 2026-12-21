@@ -1,0 +1,949 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/BackendAccessType",
+    "/properties/GatewayInstanceId",
+    "/properties/GatewayMode",
+    "/properties/Name",
+    "/properties/Path",
+    "/properties/ProjectName",
+    "/properties/ProtocolType",
+    "/properties/RoleName",
+    "/properties/Tags",
+    "/properties/WorkspaceId",
+    "/properties/BackendConfiguration/EgressId",
+    "/properties/BackendConfiguration/CustomMCPConfiguration/ZipPackage",
+    "/properties/ProtocolConfiguration/HttpApiConfiguration"
+  ],
+  "definitions": {
+    "AssociatedMCPToolsetsItem": {
+      "description": "List of MCP toolkits associated with the MCP service",
+      "properties": {
+        "MCPToolsetId": {
+          "description": "MCP toolkit ID",
+          "type": "string"
+        },
+        "Name": {
+          "description": "MCP toolkit name",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "BackendConfiguration": {
+      "description": "MCP service backend configuration. Select the corresponding backend configuration based on BackendType.",
+      "properties": {
+        "CustomConfiguration": {
+          "$ref": "#/definitions/BackendConfigurationCustomConfiguration",
+          "description": "Domain backend address, port, and TLS configuration",
+          "type": "object"
+        },
+        "CustomMCPConfiguration": {
+          "$ref": "#/definitions/BackendConfigurationCustomMCPConfiguration",
+          "description": "Configuration required for deploying public packages, private images, or ZIP code packages",
+          "type": "object"
+        },
+        "EcsConfiguration": {
+          "$ref": "#/definitions/BackendConfigurationEcsConfiguration",
+          "description": "Instance list for ECS backend.",
+          "type": "object"
+        },
+        "EgressId": {
+          "description": "Outbound ID. Applies only when creating a dedicated gateway Domain backend and outbound service is enabled. The specified value must be an outbound connection already bound to the target gateway and matching the backend access type. If not provided or left blank, the unique outbound connection will be resolved automatically. Updates do not support changing the outbound connection via this field",
+          "type": "string"
+        },
+        "FunctionConfiguration": {
+          "$ref": "#/definitions/BackendConfigurationFunctionConfiguration",
+          "description": "veFaaS function backend configuration.",
+          "type": "object"
+        },
+        "VkeConfiguration": {
+          "$ref": "#/definitions/BackendConfigurationVkeConfiguration",
+          "description": "Cluster, namespace, and Service configuration for VKE backend.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "BackendConfigurationCustomConfiguration": {
+      "description": "Domain backend address, port, and TLS configuration",
+      "properties": {
+        "Domain": {
+          "description": "The domain name of the backend service for the MCP service. Required when `BackendType` is set to Domain.",
+          "type": "string"
+        },
+        "Port": {
+          "description": "Port of the backend service connected to the MCP service\nRequired when `BackendType` is set to Domain",
+          "type": "integer"
+        },
+        "ProtocolType": {
+          "description": "Protocol for backend service connected to MCP service. Options:\n- HTTP: Backend is an HTTP service\n- HTTPS: Backend is an HTTPS service\nRequired when `BackendType` is set to Domain.",
+          "type": "string"
+        },
+        "TlsSettings": {
+          "$ref": "#/definitions/BackendConfigurationCustomConfigurationTlsSettings",
+          "description": "Select TLS (Transport Layer Security) mode. Required when backend service type is a fixed domain name. Options:\n- DISABLE: Disable TLS. If backend protocol type is http, set to DISABLE\n- SIMPLE: Enable one-way TLS. If backend protocol type is https, set to SIMPLE",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "BackendConfigurationCustomConfigurationTlsSettings": {
+      "description": "Select TLS (Transport Layer Security) mode. Required when backend service type is a fixed domain name. Options:\n- DISABLE: Disable TLS. If backend protocol type is http, set to DISABLE\n- SIMPLE: Enable one-way TLS. If backend protocol type is https, set to SIMPLE",
+      "properties": {
+        "TlsMode": {
+          "description": "Select TLS (Transport Layer Security) mode. Required when backend service type is a fixed domain name. Options:\n- DISABLE: Disable TLS. If backend protocol type is http, set to DISABLE\n- SIMPLE: Enable one-way TLS. If backend protocol type is https, set to SIMPLE",
+          "type": "string"
+        }
+      },
+      "required": [
+        "TlsMode"
+      ],
+      "type": "object"
+    },
+    "BackendConfigurationCustomMCPConfiguration": {
+      "description": "Configuration required for deploying public packages, private images, or ZIP code packages",
+      "properties": {
+        "EnableApmplus": {
+          "description": "Enable log service. Values:\n* true (default): enabled\n* false: not enabled",
+          "type": "boolean"
+        },
+        "FunctionId": {
+          "description": "veFaaS Function ID created (automatically filled by the system; user input not required).",
+          "type": "string"
+        },
+        "FunctionName": {
+          "description": "Name of the created veFaaS Function (automatically filled by the system; user input not required)",
+          "type": "string"
+        },
+        "PrivatePackage": {
+          "$ref": "#/definitions/BackendConfigurationCustomMCPConfigurationPrivatePackage",
+          "description": "Configuration for deploying an MCP service with a private image.",
+          "type": "object"
+        },
+        "PublicPackage": {
+          "$ref": "#/definitions/BackendConfigurationCustomMCPConfigurationPublicPackage",
+          "description": "Public package and MCP Server configuration.",
+          "type": "object"
+        },
+        "ZipPackage": {
+          "$ref": "#/definitions/BackendConfigurationCustomMCPConfigurationZipPackage",
+          "description": "ZIP code package, runtime, and startup command specified when creating a CustomZip backend.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "BackendConfigurationCustomMCPConfigurationPrivatePackage": {
+      "description": "Configuration for deploying MCP service with a private image",
+      "properties": {
+        "Command": {
+          "description": "Startup command for custom MCP service image, defined by the user based on the image. Default is ./run.sh",
+          "type": "string"
+        },
+        "Envs": {
+          "description": "Environment variable key for custom MCP service image",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/BackendConfigurationCustomMCPConfigurationPrivatePackageEnvsItem",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "ImageUrl": {
+          "description": "URL of the custom MCP service image.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "BackendConfigurationCustomMCPConfigurationPrivatePackageEnvsItem": {
+      "description": "Environment variable key for custom MCP service images.",
+      "properties": {
+        "Key": {
+          "description": "Environment variable key for custom MCP service images.",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Environment variable value for custom MCP service image",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "BackendConfigurationCustomMCPConfigurationPublicPackage": {
+      "description": "Public package and MCP Server configuration.",
+      "properties": {
+        "MCPType": {
+          "description": "Custom MCP service type. Options:\n- Stdio: Standard input/output\n- Remote: Remote service",
+          "type": "string"
+        },
+        "PackageManagerType": {
+          "description": "Custom MCP service public package manager type. Options:\n- NPX\n- UVX",
+          "type": "string"
+        },
+        "RawConfig": {
+          "description": "Full configuration for custom MCP service (JSON string)",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "BackendConfigurationCustomMCPConfigurationZipPackage": {
+      "description": "ZIP code package, runtime, and startup command specified when creating a CustomZip backend.",
+      "properties": {
+        "Command": {
+          "description": "Required only when creating CustomZip. Startup command: must not be blank and up to 200 characters; dependencies provided with ZIP, service listens on 0.0.0.0:8000.",
+          "type": "string"
+        },
+        "Envs": {
+          "description": "Key",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/BackendConfigurationCustomMCPConfigurationZipPackageEnvsItem",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "FileName": {
+          "description": "Original ZIP file name, for display only",
+          "type": "string"
+        },
+        "ObjectKey": {
+          "description": "Required only when creating CustomZip. Object path returned by PrepareMCPZipUpload, up to 1024 characters.",
+          "type": "string"
+        },
+        "Runtime": {
+          "description": "Required only when creating CustomZip. Original FaaS runtime value must match the value used during upload preparation.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "BackendConfigurationCustomMCPConfigurationZipPackageEnvsItem": {
+      "description": "Key",
+      "properties": {
+        "Key": {
+          "description": "Key",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Value",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "BackendConfigurationEcsConfiguration": {
+      "description": "Instance list for ECS backend.",
+      "properties": {
+        "Instances": {
+          "description": "Cloud Server (ECS) instance ID. Required when `BackendType` is set to ECS.",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/BackendConfigurationEcsConfigurationInstancesItem",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        }
+      },
+      "type": "object"
+    },
+    "BackendConfigurationEcsConfigurationInstancesItem": {
+      "description": "Cloud server (ECS) instance ID\n::: tip\nRequired when `BackendType` is set to ECS\n:::",
+      "properties": {
+        "InstanceId": {
+          "description": "Cloud Server (ECS) instance ID. Required when `BackendType` is set to ECS.",
+          "type": "string"
+        },
+        "Ip": {
+          "description": "Private IP address of the cloud server (ECS) instance.\nRequired when `BackendType` is set to ECS.",
+          "type": "string"
+        },
+        "Port": {
+          "description": "Port of the cloud server (ECS) instance\nRequired when `BackendType` is set to ECS",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "BackendConfigurationFunctionConfiguration": {
+      "description": "veFaaS function backend configuration.",
+      "properties": {
+        "FunctionId": {
+          "description": "Function Service (veFaaS) ID. Required when `BackendType` is set to Function.",
+          "type": "string"
+        },
+        "FunctionName": {
+          "description": "Function Service (veFaaS) name. Required when `BackendType` is set to Function.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "BackendConfigurationVkeConfiguration": {
+      "description": "Cluster, namespace, and Service configuration for VKE backend.",
+      "properties": {
+        "ClusterId": {
+          "description": "Container Service (VKE) cluster ID. Required when `BackendType` is set to VKE.",
+          "type": "string"
+        },
+        "Namespace": {
+          "description": "Name of the namespace in the Container Service (VKE) cluster. Required when `BackendType` is set to VKE.",
+          "type": "string"
+        },
+        "Port": {
+          "description": "Port of the container service (VKE) cluster\nRequired when `BackendType` is set to VKE",
+          "type": "integer"
+        },
+        "ServiceName": {
+          "description": "Name of the container service (VKE) cluster service\nRequired when `BackendType` is set to VKE",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "DeploymentFailure": {
+      "description": "Reason for MCP service deployment failure. Returned only when the failure reason can be identified",
+      "properties": {
+        "Code": {
+          "description": "Stable deployment failure reason identifier.",
+          "type": "string"
+        },
+        "Message": {
+          "description": "Failure reasons and handling suggestions that can be displayed to users.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "InboundAuthorizerConfiguration": {
+      "description": "Inbound authentication configuration used when accessing MCP service.",
+      "properties": {
+        "Authorizer": {
+          "$ref": "#/definitions/InboundAuthorizerConfigurationAuthorizer",
+          "description": "Authentication parameters for inbound API Key or custom JWT.",
+          "type": "object"
+        },
+        "AuthorizerType": {
+          "description": "MCP service inbound authentication security type. Options:\n- ApiKey: Authenticate using API Key\n- CustomJWT: Authenticate using OAuth JWT",
+          "type": "string"
+        }
+      },
+      "required": [
+        "AuthorizerType"
+      ],
+      "type": "object"
+    },
+    "InboundAuthorizerConfigurationAuthorizer": {
+      "description": "Authentication parameters for inbound API Key or custom JWT.",
+      "properties": {
+        "CustomJwtAuthorizer": {
+          "$ref": "#/definitions/InboundAuthorizerConfigurationAuthorizerCustomJwtAuthorizer",
+          "description": "Custom JWT discovery service URL and allowed clients",
+          "type": "object"
+        },
+        "IdentityAuthorizer": {
+          "$ref": "#/definitions/InboundAuthorizerConfigurationAuthorizerIdentityAuthorizer",
+          "description": "Type and name of the identity credential provider.",
+          "type": "object"
+        },
+        "KeyAuth": {
+          "$ref": "#/definitions/InboundAuthorizerConfigurationAuthorizerKeyAuth",
+          "description": "Location of the API Key in the request, parameter name, and list of credentials.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "InboundAuthorizerConfigurationAuthorizerCustomJwtAuthorizer": {
+      "description": "Discovery service URL and allowed clients for custom JWT.",
+      "properties": {
+        "AllowedClients": {
+          "description": "List of clients allowed to access when using OAuth JWT for inbound authentication.\nRequired when `InboundAuthorizerType` is set to CustomJWT.",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "DiscoveryUrl": {
+          "description": "When using OAuth JWT for inbound authentication, specify the authentication service address.\nRequired when `InboundAuthorizerType` is set to CustomJWT.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "DiscoveryUrl"
+      ],
+      "type": "object"
+    },
+    "InboundAuthorizerConfigurationAuthorizerIdentityAuthorizer": {
+      "description": "Type and name of the identity credential provider",
+      "properties": {
+        "CredentialProviderName": {
+          "description": "Credential management name.",
+          "type": "string"
+        },
+        "ProviderType": {
+          "description": "Credential management type. Options:\n- ApiKey: Use API Key credentials\n- Oauth2M2m: Use OAuth Client",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "InboundAuthorizerConfigurationAuthorizerKeyAuth": {
+      "description": "Location of the API Key in the request, parameter name, and list of credentials.",
+      "properties": {
+        "ApiKeyLocation": {
+          "description": "Location for passing the APIKey during inbound authentication. Options:\n- HEADER: Currently only HEADER is supported\nRequired when `InboundAuthorizerType` is set to ApiKey.",
+          "type": "string"
+        },
+        "ApiKeys": {
+          "description": "Name of the APIKey used for inbound identity authentication. \n- Parameter - N: Indicates the sequence number of the APIKey name, range: 1–5. \n- Separate multiple field names with \u0026. \n- String length: 4–64 characters. \n- Consists of letters, numbers, '-', and '_'. \nRequired when `InboundAuthorizerType` is set to ApiKey.",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/InboundAuthorizerConfigurationAuthorizerKeyAuthApiKeysItem",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "Parameter": {
+          "description": "When using APIKey for inbound authentication, specify the parameter name for the API Key in the request header.\nRequired when `InboundAuthorizerType` is set to CustomJWT.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "InboundAuthorizerConfigurationAuthorizerKeyAuthApiKeysItem": {
+      "description": "Name of the APIKey used for inbound authentication and authorization.\n- Parameter - N: Indicates the sequence number of the APIKey name, range: 1–5.\n- Separate multiple field names with \u0026.\n- String length: 4–64 characters.\n- Consists of letters, digits, '-', and '_'.\n::: tip\nRequired when `Inbound****AuthorizerType` is set to ApiKey.\n:::",
+      "properties": {
+        "Key": {
+          "description": "The APIKey value used for inbound identity authentication and authorization. Values:\n- Parameter - N: Indicates the sequence number of the APIKey value, range: 1–5.\n- Use \u0026 to separate multiple field names.\n- If not specified, a random string is generated by default.\nRequired when `InboundAuthorizerType` is set to ApiKey.",
+          "type": "string"
+        },
+        "Name": {
+          "description": "Name of the APIKey used for inbound authentication and authorization.\n- Parameter - N: Indicates the sequence number of the APIKey name, range: 1–5.\n- Separate multiple field names with \u0026.\n- String length: 4–64 characters.\n- Consists of letters, digits, '-', and '_'.\nRequired when `InboundAuthorizerType` is set to ApiKey.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Name"
+      ],
+      "type": "object"
+    },
+    "InstanceConfiguration": {
+      "description": "Instance CPU, memory, concurrency, and scaling specifications adjusted only during updates. Not provided by GetMCPService",
+      "properties": {
+        "CpuMilli": {
+          "description": "Single instance CPU specification, in milli CPU, consistent with Runtime. Supported values: 500, 750, 1000, 1250, 1500, 2000, 4000, 8000, 16000. The ratio of integer vCPU to memory GiB supports 1:2, 1:4, 1:8; non-integer vCPU supports 1:2, 1:4. Unspecified fields are validated after being merged with the default configuration at creation or the current configuration.",
+          "type": "integer"
+        },
+        "MaxConcurrency": {
+          "description": "Maximum concurrent requests per instance. Range: 10–1000",
+          "type": "integer"
+        },
+        "MaxInstance": {
+          "description": "Maximum number of instances. The value ranges from 1 to 100 and cannot be less than the valid MinInstance.",
+          "type": "integer"
+        },
+        "MemoryMb": {
+          "description": "Single instance memory specification, in MiB. Supported range: 1024–131072 (1–128 GiB). Validated against the merged CpuMilli according to the CPU/memory ratio supported by the runtime.",
+          "type": "integer"
+        },
+        "MinInstance": {
+          "description": "Minimum instance count, range: 0–100, and cannot exceed the valid MaxInstance. Updates are identified by FieldMask; explicit 0 means scaling down to 0.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "NetworkConfiguration": {
+      "description": "Public and private network access and VPC configurations to be enabled.",
+      "properties": {
+        "EnablePrivateNetwork": {
+          "description": "Enable runtime private network access. Values:\n- true: Enable.\n- false (default): Disable.\nEither `EnablePrivateNetwork` or `EnablePublicNetwork` must be provided.",
+          "type": "boolean"
+        },
+        "EnablePublicNetwork": {
+          "description": "Enable public network access at runtime. Options:\n- True (default): Enabled\n- False: Disabled\nYou must provide either the `EnablePrivateNetwork` or `EnablePublicNetwork` parameter",
+          "type": "boolean"
+        },
+        "VpcConfiguration": {
+          "$ref": "#/definitions/NetworkConfigurationVpcConfiguration",
+          "description": "VPC configuration used when private network access is enabled.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "NetworkConfigurationVpcConfiguration": {
+      "description": "VPC configuration used when enabling private network access.",
+      "properties": {
+        "SecurityGroupIds": {
+          "description": "List of security group IDs specified when updating private network configuration. GetMCPService does not provide this field.",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "SubnetIds": {
+          "description": "Subnet ID list. Only one subnet ID can be specified per availability zone.\nRequired when `EnablePrivateNetwork` is set to true",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "VpcId": {
+          "description": "Private network ID. Required when `EnablePrivateNetwork` is set to true.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "VpcId"
+      ],
+      "type": "object"
+    },
+    "NetworkConfigurationsItem": {
+      "description": "MCP service network configuration details",
+      "properties": {
+        "EnableSharedInternetAccess": {
+          "description": "Whether to enable shared public network access. - false: Not enabled. - true: Enabled.",
+          "type": "boolean"
+        },
+        "Endpoint": {
+          "description": "Endpoint for accessing the MCP service.",
+          "type": "string"
+        },
+        "NetworkType": {
+          "description": "Access type enabled for the MCP service. Values:\n- Public: public network access.\n- Private: private network access.",
+          "type": "string"
+        },
+        "VpcConfiguration": {
+          "$ref": "#/definitions/NetworkConfigurationsItemVpcConfiguration",
+          "description": "VPC network configuration information.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "NetworkConfigurationsItemVpcConfiguration": {
+      "description": "VPC network configuration information.",
+      "properties": {
+        "SubnetIds": {
+          "description": "Subnet ID list.",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "VpcId": {
+          "description": "VPC ID.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "OutboundAuthorizerConfiguration": {
+      "description": "Outbound credential configuration used by MCP service when accessing the backend",
+      "properties": {
+        "Authorizer": {
+          "$ref": "#/definitions/OutboundAuthorizerConfigurationAuthorizer",
+          "description": "Authentication parameters for outbound API Key or identity credentials.",
+          "type": "object"
+        },
+        "AuthorizerType": {
+          "description": "Outbound credential type for backend service. Options:\n- ApiKey: Authenticate using API Key\n- Identity: Authenticate using identity and permissions (Identity)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "AuthorizerType"
+      ],
+      "type": "object"
+    },
+    "OutboundAuthorizerConfigurationAuthorizer": {
+      "description": "Authentication parameters for outbound API Key or identity credentials.",
+      "properties": {
+        "CustomJwtAuthorizer": {
+          "$ref": "#/definitions/OutboundAuthorizerConfigurationAuthorizerCustomJwtAuthorizer",
+          "description": "Discovery service URL and allowed clients for custom JWT.",
+          "type": "object"
+        },
+        "IdentityAuthorizer": {
+          "$ref": "#/definitions/OutboundAuthorizerConfigurationAuthorizerIdentityAuthorizer",
+          "description": "Type and name of the identity credential provider.",
+          "type": "object"
+        },
+        "KeyAuth": {
+          "$ref": "#/definitions/OutboundAuthorizerConfigurationAuthorizerKeyAuth",
+          "description": "Location of the API Key in the request, parameter name, and list of credentials.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "OutboundAuthorizerConfigurationAuthorizerCustomJwtAuthorizer": {
+      "description": "Discovery service URL and allowed clients for custom JWT.",
+      "properties": {
+        "AllowedClients": {
+          "description": "List of clients allowed to access.",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "DiscoveryUrl": {
+          "description": "Authentication service address.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "OutboundAuthorizerConfigurationAuthorizerIdentityAuthorizer": {
+      "description": "Type and name of the identity credential provider",
+      "properties": {
+        "CredentialProviderName": {
+          "description": "When the backend service uses identity and permissions (Identity) as outbound credentials, specify the credential management name.\nIf the `Outbound.AuthorizerType` parameter is set to Identity, this parameter is required.",
+          "type": "string"
+        },
+        "ProviderType": {
+          "description": "When the backend service uses identity and permissions (Identity) as outbound credentials, credential management type. Options:\n- ApiKey: Use API Key credentials\n- Oauth2M2m: Use OAuth Client credentials\nIf the `Outbound.AuthorizerType` parameter is set to Identity, this parameter must be provided",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "OutboundAuthorizerConfigurationAuthorizerKeyAuth": {
+      "description": "Location of the API Key in the request, parameter name, and list of credentials.",
+      "properties": {
+        "ApiKeyLocation": {
+          "description": "Location where the API Key is passed when the backend service uses API Key as outbound credentials. Values:\n- HEADER: Currently, only HEADER is supported.\nIf the `Outbound.AuthorizerType` parameter is set to ApiKey, this parameter must be provided.",
+          "type": "string"
+        },
+        "ApiKeys": {
+          "description": "API Key value when backend service uses API Key as outbound credentials. Options:\n- Parameter - N: Indicates the sequence number of the APIKey value, range: 1–5\n- Use \u0026 to separate multiple field names\n- If not specified, a random string is generated by default\nRequired if `Outbound.AuthorizerType` is set to ApiKey.",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/OutboundAuthorizerConfigurationAuthorizerKeyAuthApiKeysItem",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "Parameter": {
+          "description": "Parameter name in the request header for the API Key when backend service uses API Key as outbound credentials.\nRequired if `Outbound.AuthorizerType` is set to ApiKey.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "OutboundAuthorizerConfigurationAuthorizerKeyAuthApiKeysItem": {
+      "description": "When the backend service uses API Key as outbound credentials, specify the API Key value. Value:\n- Parameter - N: indicates the APIKey value index, range: 1–5.\n- Separate multiple field names with \u0026.\n- If not specified, a random string is generated by default.\n::: tip\nIf the `Outbound****.AuthorizerType` parameter is set to ApiKey, this parameter is required\n:::",
+      "properties": {
+        "Key": {
+          "description": "API Key value when backend service uses API Key as outbound credentials. Options:\n- Parameter - N: Indicates the sequence number of the APIKey value, range: 1–5\n- Use \u0026 to separate multiple field names\n- If not specified, a random string is generated by default\nRequired if `Outbound.AuthorizerType` is set to ApiKey.",
+          "type": "string"
+        },
+        "Name": {
+          "description": "When the backend service uses API Key as outbound credentials, specify the API Key name. Value:\n- String length: 4 to 64 characters.\n- Consists of letters, numbers, '-', and '_'.\n- Separate multiple field names with \u0026.\nIf the `Outbound.AuthorizerType` parameter is set to ApiKey, this parameter is required.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Name"
+      ],
+      "type": "object"
+    },
+    "ProtocolConfiguration": {
+      "description": "Input configuration for HTTP to MCP conversion and protocol transformation information returned by the service",
+      "properties": {
+        "HttpApiConfiguration": {
+          "$ref": "#/definitions/ProtocolConfigurationHttpApiConfiguration",
+          "description": "Interface description type and Base64-encoded content specified when creating an HTTP-to-MCP service.",
+          "type": "object"
+        },
+        "ProtocolConvertConfiguration": {
+          "description": "When MCP service backend type is HTTP, parsing results based on interface information",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ProtocolConfigurationHttpApiConfiguration": {
+      "description": "Interface description type and Base64-encoded content specified when creating an HTTP-to-MCP service.",
+      "properties": {
+        "Configuration": {
+          "description": "API information for the MCP service, such as Swagger JSON, must be Base64 encoded.\nConfigure this parameter only when the MCP service access method (parameter ProtocolType) is 'HTTP to MCP'.",
+          "type": "string"
+        },
+        "Type": {
+          "description": "When the backend interface is HTTP, display format of the backend interface. Options: Swagger\nRequired when `ProtocolType` is HTTP",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TagsItem": {
+      "description": "User tags attached when creating MCP service.",
+      "properties": {
+        "Key": {
+          "description": "User tag key, 1 to 128 characters. Cannot use volc: or sys: as prefixes",
+          "type": "string"
+        },
+        "Value": {
+          "description": "User tag value, up to 256 characters, can be empty.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "Provides MCP services externally through the AgentKit gateway, managing backend, protocol, network, and identity authentication configurations.",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/Name",
+      "/properties/Status",
+      "/properties/GatewayInstanceId",
+      "/properties/ProjectName",
+      "/properties/WorkspaceId",
+      "/properties/Tags"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "agentkit:CreateMCPService",
+        "agentkit:GetMCPService"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "agentkit:DeleteMCPService",
+        "agentkit:GetMCPService"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "agentkit:ListMCPServices"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "agentkit:GetMCPService"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "agentkit:UpdateMCPService",
+        "agentkit:GetMCPService"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/MCPServiceId"
+  ],
+  "properties": {
+    "AssociatedMCPToolsets": {
+      "description": "List of MCP toolkits associated with the MCP service",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/AssociatedMCPToolsetsItem",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "BackendAccessType": {
+      "default": "Public",
+      "description": "Network type for the dedicated gateway to access backend services. Provide this parameter when using `Domain` backend in `Exclusive` mode.\n- Public: public network access.\n- Private: private network access.",
+      "type": "string"
+    },
+    "BackendConfiguration": {
+      "$ref": "#/definitions/BackendConfiguration",
+      "description": "MCP service backend configuration. Select the corresponding backend configuration according to BackendType.",
+      "type": "object"
+    },
+    "BackendType": {
+      "description": "Backend service type for MCP service. Options:\n- Function: veFaaS function\n- Domain: Fixed domain name\n- ECS: Cloud server\n- VKE: Container service\n- CustomPublic: Public package (NPX/UVX)\n- CustomPrivate: Private package (custom image)\n- CustomZip: ZIP code package deployment",
+      "type": "string"
+    },
+    "CreatedAt": {
+      "description": "MCP service creation time",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "DeploymentFailure": {
+      "$ref": "#/definitions/DeploymentFailure",
+      "description": "Reason for MCP service deployment failure. Returned only when the failure reason can be identified",
+      "type": "object"
+    },
+    "EgressServiceEnabled": {
+      "description": "Whether the dedicated gateway enables outbound services; default is false.",
+      "type": "boolean"
+    },
+    "FailedLogFileUrl": {
+      "description": "Log file download URL for MCP service deployment failures. A value is returned only when the MCP service status is unavailable (Status is Error) and the backend service is a newly created MCP service (BackendType is CustomPublic or CustomPrivate).",
+      "type": "string"
+    },
+    "GatewayInstanceId": {
+      "description": "MCP service-associated dedicated gateway instance ID\n- Required only when `GatewayMode` is set to `Exclusive`\n- You can obtain the dedicated gateway instance ID in the AgentKit console under 'Gateway \u003e Gateway Instances \u003e Dedicated Gateway'",
+      "type": "string"
+    },
+    "GatewayInstanceName": {
+      "description": "Name of the dedicated gateway instance associated with the MCP service. This parameter is returned only when `GatewayMode` is set to `Exclusive`.",
+      "type": "string"
+    },
+    "GatewayMode": {
+      "description": "MCP service gateway mode. \n- Shared (default): Shared gateway. \n- Exclusive: Dedicated gateway.",
+      "type": "string"
+    },
+    "InboundAuthorizerConfiguration": {
+      "$ref": "#/definitions/InboundAuthorizerConfiguration",
+      "description": "Inbound authentication configuration used to access the MCP service.",
+      "type": "object"
+    },
+    "InstanceConfiguration": {
+      "$ref": "#/definitions/InstanceConfiguration",
+      "description": "Instance CPU, memory, concurrency, and scaling specifications adjusted only during updates. The GetMCPService API does not provide this field.",
+      "type": "object"
+    },
+    "MCPServiceId": {
+      "description": "MCP service ID",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "Name": {
+      "description": "MCP service name. Requirements:\n- String length: 4–64 characters\n- Consists of letters, numbers, '-', and '_'",
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "NetworkConfiguration": {
+      "$ref": "#/definitions/NetworkConfiguration",
+      "description": "Required public and private network access and VPC configuration",
+      "type": "object"
+    },
+    "NetworkConfigurations": {
+      "description": "MCP service network configuration details",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/NetworkConfigurationsItem",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "OutboundAuthorizerConfiguration": {
+      "$ref": "#/definitions/OutboundAuthorizerConfiguration",
+      "description": "Outbound credential configuration used when MCP service accesses the backend.",
+      "type": "object"
+    },
+    "Path": {
+      "description": "Access path for the MCP service.",
+      "type": "string"
+    },
+    "ProjectName": {
+      "description": "Project name",
+      "semantic": "projectName",
+      "type": "string"
+    },
+    "ProtocolConfiguration": {
+      "$ref": "#/definitions/ProtocolConfiguration",
+      "description": "Input configuration for HTTP-to-MCP and protocol conversion information returned by the service.",
+      "type": "object"
+    },
+    "ProtocolType": {
+      "description": "MCP service access method. Options:\n- HTTP: HTTP-to-MCP\n- MCP: Direct MCP access",
+      "type": "string"
+    },
+    "RoleName": {
+      "description": "IAM role name bound to the MCP service.",
+      "type": "string"
+    },
+    "Status": {
+      "description": "MCP service status. Values:\n- Ready: Running.\n- Creating: Creating.\n- Updating: Updating.\n- Deleting: Deleting.\n- Error: Unavailable.",
+      "semantic": "status",
+      "type": "string"
+    },
+    "Tags": {
+      "description": "User tags attached when creating MCP service.",
+      "elementIdentifier": [
+        "/Key"
+      ],
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/TagsItem",
+        "type": "object"
+      },
+      "semantic": "tags",
+      "type": "array",
+      "uniqueItems": true
+    },
+    "UpdatedAt": {
+      "description": "Last updated time of the MCP service.",
+      "semantic": "updatedTime",
+      "type": "string"
+    },
+    "WorkspaceId": {
+      "description": "Workspace ID of the resource. If not provided, the legacy process is used",
+      "maxLength": 255,
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/AssociatedMCPToolsets",
+    "/properties/CreatedAt",
+    "/properties/DeploymentFailure",
+    "/properties/EgressServiceEnabled",
+    "/properties/FailedLogFileUrl",
+    "/properties/GatewayInstanceName",
+    "/properties/MCPServiceId",
+    "/properties/NetworkConfigurations",
+    "/properties/Status",
+    "/properties/UpdatedAt",
+    "/properties/BackendConfiguration/CustomMCPConfiguration/FunctionId",
+    "/properties/BackendConfiguration/CustomMCPConfiguration/FunctionName",
+    "/properties/ProtocolConfiguration/ProtocolConvertConfiguration",
+    "/properties/InboundAuthorizerConfiguration/Authorizer/IdentityAuthorizer",
+    "/properties/OutboundAuthorizerConfiguration/Authorizer/CustomJwtAuthorizer",
+    "/properties/InboundAuthorizerConfiguration/Authorizer/KeyAuth/ApiKeys/*/Key",
+    "/properties/OutboundAuthorizerConfiguration/Authorizer/KeyAuth/ApiKeys/*/Key"
+  ],
+  "required": [
+    "BackendType",
+    "InboundAuthorizerConfiguration",
+    "Name",
+    "Path",
+    "ProtocolType",
+    "Tags"
+  ],
+  "tagging": {
+    "tagOnCreate": true,
+    "taggable": true
+  },
+  "typeName": "Volcengine::AgentKit::MCPService",
+  "writeOnlyProperties": [
+    "/properties/BackendConfiguration/CustomMCPConfiguration/PrivatePackage/Envs/*/Value",
+    "/properties/BackendConfiguration/CustomMCPConfiguration/ZipPackage/Envs/*/Value",
+    "/properties/BackendConfiguration/CustomMCPConfiguration/PublicPackage/RawConfig",
+    "/properties/BackendConfiguration/CustomConfiguration/TlsSettings",
+    "/properties/ProtocolConfiguration/HttpApiConfiguration",
+    "/properties/InstanceConfiguration",
+    "/properties/NetworkConfiguration/VpcConfiguration/SecurityGroupIds"
+  ]
+}

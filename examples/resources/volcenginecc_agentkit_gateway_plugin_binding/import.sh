@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_agentkit_gateway_plugin_binding.example "gateway_plugin_binding_id"

@@ -1331,3 +1331,123 @@ resource_schema "volcengine_cloudtrail_trail" {
 resource_schema "volcengine_securitycenter_baseline_check_config" {
   cloudcontrol_type_name = "Volcengine::SecurityCenter::BaselineCheckConfig"
 }
+
+resource_schema "volcengine_agentkit_api_key" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::APIKey"
+}
+
+resource_schema "volcengine_agentkit_gateway_consumer" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::GatewayConsumer"
+}
+
+resource_schema "volcengine_agentkit_gateway_consumer_api_key" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::GatewayConsumerAPIKey"
+}
+
+resource_schema "volcengine_agentkit_workspace_member" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::WorkspaceMember"
+}
+
+resource_schema "volcengine_agentkit_e2b_api_key" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::E2BAPIKey"
+}
+
+resource_schema "volcengine_agentkit_environment" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::Environment"
+}
+
+resource_schema "volcengine_agentkit_gateway_plugin_binding" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::GatewayPluginBinding"
+}
+
+resource_schema "volcengine_agentkit_memory_store" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::MemoryStore"
+}
+
+resource_schema "volcengine_agentkit_knowledge_base" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::KnowledgeBase"
+}
+
+resource_schema "volcengine_agentkit_memory_collection" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::MemoryCollection"
+}
+
+resource_schema "volcengine_agentkit_session_store" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::SessionStore"
+}
+
+resource_schema "volcengine_agentkit_agent" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::Agent"
+}
+
+resource_schema "volcengine_agentkit_runtime" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::Runtime"
+}
+
+resource_schema "volcengine_agentkit_tool" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::Tool"
+}
+
+resource_schema "volcengine_agentkit_session" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::Session"
+}
+
+resource_schema "volcengine_agentkit_mcp_service" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::MCPService"
+}
+
+resource_schema "volcengine_agentkit_mcp_toolset" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::MCPToolset"
+}
+
+resource_schema "volcengine_agentkit_workspace" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::Workspace"
+}
+
+resource_schema "volcengine_agentkit_gateway" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::Gateway"
+}
+
+resource_schema "volcengine_agentkit_model_gateway" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::ModelGateway"
+}
+
+resource_schema "volcengine_agentkit_model_gateway_provider" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::ModelGatewayProvider"
+}
+
+resource_schema "volcengine_agentkit_model_gateway_consumer_config" {
+  cloudcontrol_type_name = "Volcengine::AgentKit::ModelGatewayConsumerConfig"
+}
+
+resource_schema "volcengine_cp_workspace" {
+  cloudcontrol_type_name = "Volcengine::CP::Workspace"
+}
+
+resource_schema "volcengine_cp_pipeline" {
+  cloudcontrol_type_name = "Volcengine::CP::Pipeline"
+}
+
+resource_schema "volcengine_id_workload_identity" {
+  cloudcontrol_type_name = "Volcengine::ID::WorkloadIdentity"
+}
+
+resource_schema "volcengine_id_user_pool_client" {
+  cloudcontrol_type_name = "Volcengine::ID::UserPoolClient"
+}
+
+resource_schema "volcengine_id_user" {
+  cloudcontrol_type_name = "Volcengine::ID::User"
+}
+
+resource_schema "volcengine_id_identity_provider_oauth" {
+  cloudcontrol_type_name = "Volcengine::ID::IdentityProviderOAuth"
+}
+
+resource_schema "volcengine_id_policy" {
+  cloudcontrol_type_name = "Volcengine::ID::Policy"
+}
+
+resource_schema "volcengine_redis_ssl" {
+  cloudcontrol_type_name = "Volcengine::Redis::Ssl"
+}

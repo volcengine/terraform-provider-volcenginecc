@@ -1,0 +1,130 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/AllowedResourceOauth2ReturnUrls",
+    "/properties/Category",
+    "/properties/Description",
+    "/properties/MetaData",
+    "/properties/Name",
+    "/properties/WorkloadPoolName"
+  ],
+  "definitions": {
+    "MetaDataEntry": {
+      "description": "Additional identity attributes",
+      "properties": {
+        "Key": {
+          "description": "Metadata key.",
+          "type": "string"
+        },
+        "Values": {
+          "description": "The list of values corresponding to this key.",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "Key"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "CreateWorkloadIdentity API.",
+  "handlers": {
+    "create": {
+      "permissions": [
+        "id:CreateWorkloadIdentity",
+        "id:GetWorkloadIdentity"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "id:DeleteWorkloadIdentity",
+        "id:GetWorkloadIdentity"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "id:GetWorkloadIdentity"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/WorkloadPoolName",
+    "/properties/Name"
+  ],
+  "properties": {
+    "AllowedResourceOauth2ReturnUrls": {
+      "description": "AllowedResourceOauth2ReturnUrls parameter.",
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Category": {
+      "description": "Category parameter.",
+      "type": "string"
+    },
+    "CreatedAt": {
+      "description": "CreatedAt field.",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "Description": {
+      "description": "Description parameter.",
+      "semantic": "description",
+      "type": "string"
+    },
+    "MetaData": {
+      "description": "Metadata associated with the workload identity.",
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/MetaDataEntry",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Name": {
+      "description": "Name parameter.",
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "Source": {
+      "description": "Source of the workload identity.",
+      "type": "string"
+    },
+    "Trn": {
+      "description": "Trn field.",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "UpdatedAt": {
+      "description": "UpdatedAt field.",
+      "semantic": "updatedTime",
+      "type": "string"
+    },
+    "WorkloadPoolName": {
+      "description": "WorkloadPoolName parameter.",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/CreatedAt",
+    "/properties/Source",
+    "/properties/Trn",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "Name"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::ID::WorkloadIdentity"
+}

@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_agentkit_workspace_member.example "workspace_id|user_id"

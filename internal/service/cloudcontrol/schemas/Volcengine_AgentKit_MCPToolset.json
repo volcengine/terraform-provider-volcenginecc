@@ -1,0 +1,875 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/GatewayInstanceId",
+    "/properties/GatewayMode",
+    "/properties/Name",
+    "/properties/Path",
+    "/properties/ProjectName",
+    "/properties/Tags",
+    "/properties/WorkspaceId"
+  ],
+  "definitions": {
+    "AssociatedRuntimesItem": {
+      "description": "Associated agent runtime.",
+      "properties": {
+        "Id": {
+          "description": "Runtime ID",
+          "type": "string"
+        },
+        "Name": {
+          "description": "Runtime name.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AuthorizerConfiguration": {
+      "description": "Toolkit inbound authentication configuration.",
+      "properties": {
+        "Authorizer": {
+          "$ref": "#/definitions/AuthorizerConfigurationAuthorizer",
+          "description": "JWT or API Key configuration corresponding to the selected authentication method",
+          "type": "object"
+        },
+        "AuthorizerType": {
+          "description": "MCP toolkit inbound authentication security type. Options:\n- ApiKey: Authenticate with API Key.\n- CustomJWT: Authenticate with OAuth JWT.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "AuthorizerType"
+      ],
+      "type": "object"
+    },
+    "AuthorizerConfigurationAuthorizer": {
+      "description": "JWT or API Key configuration corresponding to the selected authentication method.",
+      "properties": {
+        "CustomJwtAuthorizer": {
+          "$ref": "#/definitions/AuthorizerConfigurationAuthorizerCustomJwtAuthorizer",
+          "description": "Authentication service address when using OAuth JWT for inbound identity authentication.\n::: tip\nRequired when `AuthorizerType` is set to CustomJWT.\n:::",
+          "type": "object"
+        },
+        "IdentityAuthorizer": {
+          "$ref": "#/definitions/AuthorizerConfigurationAuthorizerIdentityAuthorizer",
+          "description": "Authentication provider configuration",
+          "type": "object"
+        },
+        "KeyAuth": {
+          "$ref": "#/definitions/AuthorizerConfigurationAuthorizerKeyAuth",
+          "description": "API Key transmission location for inbound authentication. Options:\n- HEADER: Only Header is currently supported.\n::: tip\nRequired when `AuthorizerType` is set to ApiKey.\n:::",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "AuthorizerConfigurationAuthorizerCustomJwtAuthorizer": {
+      "description": "Authentication service address when using OAuth JWT for inbound identity authentication.\n::: tip\nRequired when `AuthorizerType` is set to CustomJWT.\n:::",
+      "properties": {
+        "AllowedClients": {
+          "description": "List of clients allowed to access when using OAuth JWT for inbound authentication.\n::: tip\nRequired when `AuthorizerType` is set to CustomJWT.\n:::",
+          "insertionOrder": true,
+          "items": {
+            "description": "Allowed client identifiers.",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "DiscoveryUrl": {
+          "description": "Authentication service address when using OAuth JWT for inbound identity authentication.\n::: tip\nRequired when `AuthorizerType` is set to CustomJWT.\n:::",
+          "type": "string"
+        }
+      },
+      "required": [
+        "DiscoveryUrl"
+      ],
+      "type": "object"
+    },
+    "AuthorizerConfigurationAuthorizerIdentityAuthorizer": {
+      "description": "Authentication provider configuration",
+      "properties": {
+        "CredentialProviderName": {
+          "description": "Credential provider name.",
+          "type": "string"
+        },
+        "ProjectName": {
+          "description": "Project name of the credential provider.",
+          "type": "string"
+        },
+        "ProviderType": {
+          "description": "Identity provider type",
+          "type": "string"
+        },
+        "WorkspaceId": {
+          "description": "Workspace ID of the credential provider",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AuthorizerConfigurationAuthorizerKeyAuth": {
+      "description": "API Key transmission location for inbound authentication. Options:\n- HEADER: Only Header is currently supported.\n::: tip\nRequired when `AuthorizerType` is set to ApiKey.\n:::",
+      "properties": {
+        "ApiKeyLocation": {
+          "description": "API Key transmission location for inbound authentication. Options:\n- HEADER: Only Header is currently supported.\n::: tip\nRequired when `AuthorizerType` is set to ApiKey.\n:::",
+          "type": "string"
+        },
+        "ApiKeys": {
+          "description": "API Key name for inbound authentication.\n- Parameter - N: Indicates the sequence number of the API Key name, range: 1–5.\n- Multiple field names are separated by \u0026.\n- String length: 4–64 characters.\n- Consists of letters, numbers, '-', and '_'.\n::: tip\nRequired when `AuthorizerType` is set to ApiKey.\n:::",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/AuthorizerConfigurationAuthorizerKeyAuthApiKeysItem",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "Parameter": {
+          "description": "APIKey name in the header required to access the MCP toolkit when using API Key for inbound authentication.\n::: tip\nRequired when `AuthorizerType` is set to ApiKey.\n:::",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ApiKeys"
+      ],
+      "type": "object"
+    },
+    "AuthorizerConfigurationAuthorizerKeyAuthApiKeysItem": {
+      "description": "API Key entries used for inbound authentication.",
+      "properties": {
+        "Key": {
+          "description": "API Key value for inbound authentication using API Key\n- Parameter - N: Indicates the API Key value sequence number, range: 1–5\n- Use \u0026 to separate multiple field names\n- If not specified, a random string is generated by default\n::: tip\nRequired when `AuthorizerType` is set to ApiKey\n:::",
+          "type": "string"
+        },
+        "Name": {
+          "description": "APIKey name used for inbound authentication with API Key.\n- Parameter - N: indicates the sequence number of the APIKey name, value range: 1–5.\n- Separate multiple field names with \u0026.\n- String length: 4–64 characters.\n- Consists of letters, numbers, '-', and '_'.\n::: tip\nRequired when `AuthorizerType` is set to ApiKey.\n:::",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Name"
+      ],
+      "type": "object"
+    },
+    "MCPServiceToolsItem": {
+      "description": "Tool definition for a single MCP service in the toolset",
+      "properties": {
+        "MCPServiceId": {
+          "description": "MCP service ID associated with the current toolset",
+          "type": "string"
+        },
+        "Tools": {
+          "description": "Tool configuration JSON string for UpdateMCPTools, such as {\"Version\":\"\u003cversion\u003e\",\"Name\":\"\u003cname\u003e\",\"Tools\":[...]}; Version/Name/Tools and tool items must comply with the service contract, not Swagger text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "MCPServiceId"
+      ],
+      "type": "object"
+    },
+    "MCPServicesInboundAuthAuthorizerCustomJwtAuthorizer": {
+      "description": "JWT authentication configuration for the associated service.",
+      "properties": {
+        "AllowedClients": {
+          "description": "Allowed client identifier list",
+          "insertionOrder": false,
+          "items": {
+            "description": "Client identifier",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "DiscoveryUrl": {
+          "description": "JWT authentication service discovery address.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "MCPServicesInboundAuthAuthorizerKeyAuthApiKeysItem": {
+      "description": "API Key name returned by the associated service",
+      "properties": {
+        "Name": {
+          "description": "API Key name",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "MCPServicesInboundAuthorizerConfiguration": {
+      "description": "Inbound authentication configuration for the associated MCP service (read-only)",
+      "properties": {
+        "Authorizer": {
+          "$ref": "#/definitions/MCPServicesInboundAuthorizerConfigurationAuthorizer",
+          "description": "Inbound authentication details for the associated service.",
+          "type": "object"
+        },
+        "AuthorizerType": {
+          "description": "Inbound authentication type for the associated service",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "MCPServicesInboundAuthorizerConfigurationAuthorizer": {
+      "description": "Inbound authentication details for the associated service.",
+      "properties": {
+        "CustomJwtAuthorizer": {
+          "$ref": "#/definitions/MCPServicesInboundAuthAuthorizerCustomJwtAuthorizer",
+          "description": "JWT authentication configuration associated with the service.",
+          "type": "object"
+        },
+        "IdentityAuthorizer": {
+          "$ref": "#/definitions/AuthorizerConfigurationAuthorizerIdentityAuthorizer",
+          "description": "Identity provider configuration for the associated service",
+          "type": "object"
+        },
+        "KeyAuth": {
+          "$ref": "#/definitions/MCPServicesInboundAuthorizerConfigurationAuthorizerKeyAuth",
+          "description": "API Key authentication configuration for the associated service.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "MCPServicesInboundAuthorizerConfigurationAuthorizerKeyAuth": {
+      "description": "API Key authentication configuration for the associated service",
+      "properties": {
+        "ApiKeyLocation": {
+          "description": "API Key transmission location",
+          "type": "string"
+        },
+        "ApiKeys": {
+          "description": "API Key name list for the associated service (excluding key values)",
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/MCPServicesInboundAuthAuthorizerKeyAuthApiKeysItem",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "Parameter": {
+          "description": "Parameter name for transmitting the API Key",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "MCPServicesItem": {
+      "description": "Single MCP service and tool selection associated with the toolkit.",
+      "properties": {
+        "BackendType": {
+          "description": "Backend type of the associated MCP service (read-only).",
+          "type": "string"
+        },
+        "CanDelete": {
+          "description": "Allow deletion of the MCP service (read-only)",
+          "type": "boolean"
+        },
+        "CreatedAt": {
+          "description": "Creation time of the associated MCP service.",
+          "type": "string"
+        },
+        "Description": {
+          "description": "Description of the associated MCP service.",
+          "type": "string"
+        },
+        "GatewayInstanceId": {
+          "description": "Gateway instance ID of the associated MCP service (read-only).",
+          "type": "string"
+        },
+        "GatewayMode": {
+          "description": "Gateway mode to which the associated MCP service belongs (read-only).",
+          "type": "string"
+        },
+        "GatewayType": {
+          "description": "Gateway type to which the associated MCP service belongs (read-only).",
+          "type": "string"
+        },
+        "InboundAuthorizerConfiguration": {
+          "$ref": "#/definitions/MCPServicesInboundAuthorizerConfiguration",
+          "description": "Inbound authentication configuration for the associated MCP service (read-only)",
+          "type": "object"
+        },
+        "InboundAuthorizerConfigurationList": {
+          "description": "Inbound authentication configuration list associated with the MCP service; only returns the key name",
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/MCPServicesInboundAuthorizerConfiguration",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "IsAllTools": {
+          "description": "Include all tools under the MCP service",
+          "type": "boolean"
+        },
+        "MCPServiceId": {
+          "description": "MCP service ID",
+          "type": "string"
+        },
+        "MCPTools": {
+          "description": "Tools selected for this service in the current toolset. Tool name, description, and string tags are filled in based on MCPServiceId.",
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/MCPServicesMCPToolsItem",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "Name": {
+          "description": "Name of the associated MCP service",
+          "type": "string"
+        },
+        "NetworkConfigurations": {
+          "description": "Network configuration information for the associated service (read-only)",
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/MCPServicesNetworkConfigurationsItem",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "Path": {
+          "description": "Access path for the associated MCP service",
+          "type": "string"
+        },
+        "ProjectName": {
+          "description": "Project name of the associated MCP service.",
+          "type": "string"
+        },
+        "ProtocolConfiguration": {
+          "$ref": "#/definitions/MCPServicesProtocolConfiguration",
+          "description": "Protocol configuration for the associated MCP service.",
+          "type": "object"
+        },
+        "ProtocolType": {
+          "description": "Protocol type of the associated MCP service.",
+          "type": "string"
+        },
+        "SourceId": {
+          "description": "Source ID of the associated MCP service.",
+          "type": "string"
+        },
+        "SourceType": {
+          "description": "Source type of the associated MCP service.",
+          "type": "string"
+        },
+        "Status": {
+          "description": "Status of the associated MCP service",
+          "type": "string"
+        },
+        "Tags": {
+          "description": "Tags associated with the MCP service (read-only)",
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/MCPServicesTagsItem",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "UpdatedAt": {
+          "description": "Update time of the associated MCP service.",
+          "type": "string"
+        },
+        "WorkspaceId": {
+          "description": "Workspace ID of the associated MCP service (read-only).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "IsAllTools",
+        "MCPServiceId"
+      ],
+      "type": "object"
+    },
+    "MCPServicesMCPToolsItem": {
+      "description": "A tool selected from the MCP service",
+      "properties": {
+        "Description": {
+          "description": "Description of the MCP tool.",
+          "type": "string"
+        },
+        "Name": {
+          "description": "MCP tool name.",
+          "type": "string"
+        },
+        "Tags": {
+          "description": "String tag array for the selected MCP tool",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        }
+      },
+      "required": [
+        "Name"
+      ],
+      "type": "object"
+    },
+    "MCPServicesNetworkConfigurationsItem": {
+      "description": "Network type, access endpoint, and VPC configuration for the associated service.",
+      "properties": {
+        "EnableSharedInternetAccess": {
+          "description": "Enable shared public network access",
+          "type": "boolean"
+        },
+        "Endpoint": {
+          "description": "Endpoint to access",
+          "type": "string"
+        },
+        "NetworkType": {
+          "description": "Access type returned by the service: public/private. Orchestration supports compatibility with Public/Private and other capitalization variations.",
+          "type": "string"
+        },
+        "VpcConfiguration": {
+          "$ref": "#/definitions/MCPServicesNetworkConfigurationsVpcConfiguration",
+          "description": "VPC network configuration for the associated service",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "MCPServicesNetworkConfigurationsVpcConfiguration": {
+      "description": "VPC configuration for the associated service",
+      "properties": {
+        "SecurityGroupIds": {
+          "description": "List of security group IDs used for VPC network configuration.",
+          "insertionOrder": false,
+          "items": {
+            "description": "Security group ID",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "SubnetIds": {
+          "description": "Subnet ID list",
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "VpcId": {
+          "description": "VPC ID.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "MCPServicesProtocolConfiguration": {
+      "description": "Protocol configuration for the associated MCP service.",
+      "properties": {
+        "ProtocolConvertConfiguration": {
+          "description": "Protocol conversion configuration for the associated MCP service",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "MCPServicesTagsItem": {
+      "description": "Tags associated with the MCP service.",
+      "properties": {
+        "Key": {
+          "description": "Tag key",
+          "type": "string"
+        },
+        "Type": {
+          "description": "Tag type.",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Tag value.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "NetworkConfiguration": {
+      "description": "Public and private network access configuration for the toolset.",
+      "properties": {
+        "EnablePrivateNetwork": {
+          "description": "Enable runtime private network access capability. Options:\n- true: enabled\n- false (default): disabled\n::: tip\nYou must specify either the `EnablePrivateNetwork` or `EnablePublicNetwork` parameter.\n:::",
+          "type": "boolean"
+        },
+        "EnablePublicNetwork": {
+          "description": "Enable public network access at runtime. Options:\n- true (default): Enabled\n- false: Disabled\n::: tip\nEither `EnablePrivateNetwork` or `EnablePublicNetwork` must be provided.\n:::",
+          "type": "boolean"
+        },
+        "VpcConfiguration": {
+          "$ref": "#/definitions/NetworkConfigurationVpcConfiguration",
+          "description": "Private network ID.\n::: tip\nRequired when `EnablePrivateNetwork` is set to true.\n:::",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "NetworkConfigurationVpcConfiguration": {
+      "description": "Private network ID.\n::: tip\nRequired when `EnablePrivateNetwork` is set to true.\n:::",
+      "properties": {
+        "SecurityGroupIds": {
+          "description": "Security group ID list used for VPC network configuration.",
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "SubnetIds": {
+          "description": "Subnet ID list. Only one subnet ID can be specified per availability zone.\n- Parameter N: value range 1–5.\n::: tip\nRequired when `EnablePrivateNetwork` is set to true.\n:::",
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "VpcId": {
+          "description": "Private network ID.\n::: tip\nRequired when `EnablePrivateNetwork` is set to true.\n:::",
+          "type": "string"
+        }
+      },
+      "required": [
+        "VpcId"
+      ],
+      "type": "object"
+    },
+    "NetworkConfigurationsItem": {
+      "description": "Toolset network access type and its access endpoint",
+      "properties": {
+        "EnableSharedInternetAccess": {
+          "description": "Enable shared public network access",
+          "type": "boolean"
+        },
+        "Endpoint": {
+          "description": "Endpoint to access",
+          "type": "string"
+        },
+        "NetworkType": {
+          "description": "Access type returned by the service: public/private. Orchestration supports compatibility with Public/Private and other capitalization variations.",
+          "type": "string"
+        },
+        "VpcConfiguration": {
+          "$ref": "#/definitions/NetworkConfigurationsVpcConfiguration",
+          "description": "VPC network configuration information.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "NetworkConfigurationsVpcConfiguration": {
+      "description": "VPC network configuration information",
+      "properties": {
+        "SecurityGroupIds": {
+          "description": "List of security group IDs used for VPC network configuration.",
+          "insertionOrder": false,
+          "items": {
+            "description": "Security group ID",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "SubnetIds": {
+          "description": "Subnet ID list",
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "VpcId": {
+          "description": "VPC ID.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TagsItem": {
+      "description": "Resource tags.",
+      "properties": {
+        "Key": {
+          "description": "User tag key. Length: 1–128 characters. System-reserved prefixes cannot be used for custom tags.",
+          "type": "string"
+        },
+        "Type": {
+          "description": "Tag type.\n- system: System tag\n- custom: User tag",
+          "type": "string"
+        },
+        "Value": {
+          "description": "User tag values added to the resource\n- Parameter - N: Indicates the tag value sequence number, range: 1–50\n- Use \u0026 to separate multiple tag values\n\nNaming rules:\n- Can only contain letters, numbers, spaces, and English symbols '_', '.', ':', '/', '=', '+', '-', '@'\n- Can be empty; length limit: 0–256 characters",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key"
+      ],
+      "type": "object"
+    },
+    "ToolsetAuthorizerConfigurationItem": {
+      "description": "An inbound authentication configuration of the toolset.",
+      "properties": {
+        "Authorizer": {
+          "$ref": "#/definitions/MCPServicesInboundAuthorizerConfigurationAuthorizer",
+          "description": "Inbound authentication details, excluding API Key values.",
+          "type": "object"
+        },
+        "AuthorizerType": {
+          "description": "Inbound authentication type",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "description": "AgentKit MCP toolkit provides selected MCP services and tools to the runtime based on access path.",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/Name",
+      "/properties/Status",
+      "/properties/ProjectName",
+      "/properties/WorkspaceId",
+      "/properties/GatewayInstanceId",
+      "/properties/Tags"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "agentkit:CreateMCPToolset",
+        "agentkit:GetMCPToolset",
+        "agentkit:ListMCPTools",
+        "agentkit:ListMCPToolsetTools"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "agentkit:DeleteMCPToolset",
+        "agentkit:GetMCPToolset"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "agentkit:ListMCPToolsets"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "agentkit:GetMCPToolset",
+        "agentkit:ListMCPTools",
+        "agentkit:ListMCPToolsetTools"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "agentkit:UpdateMCPToolset",
+        "agentkit:GetMCPToolset",
+        "agentkit:ListMCPTools",
+        "agentkit:UpdateMCPTools",
+        "agentkit:ListMCPToolsetTools"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/MCPToolsetId"
+  ],
+  "properties": {
+    "AssociatedRuntimes": {
+      "description": "Associated runtime information.",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/AssociatedRuntimesItem",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "AuthorizerConfiguration": {
+      "$ref": "#/definitions/AuthorizerConfiguration",
+      "description": "Inbound authentication configuration for the toolset.",
+      "type": "object"
+    },
+    "AuthorizerConfigurationList": {
+      "description": "List of inbound authentication configurations for the toolset. Only the key names are returned.",
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/ToolsetAuthorizerConfigurationItem",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "CreatedAt": {
+      "description": "Creation time of the MCP toolset.",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "GatewayInstanceId": {
+      "description": "Dedicated gateway instance ID associated with the MCP toolkit\n- Required only when `GatewayMode` is set to `Exclusive`\n- You can obtain the dedicated gateway instance ID in the AgentKit console under 'Gateway \u003e Gateway Instances \u003e Dedicated Gateway'",
+      "type": "string"
+    },
+    "GatewayInstanceName": {
+      "description": "Name of the dedicated gateway instance, returned only in dedicated gateway mode.",
+      "type": "string"
+    },
+    "GatewayMode": {
+      "description": "MCP toolset gateway mode.\n- Shared (default): Shared gateway\n- Exclusive: Dedicated gateway",
+      "type": "string"
+    },
+    "MCPServiceTools": {
+      "description": "Tool configuration for each associated service in the current toolkit. Specify the service by MCPServiceId. Tools is a tool configuration JSON string containing Version, Name, and Tools fields, not Swagger/OpenAPI text. Omit or pass an empty array when creating; omitting an item does not delete the service definition.",
+      "elementIdentifier": [
+        "/MCPServiceId"
+      ],
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/MCPServiceToolsItem",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "MCPServices": {
+      "description": "MCP service and tool selection associated with the toolset",
+      "elementIdentifier": [
+        "/MCPServiceId"
+      ],
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/MCPServicesItem",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "MCPToolsetId": {
+      "description": "MCP toolkit ID",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "Mode": {
+      "description": "Retrieval mode for calling tools in the toolkit\n- AllTools: Returns all tools\n- SemanticSearch: Semantic search, matches tools by semantics\n- TagSearch: Tag search, precisely searches tools by tag",
+      "type": "string"
+    },
+    "Name": {
+      "description": "MCP toolset name.\n- String length: 4–64 characters\n- Consists of letters, numbers, '-', and '_'",
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "NetworkConfiguration": {
+      "$ref": "#/definitions/NetworkConfiguration",
+      "description": "Public and private network access configuration for the toolset. During creation/update, explicitly specified network switches and VPC fields will be read back and checked. It will not return success solely due to a Ready status if it has not taken effect. In-place modification of private network capabilities for Shared gateways requires further verification.",
+      "type": "object"
+    },
+    "NetworkConfigurations": {
+      "description": "MCP toolset network configuration details",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/NetworkConfigurationsItem",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "Path": {
+      "description": "Access path for the MCP toolkit",
+      "type": "string"
+    },
+    "ProjectName": {
+      "description": "Project name.",
+      "semantic": "projectName",
+      "type": "string"
+    },
+    "Status": {
+      "description": "MCP toolset status. Possible values:\n- Ready: Running\n- Creating: Creating\n- Updating: Updating\n- Deleting: Deleting",
+      "semantic": "status",
+      "type": "string"
+    },
+    "Tags": {
+      "description": "Resource tags.",
+      "elementIdentifier": [
+        "/Key"
+      ],
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/TagsItem",
+        "type": "object"
+      },
+      "semantic": "tags",
+      "type": "array",
+      "uniqueItems": true
+    },
+    "UpdatedAt": {
+      "description": "Update time of the MCP toolset.",
+      "semantic": "updatedTime",
+      "type": "string"
+    },
+    "WorkspaceId": {
+      "description": "Workspace ID of the resource. If not provided, the old process is used.",
+      "maxLength": 255,
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/AssociatedRuntimes",
+    "/properties/CreatedAt",
+    "/properties/GatewayInstanceName",
+    "/properties/MCPToolsetId",
+    "/properties/NetworkConfigurations",
+    "/properties/Status",
+    "/properties/UpdatedAt",
+    "/properties/AuthorizerConfigurationList",
+    "/properties/AuthorizerConfiguration/Authorizer/IdentityAuthorizer/ProjectName",
+    "/properties/AuthorizerConfiguration/Authorizer/IdentityAuthorizer/WorkspaceId",
+    "/properties/MCPServices/*/BackendType",
+    "/properties/MCPServices/*/CanDelete",
+    "/properties/MCPServices/*/GatewayInstanceId",
+    "/properties/MCPServices/*/GatewayMode",
+    "/properties/MCPServices/*/GatewayType",
+    "/properties/MCPServices/*/InboundAuthorizerConfiguration",
+    "/properties/MCPServices/*/WorkspaceId",
+    "/properties/MCPServices/*/NetworkConfigurations",
+    "/properties/MCPServices/*/Tags",
+    "/properties/MCPServices/*/Name",
+    "/properties/MCPServices/*/Description",
+    "/properties/MCPServices/*/Status",
+    "/properties/MCPServices/*/Path",
+    "/properties/MCPServices/*/CreatedAt",
+    "/properties/MCPServices/*/UpdatedAt",
+    "/properties/MCPServices/*/ProjectName",
+    "/properties/MCPServices/*/ProtocolType",
+    "/properties/MCPServices/*/SourceId",
+    "/properties/MCPServices/*/SourceType",
+    "/properties/MCPServices/*/ProtocolConfiguration",
+    "/properties/MCPServices/*/InboundAuthorizerConfigurationList"
+  ],
+  "required": [
+    "Name",
+    "Path",
+    "MCPServices",
+    "Mode",
+    "Tags"
+  ],
+  "tagging": {
+    "tagOnCreate": true,
+    "taggable": true
+  },
+  "typeName": "Volcengine::AgentKit::MCPToolset",
+  "writeOnlyProperties": [
+    "/properties/AuthorizerConfiguration/Authorizer/KeyAuth/ApiKeys/*/Key"
+  ]
+}

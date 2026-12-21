@@ -556,13 +556,7 @@ func instanceResource(ctx context.Context) (resource.Resource, error) {
 		//	      "type": "string"
 		//	    },
 		//	    "ChargeType": {
-		//	      "default": "PayByBandwidth",
 		//	      "description": "Public IP billing method. Values:\n- PayByBandwidth (default): Pay-as-you-go—billed by bandwidth cap.\n- PayByTraffic: Pay-as-you-go—billed by actual traffic.\n- PrePaid: Subscription.\n:::tip\nWhen `InstanceChargeType` is set to `PostPaid`, this parameter cannot be set to `PrePaid`.\n:::",
-		//	      "enum": [
-		//	        "PayByBandwidth",
-		//	        "PayByTraffic",
-		//	        "PrePaid"
-		//	      ],
 		//	      "type": "string"
 		//	    },
 		//	    "ISP": {
@@ -583,7 +577,6 @@ func instanceResource(ctx context.Context) (resource.Resource, error) {
 		//	      "type": "string"
 		//	    },
 		//	    "ReleaseWithInstance": {
-		//	      "default": false,
 		//	      "description": "Whether this resource is released when the instance is released.",
 		//	      "type": "boolean"
 		//	    },
@@ -643,14 +636,6 @@ func instanceResource(ctx context.Context) (resource.Resource, error) {
 					Description: "Public IP billing method. Values:\n    - PayByBandwidth (default): Pay-as-you-go—billed by bandwidth cap.\n    - PayByTraffic: Pay-as-you-go—billed by actual traffic.\n    - PrePaid: Subscription.\n  \n  **Note:**\n  When `InstanceChargeType` is set to `PostPaid`, this parameter cannot be set to `PrePaid`.\n  ",
 					Optional:    true,
 					Computed:    true,
-					Default:     stringdefault.StaticString("PayByBandwidth"),
-					Validators: []validator.String{ /*START VALIDATORS*/
-						stringvalidator.OneOf(
-							"PayByBandwidth",
-							"PayByTraffic",
-							"PrePaid",
-						),
-					}, /*END VALIDATORS*/
 					PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
 						stringplanmodifier.UseNonNullStateForUnknown(),
 						stringplanmodifier.RequiresReplaceIfConfigured(),
@@ -691,7 +676,6 @@ func instanceResource(ctx context.Context) (resource.Resource, error) {
 					Description: "Whether this resource is released when the instance is released.",
 					Optional:    true,
 					Computed:    true,
-					Default:     booldefault.StaticBool(false),
 					PlanModifiers: []planmodifier.Bool{ /*START PLAN MODIFIERS*/
 						boolplanmodifier.UseNonNullStateForUnknown(),
 						boolplanmodifier.RequiresReplaceIfConfigured(),

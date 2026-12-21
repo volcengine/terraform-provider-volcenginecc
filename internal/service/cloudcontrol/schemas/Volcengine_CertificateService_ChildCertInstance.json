@@ -190,7 +190,7 @@
     "delete": {
       "permissions": [
         "certificate_service:CertificateDeleteInstance",
-        "certificate_service:CertificateGetInstanceList"
+        "certificate_service:CertificateGetInstance"
       ]
     },
     "list": {

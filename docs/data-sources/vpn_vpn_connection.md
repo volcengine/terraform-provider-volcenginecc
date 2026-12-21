@@ -169,7 +169,6 @@ Read-Only:
 
 Read-Only:
 
-- `enable_bgp` (Boolean) Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.
 - `local_asn` (Number) The ASN of the VPN gateway.
 - `local_bgp_ip` (String) BGP address. Defaults to the first host address of TunnelOptions.N.BGPConfig.TunnelCidr. This address must be an IP address within the IPsec tunnel CIDR block. If EnableTunnelsBgp is set to true, this parameter must be specified.
 - `peer_asn` (Number) ASN of the customer gateway.

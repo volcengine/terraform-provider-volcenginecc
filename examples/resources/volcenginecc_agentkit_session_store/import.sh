@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_agentkit_session_store.example "session_store_id"

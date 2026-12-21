@@ -1,0 +1,93 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ApiKey",
+    "/properties/Comments",
+    "/properties/ConsumerApiKeyName",
+    "/properties/ConsumerId"
+  ],
+  "description": "AgentKit gateway consumer secret.",
+  "handlers": {
+    "create": {
+      "permissions": [
+        "agentkit:CreateGatewayConsumerApiKey",
+        "agentkit:GetGatewayConsumerApiKey"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "agentkit:DeleteGatewayConsumerApiKey",
+        "agentkit:GetGatewayConsumerApiKey"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "agentkit:GetGatewayConsumerApiKey"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ConsumerApiKeyId"
+  ],
+  "properties": {
+    "ApiKey": {
+      "description": "API Key value. Length must be between 1 and 256 characters. Cannot duplicate any other valid API Key value under the same account. If left blank, the system will generate it automatically.",
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Comments": {
+      "description": "API Key remarks. Length must be between 0 and 200 characters. If left blank, no remarks will be set.",
+      "maxLength": 200,
+      "minLength": 0,
+      "type": "string"
+    },
+    "ConsumerApiKeyId": {
+      "description": "Gateway consumer API Key ID.",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "ConsumerApiKeyName": {
+      "description": "API Key name. Supports Chinese, uppercase and lowercase letters, numbers, underscores (_), periods (.), and hyphens (-). Length must be between 1 and 64 characters. Name cannot be changed after creation.",
+      "maxLength": 64,
+      "minLength": 1,
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "ConsumerId": {
+      "description": "Gateway consumer ID. You can query the gateway consumer ID using ListGatewayConsumers.",
+      "type": "string"
+    },
+    "ConsumerName": {
+      "description": "Name of the gateway consumer associated with the API Key.",
+      "type": "string"
+    },
+    "CreatedAt": {
+      "description": "API Key creation time. Standard RFC3339 format.",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "UpdatedAt": {
+      "description": "API Key last updated time. Standard RFC3339 format.",
+      "semantic": "updatedTime",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/ConsumerApiKeyId",
+    "/properties/ConsumerName",
+    "/properties/CreatedAt",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "ConsumerId",
+    "ConsumerApiKeyName"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::AgentKit::GatewayConsumerAPIKey",
+  "writeOnlyProperties": [
+    "/properties/ApiKey"
+  ]
+}
