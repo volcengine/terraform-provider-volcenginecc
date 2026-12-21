@@ -1,0 +1,241 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/ProviderType",
+    "/properties/ProviderKnowledgeId",
+    "/properties/ProjectName"
+  ],
+  "definitions": {
+    "AssociatedRuntime": {
+      "description": "The runtime associated with the knowledge base.",
+      "properties": {
+        "Id": {
+          "description": "Runtime ID",
+          "type": "string"
+        },
+        "Name": {
+          "description": "Runtime Name",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ConnectionInfo": {
+      "description": "The connection address, authentication method and platform configuration of the knowledge base.",
+      "properties": {
+        "AddrType": {
+          "description": "Network address type. Possible values:\n- PUBLIC: Public network\n- PRIVATE: Private network",
+          "type": "string"
+        },
+        "AuthKey": {
+          "description": "Authentication Key",
+          "type": "string"
+        },
+        "AuthType": {
+          "description": "Authentication methods. BEARER_TOKEN and APIKEY use AuthKey; AK_SK uses the caller's signature.",
+          "type": "string"
+        },
+        "BaseUrl": {
+          "description": "The base URL address of the knowledge base platform.",
+          "type": "string"
+        },
+        "ExpireAt": {
+          "description": "Authentication Information Expiration Time",
+          "type": "string"
+        },
+        "ExtraConfig": {
+          "description": "Additional platform-specific configurations. (JSON format)",
+          "type": "string"
+        },
+        "Region": {
+          "description": "Service Area",
+          "type": "string"
+        },
+        "Status": {
+          "description": "Connection status, values:\n- VAILABLE: Available\n- CREATING: Creating\n- UNAVAILABLE: Unavailable",
+          "type": "string"
+        },
+        "VpcId": {
+          "description": "Private network ID",
+          "type": "string"
+        },
+        "VpcName": {
+          "description": "Private Network Name",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "VpcConfig": {
+      "description": "Private network configuration for the knowledge base.",
+      "properties": {
+        "SubnetIds": {
+          "description": "Each availability zone can have at most one subnet, and each subnet uses one IP address to create a network interface",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "VpcId": {
+          "description": "VPC ID cannot be replaced after first setting.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "VpcId"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "The knowledge base imported in AgentKit. Deleting the resource only removes the import relationship, and the underlying Viking knowledge base remains.",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/KnowledgeId",
+      "/properties/Name",
+      "/properties/Status",
+      "/properties/ProviderType",
+      "/properties/ProjectName"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "agentkit:AddKnowledgeBase",
+        "agentkit:GetKnowledgeBase",
+        "agentkit:UpdateKnowledgeBase",
+        "agentkit:GetKnowledgeConnectionInfo"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "agentkit:DeleteKnowledgeBase",
+        "agentkit:GetKnowledgeBase"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "agentkit:ListKnowledgeBases"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "agentkit:GetKnowledgeBase",
+        "agentkit:GetKnowledgeConnectionInfo"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "agentkit:GetKnowledgeBase",
+        "agentkit:UpdateKnowledgeBase",
+        "agentkit:GetKnowledgeConnectionInfo"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/KnowledgeId"
+  ],
+  "properties": {
+    "AssociatedRuntimes": {
+      "description": "Runtime list associated with the knowledge base",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/AssociatedRuntime"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "ConnectionInfos": {
+      "description": "Connection address, authentication information, and platform configuration are returned by the connection details interface",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/ConnectionInfo"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "CreateTime": {
+      "description": "Creation time of knowledge base import record",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "Description": {
+      "description": "Knowledge base description, omitted when importing, defaults to empty string.",
+      "semantic": "description",
+      "type": "string"
+    },
+    "KnowledgeId": {
+      "description": "AgentKit assigns a knowledge base ID to imported records",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "LastUpdateTime": {
+      "description": "Last updated time of knowledge base import record.",
+      "semantic": "updatedTime",
+      "type": "string"
+    },
+    "Message": {
+      "description": "Description of the knowledge base status returned by the connection details API",
+      "type": "string"
+    },
+    "Name": {
+      "description": "CollectionName of the imported Viking knowledge base",
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "ProjectName": {
+      "description": "The name of the project, if omitted, is the default.",
+      "semantic": "projectName",
+      "type": "string"
+    },
+    "ProviderKnowledgeId": {
+      "description": "Existing Viking Knowledge Base ResourceId.",
+      "type": "string"
+    },
+    "ProviderType": {
+      "description": "Knowledge base platform type, currently supports VIKINGDB_KNOWLEDGE",
+      "type": "string"
+    },
+    "Region": {
+      "description": "Knowledge base region",
+      "type": "string"
+    },
+    "Status": {
+      "description": "Import record status can be Importing, ImportFailed, Ready, Deleting, DeleteFailed, Deleted, or Error.",
+      "semantic": "status",
+      "type": "string"
+    },
+    "Trn": {
+      "description": "Unique knowledge base resource identifier",
+      "type": "string"
+    },
+    "VpcConfig": {
+      "$ref": "#/definitions/VpcConfig",
+      "description": "Private network connection settings can be omitted if no private network is configured",
+      "type": "object"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/KnowledgeId",
+    "/properties/Region",
+    "/properties/Trn",
+    "/properties/Status",
+    "/properties/CreateTime",
+    "/properties/LastUpdateTime",
+    "/properties/AssociatedRuntimes",
+    "/properties/ConnectionInfos",
+    "/properties/Message"
+  ],
+  "required": [
+    "Name",
+    "ProviderKnowledgeId",
+    "ProviderType"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::AgentKit::KnowledgeBase"
+}

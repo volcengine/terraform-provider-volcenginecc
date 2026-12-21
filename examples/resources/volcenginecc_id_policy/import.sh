@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_id_policy.example "namespace_name|policy_name"

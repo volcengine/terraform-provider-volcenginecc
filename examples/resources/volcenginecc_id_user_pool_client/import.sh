@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_id_user_pool_client.example "user_pool_uid|client_uid"

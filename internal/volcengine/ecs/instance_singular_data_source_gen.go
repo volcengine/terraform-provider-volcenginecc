@@ -381,13 +381,7 @@ func instanceDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	      "type": "string"
 		//	    },
 		//	    "ChargeType": {
-		//	      "default": "PayByBandwidth",
 		//	      "description": "Public IP billing method. Values:\n- PayByBandwidth (default): Pay-as-you-go—billed by bandwidth cap.\n- PayByTraffic: Pay-as-you-go—billed by actual traffic.\n- PrePaid: Subscription.\n:::tip\nWhen `InstanceChargeType` is set to `PostPaid`, this parameter cannot be set to `PrePaid`.\n:::",
-		//	      "enum": [
-		//	        "PayByBandwidth",
-		//	        "PayByTraffic",
-		//	        "PrePaid"
-		//	      ],
 		//	      "type": "string"
 		//	    },
 		//	    "ISP": {
@@ -408,7 +402,6 @@ func instanceDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	      "type": "string"
 		//	    },
 		//	    "ReleaseWithInstance": {
-		//	      "default": false,
 		//	      "description": "Whether this resource is released when the instance is released.",
 		//	      "type": "boolean"
 		//	    },

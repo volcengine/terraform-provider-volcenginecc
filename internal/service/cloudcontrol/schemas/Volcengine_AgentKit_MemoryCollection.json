@@ -1,0 +1,284 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Name",
+    "/properties/ProjectName",
+    "/properties/ProviderType",
+    "/properties/VpcConfig/VpcId"
+  ],
+  "definitions": {
+    "AssociatedRuntime": {
+      "description": "Agent runtime associated with the memory database.",
+      "properties": {
+        "Id": {
+          "description": "Runtime ID.",
+          "type": "string"
+        },
+        "Name": {
+          "description": "Runtime name.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ConnectionInfo": {
+      "description": "Connection address for accessing the memory database.",
+      "properties": {
+        "AddrType": {
+          "description": "Address type: PUBLIC for public network, PRIVATE for private network.",
+          "type": "string"
+        },
+        "BaseUrl": {
+          "description": "Base URL for the memory database service.",
+          "type": "string"
+        },
+        "VpcId": {
+          "description": "VPC ID for the private network address.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "LongTermConfiguration": {
+      "description": "Long-term memory extraction configuration.",
+      "properties": {
+        "Strategies": {
+          "description": "List of long-term memory extraction strategies.",
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/Strategy",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        }
+      },
+      "type": "object"
+    },
+    "Strategy": {
+      "description": "Long-term memory extraction strategy.",
+      "properties": {
+        "CustomExtractionInstructions": {
+          "description": "Prompt for custom extraction strategy.",
+          "maxLength": 8000,
+          "type": "string"
+        },
+        "Name": {
+          "description": "Unique extraction strategy name within the same memory database.",
+          "type": "string"
+        },
+        "Type": {
+          "description": "Strategy types include Summary, Semantic, and UserPreference.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Tag": {
+      "description": "Memory database tags.",
+      "properties": {
+        "Key": {
+          "description": "Tag key.",
+          "type": "string"
+        },
+        "Type": {
+          "description": "Tag type: custom for user tags, system for system tags.",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Tag value.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "VpcConfig": {
+      "description": "VPC private network configuration for the memory database.",
+      "properties": {
+        "SubnetIds": {
+          "description": "Subnet ID for establishing private network connections. At most one per availability zone. Mem0 supports only one subnet.",
+          "insertionOrder": false,
+          "items": {
+            "description": "Subnet ID.",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "VpcId": {
+          "description": "Private network ID. Cannot be changed after it is set.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "description": "AgentKit memory database. Create operation establishes a managed memory database. Query and list operations return managed and imported memory databases visible to the current identity. Deleting a managed memory database also deletes underlying resources. Deleting an imported memory database only removes the association.",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/MemoryId",
+      "/properties/Name",
+      "/properties/Description",
+      "/properties/Status",
+      "/properties/ProviderType",
+      "/properties/ProjectName",
+      "/properties/Tags"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "agentkit:CreateMemoryCollection",
+        "agentkit:GetMemoryCollection",
+        "agentkit:GetMemoryConnectionInfo"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "agentkit:DeleteMemoryCollection",
+        "agentkit:GetMemoryCollection"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "agentkit:ListMemoryCollections"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "agentkit:GetMemoryCollection",
+        "agentkit:GetMemoryConnectionInfo"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "agentkit:UpdateMemoryCollection",
+        "agentkit:GetMemoryCollection",
+        "agentkit:GetMemoryConnectionInfo",
+        "agentkit:TagResources",
+        "agentkit:UntagResources"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/MemoryId"
+  ],
+  "properties": {
+    "AssociatedRuntimes": {
+      "description": "Agent runtime associated with the memory database.",
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/AssociatedRuntime",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "ConnectionInfos": {
+      "description": "Connection address available after the memory database is ready.",
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/ConnectionInfo",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "CreateTime": {
+      "description": "Memory database creation time.",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "Description": {
+      "description": "Description of the memory database.",
+      "maxLength": 200,
+      "semantic": "description",
+      "type": "string"
+    },
+    "LastUpdateTime": {
+      "description": "Last update time for the memory database.",
+      "semantic": "updatedTime",
+      "type": "string"
+    },
+    "LongTermConfiguration": {
+      "$ref": "#/definitions/LongTermConfiguration",
+      "description": "Strategy configuration for extracting long-term memory from the memory database.",
+      "type": "object"
+    },
+    "Managed": {
+      "description": "Whether AgentKit manages the memory database. Deleting a managed memory database also deletes underlying resources.",
+      "type": "boolean"
+    },
+    "MemoryId": {
+      "description": "Memory database ID assigned by AgentKit.",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "Name": {
+      "description": "Memory database name. English letters, numbers, and underscores are allowed.",
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "ProjectName": {
+      "description": "Project name associated with the memory database.",
+      "semantic": "projectName",
+      "type": "string"
+    },
+    "ProviderCollectionId": {
+      "description": "Memory database ID on Mem0 or Viking platform.",
+      "type": "string"
+    },
+    "ProviderType": {
+      "description": "Memory database provider. Supports MEM0 and VIKINGDB_MEMORY. MEM0 is used by default during creation.",
+      "type": "string"
+    },
+    "Region": {
+      "description": "Region associated with the memory database.",
+      "type": "string"
+    },
+    "Status": {
+      "description": "Memory database lifecycle status: Creating, CreateFailed, Ready, Deleting, DeleteFailed, Deleted, and Error.",
+      "semantic": "status",
+      "type": "string"
+    },
+    "Tags": {
+      "description": "Memory database tags. Specify during creation. To update, omit or pass null to retain original tags, or pass [] to clear user tags. System tags are not included in add, delete, or update operations.",
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag",
+        "description": "Memory database tags.",
+        "type": "object"
+      },
+      "semantic": "tags",
+      "type": "array",
+      "uniqueItems": false
+    },
+    "Trn": {
+      "description": "Uniform resource identifier for the memory database.",
+      "type": "string"
+    },
+    "VpcConfig": {
+      "$ref": "#/definitions/VpcConfig",
+      "description": "VPC private network connection configuration for the memory database.",
+      "type": "object"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/MemoryId",
+    "/properties/ProviderCollectionId",
+    "/properties/Managed",
+    "/properties/Region",
+    "/properties/Trn",
+    "/properties/Status",
+    "/properties/CreateTime",
+    "/properties/LastUpdateTime",
+    "/properties/AssociatedRuntimes",
+    "/properties/ConnectionInfos"
+  ],
+  "tagging": {
+    "tagOnCreate": true,
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "Volcengine::AgentKit::MemoryCollection"
+}

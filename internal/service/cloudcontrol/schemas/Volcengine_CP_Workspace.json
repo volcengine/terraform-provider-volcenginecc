@@ -1,0 +1,170 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Description",
+    "/properties/Name",
+    "/properties/Visibility",
+    "/properties/VisibleUserGroups",
+    "/properties/VisibleUsers"
+  ],
+  "definitions": {
+    "VisibleUser": {
+      "description": "Account and user ID of the visible user.",
+      "properties": {
+        "AccountId": {
+          "description": "Volcengine account (main account) ID.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "UserId": {
+          "description": "Subuser (IAM user) ID.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "VisibleUserGroup": {
+      "description": "Account and user group ID of the visible user group.",
+      "properties": {
+        "AccountId": {
+          "description": "Volcengine account (main account) ID.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "UserGroupId": {
+          "description": "User group ID of the user (IAM user).",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "WorkspaceCreator": {
+      "description": "Account and user who created the workspace.",
+      "properties": {
+        "AccountId": {
+          "description": "Volcengine account (main account) ID.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "UserId": {
+          "description": "Subuser (IAM user) ID.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "description": "Cloud Build Workspace",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/WorkspaceId",
+      "/properties/Name"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "cp:CreateWorkspace",
+        "cp:ListWorkspaces"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "cp:DeleteWorkspace",
+        "cp:ListWorkspaces"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "cp:ListWorkspaces"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "cp:ListWorkspaces"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/WorkspaceId"
+  ],
+  "properties": {
+    "CreateTime": {
+      "description": "Workspace creation time.",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "Creator": {
+      "$ref": "#/definitions/WorkspaceCreator",
+      "description": "Workspace creator.",
+      "type": "object"
+    },
+    "Description": {
+      "description": "Workspace description; supports any characters, length limit is 0–256 characters.",
+      "maxLength": 256,
+      "semantic": "description",
+      "type": "string"
+    },
+    "Name": {
+      "description": "Workspace name\n- Supports any characters, length limit is 2–50 characters.\n- Unique under the same Volcengine account.",
+      "maxLength": 50,
+      "minLength": 2,
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "UpdateTime": {
+      "description": "Workspace update time.",
+      "semantic": "updatedTime",
+      "type": "string"
+    },
+    "Visibility": {
+      "description": "Workspace member visibility mode.\n- Account: All users visible\n- Specified: Specified users visible",
+      "type": "string"
+    },
+    "VisibleUserGroups": {
+      "description": "Workspace specified user group visible list; only valid when visibility mode is set to specified users.",
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/VisibleUserGroup",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "VisibleUsers": {
+      "description": "Visible user list.\nWhen the workspace member visibility mode is set to Specified, you must further specify visible users. The Volcengine account (main account) must be included.",
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/VisibleUser",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "WorkspaceId": {
+      "description": "Workspace ID.",
+      "semantic": "resourceId",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/WorkspaceId",
+    "/properties/Creator",
+    "/properties/CreateTime",
+    "/properties/UpdateTime"
+  ],
+  "required": [
+    "Name",
+    "Visibility"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::CP::Workspace",
+  "writeOnlyProperties": [
+    "/properties/VisibleUserGroups"
+  ]
+}

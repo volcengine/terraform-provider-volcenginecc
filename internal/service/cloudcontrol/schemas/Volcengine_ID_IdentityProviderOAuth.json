@@ -1,0 +1,320 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/UserPoolUid",
+    "/properties/Provider",
+    "/properties/SoleProviderConnection",
+    "/properties/PassvaultOauth2CredentialProviderOptions"
+  ],
+  "definitions": {
+    "AttributeMapping": {
+      "description": "Attribute mapping rules from upstream identity provider to user pool.",
+      "properties": {
+        "AdditionalConfig": {
+          "description": "Serialized additional mapping configuration, such as fixed value mapping content.",
+          "type": "string"
+        },
+        "MappingType": {
+          "description": "Attribute mapping method, such as ATTRIBUTE_IMPORTER or HARDCODED_VALUE.",
+          "type": "string"
+        },
+        "SourceAttributeName": {
+          "description": "Name or path of the upstream source attribute. Can be omitted when using fixed value mapping.",
+          "type": "string"
+        },
+        "TargetAttributeName": {
+          "description": "Target attribute name. Standard OIDC claims are written to user attributes; other names are written to custom attributes.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "TargetAttributeName",
+        "MappingType"
+      ],
+      "type": "object"
+    },
+    "ClaimRule": {
+      "description": "Custom claim rules used in CUSTOM mode.",
+      "properties": {
+        "ClaimType": {
+          "description": "Data type used when parsing the claim value. If parsing fails according to this type, the field will be ignored.",
+          "type": "string"
+        },
+        "Required": {
+          "description": "Require this claim. When enabled, missing or failed parsing of the field will cause login to fail.",
+          "type": "boolean"
+        },
+        "SourceClaimPath": {
+          "description": "JSON path for extracting claim fields from upstream data.",
+          "type": "string"
+        },
+        "TargetClaim": {
+          "description": "Key name for external.claims written to the ID Token. Only letters, numbers, and underscores are allowed, and it must not conflict with system reserved fields.",
+          "pattern": "^[A-Za-z0-9_]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "TargetClaim",
+        "SourceClaimPath",
+        "Required",
+        "ClaimType"
+      ],
+      "type": "object"
+    },
+    "ClaimsPropagationConfig": {
+      "description": "Configuration for passing upstream identity claims to the ID Token.",
+      "properties": {
+        "ClaimRules": {
+          "description": "Custom claim rules used in CUSTOM mode.",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/ClaimRule",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "Mode": {
+          "description": "Claim passthrough mode. Supports NONE, MINIMUM, FULL, and CUSTOM.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "DingDingExtraProviderConfiguration": {
+      "description": "DingTalk identity provider extended configuration.",
+      "properties": {
+        "AgentId": {
+          "description": "Application AgentId used to synchronize DingTalk application's visible scope.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ExtraProviderConfiguration": {
+      "description": "Identity provider extension configuration unrelated to account linking.",
+      "properties": {
+        "DingDingExtraProviderConfiguration": {
+          "$ref": "#/definitions/DingDingExtraProviderConfiguration",
+          "description": "DingTalk identity provider extended configuration.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "PassvaultOauth2CredentialProviderOptions": {
+      "description": "Option to create Passvault OAuth2 credential provider when creating the connection. Only passed during creation; not returned in query results.",
+      "properties": {
+        "CreatePassvaultOauth2CredentialProvider": {
+          "description": "Create a Passvault OAuth2 credential provider for this connection.",
+          "type": "boolean"
+        },
+        "WorkloadPoolName": {
+          "description": "Workload pool name used when creating the credential provider.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ProviderOptions": {
+      "description": "User login, account creation, update, and association policy.",
+      "properties": {
+        "AutoLinking": {
+          "description": "Automatic account association matching method. Match by email, phone number, phone number or email, or username.",
+          "type": "string"
+        },
+        "IsAutoCreation": {
+          "description": "Automatically create a user pool account when the user logs in for the first time via this identity provider.",
+          "type": "boolean"
+        },
+        "IsAutoUpdate": {
+          "description": "Automatically update user pool account attributes using information returned by the upstream identity provider.",
+          "type": "boolean"
+        },
+        "IsCreationAllowed": {
+          "description": "Allow users to create a user pool account when logging in or registering for the first time.",
+          "type": "boolean"
+        },
+        "IsLinkingAllowed": {
+          "description": "Allow linking to an existing account. When enabled, accounts are matched based on the AutoLinking configuration.",
+          "type": "boolean"
+        },
+        "UserLinkingPromptEnabled": {
+          "description": "Show account linking prompt to users.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "description": "OAuth identity provider connection in the user pool. Used to log in via external identity providers and map upstream user attributes and claims to the user pool.",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/UserPoolUid",
+      "/properties/Name",
+      "/properties/EipId"
+    ],
+    "required": [
+      "/properties/UserPoolUid"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "id:CreateIdentityProviderOAuth",
+        "id:GetIdentityProviderOAuth"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "id:DeleteIdentityProviderOAuth",
+        "id:GetIdentityProviderOAuth"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "id:ListIdentityProviders"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "id:GetIdentityProviderOAuth"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "id:UpdateIdentityProviderOAuth",
+        "id:GetIdentityProviderOAuth"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/UserPoolUid",
+    "/properties/ConnectionUid"
+  ],
+  "properties": {
+    "AttributeMappings": {
+      "description": "Attribute mapping rules from upstream identity provider to user pool.",
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/AttributeMapping",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "AuthorizationEndpoint": {
+      "description": "OAuth authorization endpoint URL, used to construct the authorization link.",
+      "type": "string"
+    },
+    "ClaimsPropagationConfig": {
+      "$ref": "#/definitions/ClaimsPropagationConfig",
+      "description": "Configuration for passing upstream identity claims to the ID Token.",
+      "type": "object"
+    },
+    "ClientId": {
+      "description": "Client ID registered with the upstream OAuth identity provider.",
+      "type": "string"
+    },
+    "ClientSecret": {
+      "description": "OAuth client secret. Required when creating; only provided during key rotation when updating. Not returned in query results.",
+      "type": "string"
+    },
+    "ConnectionUid": {
+      "description": "Unique identifier for the identity provider connection, assigned by the server. Used with the user pool identifier to locate the connection.",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "EipId": {
+      "description": "UID of the bound Elastic Public IP record. Retrieved from EipRecord.EipId.",
+      "type": "string"
+    },
+    "Enabled": {
+      "description": "Enable this identity provider. If disabled, users cannot log in through this connection.",
+      "type": "boolean"
+    },
+    "ExtraProviderConfiguration": {
+      "$ref": "#/definitions/ExtraProviderConfiguration",
+      "description": "Identity provider extension configuration unrelated to account linking.",
+      "type": "object"
+    },
+    "IdAttribute": {
+      "description": "Field name used as the unique identifier for the user in the upstream user information response.",
+      "type": "string"
+    },
+    "Name": {
+      "description": "Identity provider name. Up to 64 characters; only letters, numbers, and underscores are allowed.",
+      "pattern": "^[A-Za-z0-9_]{1,64}$",
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "PassvaultOauth2CredentialProviderOptions": {
+      "$ref": "#/definitions/PassvaultOauth2CredentialProviderOptions",
+      "description": "Option to create Passvault OAuth2 credential provider when creating the connection. Only passed during creation; not returned in query results.",
+      "type": "object"
+    },
+    "Provider": {
+      "description": "Built-in identity provider type. Supports feishu, lark, dingding. If left blank, uses the generic OAuth flow. Can only be specified during creation.",
+      "type": "string"
+    },
+    "ProviderOptions": {
+      "$ref": "#/definitions/ProviderOptions",
+      "description": "User login, account creation, update, and association policy.",
+      "type": "object"
+    },
+    "ScopesList": {
+      "description": "OAuth scope list carried during authorization requests determines which user information can be obtained.",
+      "insertionOrder": true,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "SoleProviderConnection": {
+      "description": "Set as the only enabled connection for this built-in identity provider in the user pool. Can only be specified during creation.",
+      "type": "boolean"
+    },
+    "TokenEndpoint": {
+      "description": "OAuth token endpoint URL for obtaining access tokens.",
+      "type": "string"
+    },
+    "UsePkce": {
+      "description": "Enable PKCE verification in the authorization code flow.",
+      "type": "boolean"
+    },
+    "UserEndpoint": {
+      "description": "User info endpoint URL, used to obtain user information via the access token.",
+      "type": "string"
+    },
+    "UserPoolUid": {
+      "description": "Unique identifier for the user pool. The user pool cannot be changed after creation; must be specified when querying the list.",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/ConnectionUid"
+  ],
+  "required": [
+    "UserPoolUid",
+    "UsePkce",
+    "ClientId",
+    "Enabled",
+    "Name",
+    "ClientSecret",
+    "AuthorizationEndpoint",
+    "TokenEndpoint",
+    "UserEndpoint",
+    "ScopesList",
+    "IdAttribute"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::ID::IdentityProviderOAuth",
+  "writeOnlyProperties": [
+    "/properties/ClientSecret",
+    "/properties/PassvaultOauth2CredentialProviderOptions"
+  ]
+}

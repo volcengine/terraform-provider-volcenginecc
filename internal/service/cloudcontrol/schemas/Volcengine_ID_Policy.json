@@ -1,0 +1,172 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Definition/Condition",
+    "/properties/Definition/ConditionInfo",
+    "/properties/Definition/Effect",
+    "/properties/Definition/Operation",
+    "/properties/Definition/Principal",
+    "/properties/Definition/PrincipalInfo",
+    "/properties/Definition/Resource",
+    "/properties/Definition/ResourceInfo",
+    "/properties/NamespaceName",
+    "/properties/Policy",
+    "/properties/PolicyName"
+  ],
+  "definitions": {
+    "Definition": {
+      "description": "Additional information about the policy definition",
+      "properties": {
+        "Condition": {
+          "description": "Conditions for the permission policy",
+          "type": "string"
+        },
+        "ConditionInfo": {
+          "description": "Additional information about the conditions",
+          "type": "string"
+        },
+        "Effect": {
+          "description": "Permission operation effect",
+          "type": "string"
+        },
+        "Operation": {
+          "description": "Operation type of the permission policy",
+          "type": "string"
+        },
+        "Principal": {
+          "description": "Authorization policy subject",
+          "type": "string"
+        },
+        "PrincipalInfo": {
+          "description": "Additional information about the subject",
+          "type": "string"
+        },
+        "Resource": {
+          "description": "Object of the permission policy",
+          "type": "string"
+        },
+        "ResourceInfo": {
+          "description": "Additional information about the object",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "description": "Permission policies belonging to the permission namespace in the agent identity and access management platform",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/NamespaceName",
+      "/properties/PolicyName",
+      "/properties/PolicyId",
+      "/properties/Description",
+      "/properties/Trn"
+    ],
+    "required": [
+      "/properties/NamespaceName"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "id:CreatePolicy",
+        "id:ListPolicies"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "id:DeletePolicy",
+        "id:ListPolicies"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "id:ListPolicies"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "id:ListPolicies"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "id:UpdatePolicy",
+        "id:ListPolicies"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/NamespaceName",
+    "/properties/PolicyName"
+  ],
+  "properties": {
+    "CreateTime": {
+      "description": "Creation time of the resource",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "Definition": {
+      "$ref": "#/definitions/Definition",
+      "description": "Additional information about the subject, operation, resource, and conditions of the permission policy",
+      "type": "object"
+    },
+    "Description": {
+      "description": "Description of the permission policy",
+      "semantic": "description",
+      "type": "string"
+    },
+    "NamespaceId": {
+      "description": "Permission namespace ID",
+      "type": "string"
+    },
+    "NamespaceName": {
+      "description": "Permission namespace name",
+      "type": "string"
+    },
+    "Policy": {
+      "description": "Permission policy content",
+      "type": "string"
+    },
+    "PolicyId": {
+      "description": "Permission policy ID",
+      "type": "string"
+    },
+    "PolicyName": {
+      "description": "Policy name within the namespace",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "Status": {
+      "default": "ENABLE",
+      "description": "Policy status. ENABLE means enabled; DISABLE means disabled",
+      "semantic": "status",
+      "type": "string"
+    },
+    "Trn": {
+      "description": "Global identifier (TRN) of the resource",
+      "type": "string"
+    },
+    "UpdateTime": {
+      "description": "Last update time of the resource",
+      "semantic": "updatedTime",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/CreateTime",
+    "/properties/NamespaceId",
+    "/properties/PolicyId",
+    "/properties/Trn",
+    "/properties/UpdateTime"
+  ],
+  "required": [
+    "NamespaceName",
+    "PolicyName",
+    "Definition"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::ID::Policy"
+}

@@ -1,0 +1,214 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ClientType",
+    "/properties/DeviceFlowEnabled",
+    "/properties/UserPoolUid"
+  ],
+  "definitions": {
+    "IdToken": {
+      "description": "ID token configuration. Includes: • LifetimeSeconds ◦ Default value: 36000 ◦ ID token lifetime in seconds, equivalent to 10 hours.",
+      "properties": {
+        "LifetimeSeconds": {
+          "description": "LifetimeSeconds field.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "RefreshToken": {
+      "description": "Refresh token configuration. ◦ Includes: • HasIdleLifetime ◦ Default value: true ◦ Whether to restrict idle lifetime. • IdleLifetimeSeconds ◦ Default value: 1296000 ◦ Idle lifetime in seconds, equivalent to 15 days. • HasCombinedLifetime ◦ Default value: true ◦ Whether to restrict the total lifetime of a set of consecutive refresh tokens. • CombinedLifetimeSeconds ◦ Default value: 2592000 ◦ Total lifetime in seconds, equivalent to 30 days. • Rotation ◦ Default value: true ◦ Whether to enable refresh token rotation.",
+      "properties": {
+        "CombinedLifetimeSeconds": {
+          "description": "CombinedLifetimeSeconds",
+          "type": "integer"
+        },
+        "HasCombinedLifetime": {
+          "description": "HasCombinedLifetime",
+          "type": "boolean"
+        },
+        "HasIdleLifetime": {
+          "description": "HasIdleLifetime",
+          "type": "boolean"
+        },
+        "IdleLifetimeSeconds": {
+          "description": "IdleLifetimeSeconds field.",
+          "type": "integer"
+        },
+        "Rotation": {
+          "description": "Rotation",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "description": "User pool client",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/UserPoolUid",
+      "/properties/Name",
+      "/properties/Description",
+      "/properties/ClientType"
+    ],
+    "required": [
+      "/properties/UserPoolUid"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "id:CreateUserPoolClient",
+        "id:UpdateUserPoolClient",
+        "id:GetUserPoolClient"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "id:DeleteUserPoolClient",
+        "id:GetUserPoolClient"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "id:ListUserPoolClients"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "id:GetUserPoolClient"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "id:UpdateUserPoolClient",
+        "id:GetUserPoolClient"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/UserPoolUid",
+    "/properties/ClientUid"
+  ],
+  "properties": {
+    "AllowedCallbackUrls": {
+      "description": "After user authentication, the authorization server allows redirecting to these addresses. If the type is WEB_APPLICATION or SINGLE_PAGE_APPLICATION, enter an http(s) link. If it is MOBILE_APPLICATION, enter a non-HTTP link. MACHINE_TO_MACHINE clients do not require this parameter. Existing non-empty lists cannot be explicitly cleared via this orchestration; you can replace them with another non-empty list.",
+      "insertionOrder": true,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "AllowedCors": {
+      "description": "Allowed CORS origins. CreateUserPoolClient does not accept this configuration, so new clients do not contain any values. You can configure it via UpdateUserPoolClient. Existing non-empty lists cannot be explicitly cleared by this orchestration; you can replace them with a non-empty list.",
+      "insertionOrder": true,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "AllowedLogoutUrls": {
+      "description": "Allowed post-logout redirect addresses. CreateUserPoolClient does not accept this setting, so new clients do not contain any values. You can configure it via UpdateUserPoolClient. Existing non-empty lists cannot be explicitly cleared via this orchestration; you can replace them with another non-empty list.",
+      "insertionOrder": true,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "AllowedWebOrigins": {
+      "description": "Allowed browser origins. CreateUserPoolClient does not accept this configuration, so new clients do not contain any values. You can configure it via UpdateUserPoolClient. Existing non-empty lists cannot be explicitly cleared by this orchestration; you can replace them with a non-empty list.",
+      "insertionOrder": true,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "ClientType": {
+      "description": "Application type. This parameter determines whether to generate a client secret and which OAuth grant types are enabled by default.\nSupported values:\n    • WEB_APPLICATION: Server-side web application. Returns a client secret.\n    • SINGLE_PAGE_APPLICATION: Browser-based public application. Does not return a valid client secret.\n    • MOBILE_APPLICATION: Native or mobile public application. Does not return a valid client secret.\n    • MACHINE_TO_MACHINE: Application for inter-service calls. Returns a client secret and supports client credentials grant.",
+      "type": "string"
+    },
+    "ClientUid": {
+      "description": "Unique identifier for the user pool client. You can use ListUserPoolClients to obtain the list of clients and client UIDs in the user pool.",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "CreateTime": {
+      "description": "Creation time, in RFC 3339 format.",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "Description": {
+      "description": "Client description. Up to 1,000 characters.",
+      "maxLength": 1000,
+      "semantic": "description",
+      "type": "string"
+    },
+    "DevelopmentModeEnabled": {
+      "description": "Whether to enable development environment redirect URI behavior, including non-HTTPS addresses and wildcard URI matching.",
+      "type": "boolean"
+    },
+    "DeviceFlowEnabled": {
+      "description": "Enable device authorization flow for native MOBILE_APPLICATION clients. When enabled for MOBILE_APPLICATION, grant types change to device_code and refresh_token.",
+      "type": "boolean"
+    },
+    "DismissLoginPageEnabled": {
+      "description": "Do not display the login page at all. After enabling, you must add the identity_provider parameter in the authorize request to specify the corresponding IDP for login. Default value is false.",
+      "type": "boolean"
+    },
+    "IdToken": {
+      "$ref": "#/definitions/IdToken",
+      "description": "ID token configuration. Includes: • LifetimeSeconds ◦ Default value: 36000 ◦ ID token lifetime in seconds, equivalent to 10 hours.",
+      "type": "object"
+    },
+    "LogoUri": {
+      "description": "Client logo URL, which can be displayed on relevant authentication or authorization consent pages.",
+      "type": "string"
+    },
+    "Name": {
+      "description": "Client display name. 1–255 characters.",
+      "maxLength": 255,
+      "minLength": 1,
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "RefreshToken": {
+      "$ref": "#/definitions/RefreshToken",
+      "description": "Refresh token configuration. ◦ Includes: • HasIdleLifetime ◦ Default value: true ◦ Whether to restrict idle lifetime. • IdleLifetimeSeconds ◦ Default value: 1296000 ◦ Idle lifetime in seconds, equivalent to 15 days. • HasCombinedLifetime ◦ Default value: true ◦ Whether to restrict the total lifetime of a set of consecutive refresh tokens. • CombinedLifetimeSeconds ◦ Default value: 2592000 ◦ Total lifetime in seconds, equivalent to 30 days. • Rotation ◦ Default value: true ◦ Whether to enable refresh token rotation.",
+      "type": "object"
+    },
+    "SkipConsentEnabled": {
+      "description": "true allows users to accept authorization by default and skip the authorization page. Default is false.",
+      "type": "boolean"
+    },
+    "UpdateTime": {
+      "description": "Last updated time, in RFC 3339 format.",
+      "semantic": "updatedTime",
+      "type": "string"
+    },
+    "UserPoolUid": {
+      "description": "User pool UID. You can obtain it by calling the CreateUserPool or ListUserPools interface, or from the console.",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/CreateTime",
+    "/properties/ClientUid",
+    "/properties/UpdateTime"
+  ],
+  "required": [
+    "UserPoolUid",
+    "Name",
+    "ClientType"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::ID::UserPoolClient",
+  "writeOnlyProperties": [
+    "/properties/DeviceFlowEnabled"
+  ]
+}

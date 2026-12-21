@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_agentkit_gateway.example "gateway_id"

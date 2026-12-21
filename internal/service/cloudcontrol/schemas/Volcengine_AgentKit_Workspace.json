@@ -1,0 +1,143 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Description",
+    "/properties/OrgId",
+    "/properties/ProjectName"
+  ],
+  "description": "AgentKit workspace, identified by WorkspaceId, belongs to the specified organization and project",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/OrgId",
+      "/properties/Status",
+      "/properties/WorkspaceType"
+    ],
+    "required": [
+      "/properties/OrgId"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "agentkit:CreateWorkspace",
+        "agentkit:GetWorkspace"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "agentkit:DeleteWorkspace",
+        "agentkit:GetWorkspace",
+        "agentkit:ListWorkspaceMembers",
+        "agentkit:RemoveWorkspaceMember"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "agentkit:ListWorkspaces"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "agentkit:GetWorkspace"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "agentkit:UpdateWorkspace",
+        "agentkit:GetWorkspace"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/WorkspaceId"
+  ],
+  "properties": {
+    "AdminCnt": {
+      "description": "Number of workspace administrators, returned by the list API",
+      "type": "string"
+    },
+    "CreateTime": {
+      "description": "Creation time, format: time.RFC3339",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "Description": {
+      "description": "Workspace description, can only be provided during creation. This field is not returned by the resource details API",
+      "semantic": "description",
+      "type": "string"
+    },
+    "DeveloperCnt": {
+      "description": "Number of workspace developers, returned by the list API",
+      "type": "string"
+    },
+    "InvokeLimit": {
+      "description": "Workspace call limit; 0 indicates the platform default limit",
+      "type": "string"
+    },
+    "MemberCnt": {
+      "description": "Number of workspace members, returned by the list API",
+      "type": "string"
+    },
+    "Name": {
+      "description": "Workspace name, can be renamed after creation",
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "OrgId": {
+      "description": "Organization ID, equal to the AccountId of the Volcengine account associated with the caller",
+      "type": "string"
+    },
+    "ProjectName": {
+      "description": "Name of the project to which the workspace belongs",
+      "semantic": "projectName",
+      "type": "string"
+    },
+    "Region": {
+      "description": "Region where the project is located",
+      "type": "string"
+    },
+    "Status": {
+      "description": "Status: INITIALIZING, PENDING_ADMIN, ACTIVE, INIT_FAILED, or DELETED",
+      "semantic": "status",
+      "type": "string"
+    },
+    "UpdateTime": {
+      "description": "Update time, format: time.RFC3339",
+      "semantic": "updatedTime",
+      "type": "string"
+    },
+    "WorkspaceId": {
+      "description": "Workspace ID",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "WorkspaceType": {
+      "description": "Workspace type: DEFAULT or CUSTOM",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/AdminCnt",
+    "/properties/CreateTime",
+    "/properties/DeveloperCnt",
+    "/properties/InvokeLimit",
+    "/properties/MemberCnt",
+    "/properties/Region",
+    "/properties/Status",
+    "/properties/UpdateTime",
+    "/properties/WorkspaceId",
+    "/properties/WorkspaceType"
+  ],
+  "required": [
+    "Name",
+    "ProjectName",
+    "OrgId"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::AgentKit::Workspace",
+  "writeOnlyProperties": [
+    "/properties/Description"
+  ]
+}

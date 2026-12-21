@@ -1,0 +1,526 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Config/Type",
+    "/properties/Config/ImageId",
+    "/properties/ProjectName"
+  ],
+  "definitions": {
+    "Config": {
+      "description": "Sandbox environment configuration. If omitted, creates a Cloud environment. Cloud environment configuration cannot be modified via UpdateEnvironment.",
+      "properties": {
+        "AgentKit": {
+          "$ref": "#/definitions/ConfigAgentKit",
+          "description": "AgentKit tool configuration. No additional scope restrictions are set in the current implementation",
+          "type": "object"
+        },
+        "DockerComposePayload": {
+          "description": "Standard Base64 encoding of Docker Compose YAML. Used only by Cloud-ECS",
+          "type": "string"
+        },
+        "Iam": {
+          "$ref": "#/definitions/ConfigIam",
+          "description": "IAM role configuration. The current implementation does not set additional scope restrictions.",
+          "type": "object"
+        },
+        "ImageId": {
+          "description": "ECS image ID used by Cloud-ECS. Required for this type at creation; fixed after creation",
+          "type": "string"
+        },
+        "ImageUrl": {
+          "description": "Sandbox container image address. If omitted in Cloud, uses the default Cloud Tool image active in the database. For SelfHosted, only the image declaration is saved when creating the environment.",
+          "type": "string"
+        },
+        "InitScript": {
+          "description": "Sandbox initialization script. Cloud: If not empty, up to 65536 bytes, no NUL, timeout 300 seconds",
+          "type": "string"
+        },
+        "KeyPairName": {
+          "description": "Existing ECS KeyPair name; used only by Cloud-ECS. Required for CreateEnvironment and CreateEnvironmentWithImageBuild; must be non-empty, up to 64 bytes, no leading or trailing whitespace, and visible in the current account and deployment region. Cannot be modified after creation; to change the key, create a new Environment. If the old environment is missing, also create a new one. Only a reference is saved in Environment; the platform does not create KeyPair, does not manage private keys, and does not delete keys with the instance",
+          "type": "string"
+        },
+        "Lifecycle": {
+          "$ref": "#/definitions/ConfigLifecycle",
+          "description": "Devbox initial creation lifecycle. Allowed only for Cloud-ECS when DockerComposePayload is also provided",
+          "type": "object"
+        },
+        "Networking": {
+          "$ref": "#/definitions/ConfigNetworking",
+          "description": "Network configuration; **saved only, not effective**: does not set domain allowlist, nor execute switches such as allow_package_managers or allow_mcp_servers. Cloud uses Config.AgentKit.Networking for actual network access control; SelfHosted network is configured by its own infrastructure",
+          "type": "object"
+        },
+        "Packages": {
+          "$ref": "#/definitions/ConfigPackages",
+          "description": "Package declaration. Cloud installation mode and available managers are constrained by service deployment configuration; see [Installation Capabilities](environment-api.md#environment-capabilities). Cloud-ECS supports apt, pip, npm",
+          "type": "object"
+        },
+        "PostBuildScript": {
+          "description": "Script executed after successful build and before image creation; CreateEnvironment uses raw UTF-8 script text, allowed only in Cloud + Packages image build mode; CreateEnvironmentWithImageBuild uses standard Base64, decoded as UTF-8. Up to 8 KiB, excluding NUL; omitted, null, or empty string means not executed; build stops on failure. The final Environment of CreateEnvironmentWithImageBuild is not saved",
+          "type": "string"
+        },
+        "PreBuildScript": {
+          "description": "Script executed before installation and build; CreateEnvironment uses raw UTF-8 script text, allowed only in Cloud + Packages image build mode; CreateEnvironmentWithImageBuild uses standard Base64, decoded as UTF-8. Up to 8 KiB, excluding NUL; omitted, null, or empty string means not executed; build stops on failure. The final Environment of CreateEnvironmentWithImageBuild is not saved",
+          "type": "string"
+        },
+        "Resources": {
+          "$ref": "#/definitions/ConfigResources",
+          "description": "Sandbox resource configuration. If resource objects or individual items are omitted in Cloud, the actual creation defaults to CPU 2000 millicores and memory 4096 MiB. SelfHosted only saves resource declarations; it does not allocate resources or set actual machine specifications",
+          "type": "object"
+        },
+        "Storage": {
+          "$ref": "#/definitions/ConfigStorage",
+          "description": "Sandbox storage configuration; used for TOS mount and default EFS mount in Cloud",
+          "type": "object"
+        },
+        "Type": {
+          "description": "Environment type; options are Cloud, Cloud-ECS, or SelfHosted. Must be provided when Config is explicitly specified; fixed after creation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Type"
+      ],
+      "type": "object"
+    },
+    "ConfigAgentKit": {
+      "description": "AgentKit tool configuration. No additional scope restrictions are set in the current implementation",
+      "properties": {
+        "Networking": {
+          "$ref": "#/definitions/ConfigAgentKitNetworking",
+          "description": "Tool network configuration. No additional scope restrictions are set in the current implementation.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "ConfigAgentKitNetworking": {
+      "description": "Tool network configuration. No additional scope restrictions are set in the current implementation.",
+      "properties": {
+        "EnablePrivateNetwork": {
+          "description": "Enable private network. VpcConfiguration must be provided if true.",
+          "type": "boolean"
+        },
+        "EnablePublicNetwork": {
+          "description": "Enable public network access. Defaults to true if the entire AgentKit.Networking object is omitted",
+          "type": "boolean"
+        },
+        "VpcConfiguration": {
+          "$ref": "#/definitions/ConfigAgentKitNetworkingVpcConfiguration",
+          "description": "Private network configuration. Provided only when private network is enabled",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "ConfigAgentKitNetworkingVpcConfiguration": {
+      "description": "Private network configuration. Provided only when private network is enabled",
+      "properties": {
+        "EnableSharedInternetAccess": {
+          "description": "Shared public network access. No additional scope restrictions are set in the current implementation.",
+          "type": "boolean"
+        },
+        "SecurityGroupIds": {
+          "description": "Security group ID. Optional string array",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "SubnetIds": {
+          "description": "Subnet ID. When private network is enabled, 1–10 items, each non-empty",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "VpcId": {
+          "description": "VPC ID. Required when private network is enabled",
+          "type": "string"
+        }
+      },
+      "required": [
+        "VpcId",
+        "SubnetIds"
+      ],
+      "type": "object"
+    },
+    "ConfigEfsMountConfig": {
+      "description": "Default EFS mount point forwarded when creating an instance; only for cloud environments; if omitted, retains existing behavior.",
+      "properties": {
+        "FilespaceName": {
+          "description": "File space name; used only in cloud environments; if omitted, existing behavior is retained",
+          "type": "string"
+        },
+        "LocalMountPath": {
+          "description": "Local mount path; used only in cloud environments; if omitted, existing behavior is retained",
+          "type": "string"
+        },
+        "ReadOnly": {
+          "description": "Read-only mount; only for cloud environments; if omitted, retains existing behavior.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "ConfigIam": {
+      "description": "IAM role configuration. The current implementation does not set additional scope restrictions.",
+      "properties": {
+        "RoleArn": {
+          "description": "Tool IAM role ARN. arn:iam::\u003caccount\u003e:role/\u003crole_name\u003e",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ConfigLifecycle": {
+      "description": "Devbox initial creation lifecycle. Allowed only for Cloud-ECS when DockerComposePayload is also provided",
+      "properties": {
+        "PostUp": {
+          "$ref": "#/definitions/ConfigLifecyclePostUp",
+          "description": "Compose post-first-health hook. Executes after all required services become ready for the first time when Devbox is first created.",
+          "type": "object"
+        },
+        "PreUp": {
+          "$ref": "#/definitions/ConfigLifecyclePreUp",
+          "description": "Compose pre-start hook. For Devbox, executes before the first Compose Up on initial creation.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "ConfigLifecyclePostUp": {
+      "description": "Compose post-first-health hook. Executes after all required services become ready for the first time when Devbox is first created.",
+      "properties": {
+        "FailurePolicy": {
+          "description": "Failure policy. fail or continue.",
+          "type": "string"
+        },
+        "Script": {
+          "description": "Inline script. Choose either this or ScriptRef.",
+          "type": "string"
+        },
+        "ScriptRef": {
+          "description": "Versioned script reference. Choose either this or Script",
+          "type": "string"
+        },
+        "Shell": {
+          "description": "Script interpreter. /bin/bash or /bin/sh.",
+          "type": "string"
+        },
+        "TimeoutSeconds": {
+          "description": "Timeout in seconds. 1–1800",
+          "type": "integer"
+        },
+        "WorkingDirectory": {
+          "description": "Working directory. Must be a secure absolute path, cannot be root or contain parent directory traversal.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ConfigLifecyclePreUp": {
+      "description": "Compose pre-start hook. For Devbox, executes before the first Compose Up on initial creation.",
+      "properties": {
+        "FailurePolicy": {
+          "description": "Failure policy. fail or continue.",
+          "type": "string"
+        },
+        "Script": {
+          "description": "Inline script. Choose either this or ScriptRef.",
+          "type": "string"
+        },
+        "ScriptRef": {
+          "description": "Versioned script reference. Choose either this or Script",
+          "type": "string"
+        },
+        "Shell": {
+          "description": "Script interpreter. /bin/bash or /bin/sh.",
+          "type": "string"
+        },
+        "TimeoutSeconds": {
+          "description": "Timeout in seconds. 1–1800",
+          "type": "integer"
+        },
+        "WorkingDirectory": {
+          "description": "Working directory. Must be a secure absolute path, cannot be root or contain parent directory traversal.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ConfigNetworking": {
+      "description": "Network configuration; **saved only, not effective**: does not set domain allowlist, nor execute switches such as allow_package_managers or allow_mcp_servers. Cloud uses Config.AgentKit.Networking for actual network access control; SelfHosted network is configured by its own infrastructure",
+      "properties": {
+        "EnablePrivateNetwork": {
+          "description": "Private network access declaration",
+          "type": "boolean"
+        },
+        "EnablePublicNetwork": {
+          "description": "Public network access declaration.",
+          "type": "boolean"
+        },
+        "VpcConfiguration": {
+          "$ref": "#/definitions/ConfigNetworkingVpcConfiguration",
+          "description": "Declared VPC configuration.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "ConfigNetworkingVpcConfiguration": {
+      "description": "Declared VPC configuration.",
+      "properties": {
+        "EnableSharedInternetAccess": {
+          "description": "Whether to declare shared public network access.",
+          "type": "boolean"
+        },
+        "SecurityGroupIds": {
+          "description": "Security group ID list",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "SubnetIds": {
+          "description": "Subnet ID list.",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "VpcId": {
+          "description": "VPC ID。",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ConfigPackages": {
+      "description": "Package declaration. Cloud installation mode and available managers are constrained by service deployment configuration; see [Installation Capabilities](environment-api.md#environment-capabilities). Cloud-ECS supports apt, pip, npm",
+      "properties": {
+        "Apt": {
+          "description": "apt installation specification. After deduplication across all managers, 1–200 items",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "Cargo": {
+          "description": "cargo installation specification. After deduplication across all managers, 1–200 items",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "Gem": {
+          "description": "gem installation specifications. After deduplication across all managers, 1–200 items",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "Go": {
+          "description": "Go installation specifications. After deduplication across all managers, 1–200 items.",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "Npm": {
+          "description": "npm installation specification. After deduplication across all managers, 1–200 items",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "Pip": {
+          "description": "pip installation specification. After deduplication across all managers, 1–200 items",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "Type": {
+          "description": "Historical dependency declaration identifier. Optional",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ConfigResources": {
+      "description": "Sandbox resource configuration. If resource objects or individual items are omitted in Cloud, the actual creation defaults to CPU 2000 millicores and memory 4096 MiB. SelfHosted only saves resource declarations; it does not allocate resources or set actual machine specifications",
+      "properties": {
+        "CpuMilli": {
+          "description": "CPU millicore count. Unit: millicore; 1000 millicores equals 1 core",
+          "type": "integer"
+        },
+        "DiskSize": {
+          "description": "Disk capacity. Positive integer plus Gi/Ti (unit case-insensitive)",
+          "type": "string"
+        },
+        "MemoryMb": {
+          "description": "Memory capacity (MiB). Unit: MiB",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ConfigStorage": {
+      "description": "Sandbox storage configuration; used for TOS mount and default EFS mount in Cloud",
+      "properties": {
+        "EfsMountConfigs": {
+          "description": "Default EFS mount point forwarded when creating an instance; only for cloud environments; if omitted, retains existing behavior.",
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/ConfigEfsMountConfig",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "type": "object"
+    }
+  },
+  "description": "AgentKit sandbox environment, which manages environment configuration, lifecycle, and associated tools within the workspace.",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/EnvironmentId",
+      "/properties/Name",
+      "/properties/ProjectName",
+      "/properties/Config/Type"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "agentkit:CreateEnvironment",
+        "agentkit:GetEnvironment"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "agentkit:DeleteEnvironment",
+        "agentkit:GetEnvironment"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "agentkit:ListEnvironments"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "agentkit:GetEnvironment"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "agentkit:UpdateEnvironment",
+        "agentkit:GetEnvironment"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/EnvironmentId"
+  ],
+  "properties": {
+    "ArchivedAt": {
+      "description": "Environment's first archive time",
+      "type": "string"
+    },
+    "Config": {
+      "$ref": "#/definitions/Config",
+      "description": "Sandbox environment configuration. If omitted, creates a Cloud environment. Cloud environment configuration cannot be modified via UpdateEnvironment.",
+      "type": "object"
+    },
+    "CreatedAt": {
+      "description": "Environment creation time",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "Description": {
+      "description": "Environment description. Can be replaced or cleared during updates",
+      "semantic": "description",
+      "type": "string"
+    },
+    "EnvironmentId": {
+      "description": "Environment ID generated by AgentKit. Exact match for list filtering",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "Name": {
+      "description": "Environment name. Must be 1 to 256 bytes after trimming leading and trailing whitespace. List filtering uses case-sensitive substring matching",
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "ProjectName": {
+      "description": "Project name. Supports specifying during creation and list filtering; GetEnvironment does not return this field.",
+      "semantic": "projectName",
+      "type": "string"
+    },
+    "Status": {
+      "description": "Environment lifecycle status, including Creating, Active, Updating, Failed, Deleting, DeleteFailed, and Archived. Set by the service at creation. Updates only support setting Archived individually; archiving is irreversible.",
+      "semantic": "status",
+      "type": "string"
+    },
+    "StatusMessage": {
+      "description": "Environment status description returned by the service.",
+      "type": "string"
+    },
+    "ToolId": {
+      "description": "Managed tool ID associated with the environment.",
+      "type": "string"
+    },
+    "UpdatedAt": {
+      "description": "Environment last update time",
+      "semantic": "updatedTime",
+      "type": "string"
+    },
+    "WorkspaceId": {
+      "description": "Workspace ID to which the environment belongs, returned by the service",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/EnvironmentId",
+    "/properties/ArchivedAt",
+    "/properties/CreatedAt",
+    "/properties/UpdatedAt",
+    "/properties/ToolId",
+    "/properties/StatusMessage",
+    "/properties/WorkspaceId"
+  ],
+  "required": [
+    "Name"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::AgentKit::Environment",
+  "writeOnlyProperties": [
+    "/properties/Config/PostBuildScript",
+    "/properties/Config/PreBuildScript",
+    "/properties/ProjectName"
+  ]
+}

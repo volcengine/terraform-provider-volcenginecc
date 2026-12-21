@@ -66,6 +66,8 @@
     "update": {
       "permissions": [
         "vpn:ModifyCustomerGatewayAttributes",
+        "vpn:TagResources",
+        "vpn:UntagResources",
         "vpn:DescribeCustomerGateways",
         "vpn:DescribeCustomerGatewayAttributes"
       ]
@@ -164,7 +166,9 @@
     "IpAddress"
   ],
   "tagging": {
-    "taggable": false
+    "tagOnCreate": true,
+    "tagUpdatable": true,
+    "taggable": true
   },
   "typeName": "Volcengine::VPN::CustomerGateway"
 }

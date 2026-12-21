@@ -44,22 +44,22 @@ Data Source schema for Volcengine::ECS::ScheduledInstance
     - If `ElasticScheduledInstanceType` is `Segmented`:
       - If `DeliveryType` is `Reserve`, the end delivery time must be within 24 hours after reservation
       - If `DeliveryType` is `Immediate`, this parameter is not required
-- `host_name` (String) Instance hostname, which is the computer name inside the instance operating system.
+- `hostname` (String) Instance hostname, which is the computer name within the instance operating system.
     - Linux instances:
-      - Letters, numbers, periods ("."), and hyphens ("-") are allowed.
+      - Letters, numbers, periods ("."), or hyphens ("-") are allowed.
       - Cannot start or end with a hyphen or period, and hyphens and periods cannot be used consecutively.
       - Length must be between 2 and 63 characters for Linux systems.
     - Windows instances:
-      - Letters, numbers, and hyphens ("-") are allowed, but the name cannot consist of only numbers.
+      - Letters, numbers, or hyphens ("-") are allowed, but the name cannot consist entirely of numbers.
       - Cannot start or end with a hyphen, and hyphens cannot be used consecutively.
       - Length must be between 2 and 15 characters for Windows systems.
   
   **Note:**
-    - If left blank, the hostname is automatically generated according to the iv  - + initial hostname rule, for example, iv-3tigy72q3u3vj0******.
+    - If left blank, the hostname will be automatically generated according to the rule iv  - + initial hostname, for example: iv-3tigy72q3u3vj0******.
     - Initial hostname generation logic:
       - Linux: Extract all characters after the instance ID i-.
       - Windows: Extract the last 12 characters after the instance ID i-.
-    - When creating instances in batches, you can use the `name_prefix[begin_number,bits]name_suffix` format to customize sequential hostnames. For details, see [Batch Set Sequential Instance Names or Hostnames].
+    - When creating instances in batches, you can customize ordered hostnames using the format `name_prefix[begin_number,bits]name_suffix`. For details, see [Batch Set Ordered Instance Names or Hostnames].
 - `hpc_cluster_id` (String) When creating a high-performance computing GPU instance, specify the high-performance computing cluster ID.
 - `http_tokens` (String) Instance metadata access mode: whether to enforce enhanced mode. Values:   - optional (default): Not enforced (compatible mode), meaning instance metadata can be accessed either directly or via token-based authentication.   - required: Enforced (enhanced mode only), meaning instance metadata can only be accessed via token-based authentication. 
   **Note:**   - For details on how to view metadata and supported metadata items, see [View Instance Metadata].   - Enhanced mode is currently in invitation testing. To request access, contact your account manager.
@@ -111,8 +111,13 @@ Data Source schema for Volcengine::ECS::ScheduledInstance
 - `status` (String) ScheduledInstance status.
 - `suffix_index` (Number) Starting sequence number for ordered suffix. Value range: 1–999. Default is 1.
 - `tags` (Attributes Set) Flexible reservation order tag information. (see [below for nested schema](#nestedatt--tags))
-- `unique_suffix` (Boolean) Indicates whether to automatically add an ordered suffix to `HostName` and `InstanceName` when creating multiple instances. Values:   - true: Enable ordered suffix.   - false (default): Disable ordered suffix. 
-  **Note:**  - When ordered suffix is enabled and `HostName` is empty, the system will automatically generate a host name without an ordered suffix.   - When ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `HostName` or `InstanceName`, see [Batch Set Ordered Instance Names or Host Names] for the final effect.
+- `unique_suffix` (Boolean) Indicates whether to automatically add an ordered suffix to `Hostname` and `InstanceName` when creating multiple instances. Values:
+    - true: Enable ordered suffix.
+    - false (default): Disable ordered suffix.
+  
+  **Note:**
+    - When the ordered suffix is enabled and `Hostname` is empty, the system will automatically generate a hostname without an ordered suffix.
+    - When the ordered suffix is enabled and the `[begin_number,bits]` naming format is specified for `Hostname` or `InstanceName`, see [Batch Set Ordered Instance Names or Hostnames] for the final effect.
 - `updated_at` (String) Elastic reservation order update time.
 - `user_data` (String) Instance custom data. Custom data must be Base64-encoded, and the size before encoding must not exceed 16KB. If not specified, defaults to empty.
 - `volumes` (Attributes List) Cloud disk configuration information specified when creating an instance. (see [below for nested schema](#nestedatt--volumes))
@@ -151,7 +156,7 @@ Read-Only:
 
 - `description` (String) Description of the instance.
 - `eip_address` (Attributes) Public IP information bound to the instance. (see [below for nested schema](#nestedatt--instance_config--eip_address))
-- `host_name` (String) Instance hostname.
+- `hostname` (String) Instance hostname.
 - `hpc_cluster_id` (String) High performance computing cluster ID.
 - `image_id` (String) Image ID
 - `instance_name` (String) Instance name.
@@ -227,7 +232,6 @@ Read-Only:
     - The second N: Indicates the sequence number of the security group associated with the network interface, value range: 1–5.
     - Use & to separate multiple security group IDs.
 - `subnet_id` (String) Private network subnet ID of the instance. When creating an instance, you can bind auxiliary NICs at the same time.   - Parameter   - N: indicates the NIC index, N = 1 means primary NIC; N ≥ 2 means auxiliary NIC.   - Separate multiple private network subnet IDs with &.
-- `vpc_id` (String) Private network
 
 
 <a id="nestedatt--tags"></a>

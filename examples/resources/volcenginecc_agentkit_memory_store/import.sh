@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_agentkit_memory_store.example "memory_store_id"

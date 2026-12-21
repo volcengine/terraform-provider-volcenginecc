@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_agentkit_tool.example "tool_id"

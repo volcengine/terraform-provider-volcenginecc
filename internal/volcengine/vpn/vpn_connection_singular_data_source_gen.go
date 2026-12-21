@@ -775,10 +775,6 @@ func vPNConnectionDataSource(ctx context.Context) (datasource.DataSource, error)
 		//	      "TunnelBgpInfo": {
 		//	        "description": "BGP session information.",
 		//	        "properties": {
-		//	          "EnableBgp": {
-		//	            "description": "Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.",
-		//	            "type": "boolean"
-		//	          },
 		//	          "LocalAsn": {
 		//	            "description": "The ASN of the VPN gateway.",
 		//	            "format": "int64",
@@ -928,11 +924,6 @@ func vPNConnectionDataSource(ctx context.Context) (datasource.DataSource, error)
 					// Property: TunnelBgpInfo
 					"tunnel_bgp_info": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
 						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
-							// Property: EnableBgp
-							"enable_bgp": schema.BoolAttribute{ /*START ATTRIBUTE*/
-								Description: "Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.",
-								Computed:    true,
-							}, /*END ATTRIBUTE*/
 							// Property: LocalAsn
 							"local_asn": schema.Int64Attribute{ /*START ATTRIBUTE*/
 								Description: "The ASN of the VPN gateway.",

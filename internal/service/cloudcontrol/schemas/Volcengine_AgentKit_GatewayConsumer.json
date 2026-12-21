@@ -1,0 +1,111 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ConsumerName"
+  ],
+  "definitions": {
+    "Tag": {
+      "description": "Gateway consumer tags.",
+      "properties": {
+        "Key": {
+          "description": "Tag key.",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Tag value.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Value"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "AgentKit gateway consumer identity, supports creation, reading, updating, and deletion.",
+  "handlers": {
+    "create": {
+      "permissions": [
+        "agentkit:CreateGatewayConsumer",
+        "agentkit:GetGatewayConsumer"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "agentkit:GetGatewayConsumer",
+        "agentkit:DeleteGatewayConsumer"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "agentkit:GetGatewayConsumer"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "agentkit:UpdateGatewayConsumer",
+        "agentkit:GetGatewayConsumer"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ConsumerId"
+  ],
+  "properties": {
+    "Comments": {
+      "description": "Gateway consumer notes, 0–200 characters. When updating, an empty string clears the notes.",
+      "semantic": "description",
+      "type": "string"
+    },
+    "ConsumerId": {
+      "description": "Gateway consumer ID. Creating a consumer does not automatically create an API Key.",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "ConsumerName": {
+      "description": "Gateway consumer name. Unique within the same account; supports uppercase and lowercase letters, numbers, and hyphens (-), 4–32 characters, cannot start with a hyphen. Name cannot be changed after creation.",
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "CreatedAt": {
+      "description": "Gateway consumer creation time, in standard RFC3339 format.",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "Enable": {
+      "description": "Whether to enable the gateway consumer. true means enabled, false means disabled. Default is true when creating; if not specified during update, retains the original value.",
+      "type": "boolean"
+    },
+    "Tags": {
+      "description": "Gateway consumer tags, up to 50. When updating, provide the full list to replace existing tags; provide an empty list to clear all tags.",
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag",
+        "type": "object"
+      },
+      "semantic": "tags",
+      "type": "array",
+      "uniqueItems": true
+    },
+    "UpdatedAt": {
+      "description": "Gateway consumer last updated time, in standard RFC3339 format.",
+      "semantic": "updatedTime",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/ConsumerId",
+    "/properties/CreatedAt",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "ConsumerName"
+  ],
+  "tagging": {
+    "tagOnCreate": true,
+    "tagUpdatable": true,
+    "taggable": true
+  },
+  "typeName": "Volcengine::AgentKit::GatewayConsumer"
+}

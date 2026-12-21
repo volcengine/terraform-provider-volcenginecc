@@ -1,0 +1,321 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ToolId",
+    "/properties/UserSessionId",
+    "/properties/EfsMountConfigs",
+    "/properties/TosMountPoints",
+    "/properties/Envs",
+    "/properties/ImageInfo",
+    "/properties/Metadata"
+  ],
+  "definitions": {
+    "EfsMountConfig": {
+      "description": "Single EFS mount point for the session.",
+      "properties": {
+        "FilespaceName": {
+          "description": "EFS file space name.",
+          "type": "string"
+        },
+        "LocalMountPath": {
+          "description": "Local mount path inside the sandbox. If omitted, the service uses /mnt/efs/.",
+          "type": "string"
+        },
+        "ReadOnly": {
+          "description": "Read-only mount option, default is false.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "EnvironmentVariable": {
+      "description": "Environment variables injected into the sandbox.",
+      "properties": {
+        "Key": {
+          "description": "Variable names must start with a letter or underscore, contain letters, numbers, or underscores, and be 1 to 63 characters long.",
+          "maxLength": 63,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "description": "Environment variable values.",
+          "maxLength": 8192,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key"
+      ],
+      "type": "object"
+    },
+    "ImageInfo": {
+      "description": "Image configuration for the session container.",
+      "properties": {
+        "Command": {
+          "description": "Image startup command.",
+          "type": "string"
+        },
+        "Image": {
+          "description": "Image address.",
+          "type": "string"
+        },
+        "Port": {
+          "description": "Image service port.",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "Command",
+        "Image",
+        "Port"
+      ],
+      "type": "object"
+    },
+    "SessionAccessInfo": {
+      "description": "Interactive access method for the session.",
+      "properties": {
+        "VncUrl": {
+          "description": "VNC access link for the session.",
+          "type": "string"
+        },
+        "WebshellUrl": {
+          "description": "Web Shell access link for the session.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "SessionMetadata": {
+      "description": "User metadata items attached to the session.",
+      "properties": {
+        "Key": {
+          "description": "Metadata key. Each key name can appear only once per request.",
+          "type": "string"
+        },
+        "Type": {
+          "description": "Metadata type.",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Metadata value.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key"
+      ],
+      "type": "object"
+    },
+    "TosMountPoint": {
+      "description": "Single TOS mount point for the session.",
+      "properties": {
+        "BucketName": {
+          "description": "Bucket name.",
+          "type": "string"
+        },
+        "BucketPath": {
+          "description": "Path in the bucket.",
+          "type": "string"
+        },
+        "LocalMountPath": {
+          "description": "Local mount path inside the sandbox.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "description": "The runtime status and expiration time of sandbox sessions for AgentKit tools can be read and managed by tool and session ID.",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/ToolId",
+      "/properties/SessionId",
+      "/properties/UserSessionId",
+      "/properties/Status",
+      "/properties/Metadata"
+    ],
+    "required": [
+      "/properties/ToolId"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "agentkit:CreateSession",
+        "agentkit:PauseSession",
+        "agentkit:ResumeSession",
+        "agentkit:GetSession",
+        "agentkit:GetSessionLogs"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "agentkit:DeleteSession",
+        "agentkit:GetSession"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "agentkit:ListSessions"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "agentkit:GetSession",
+        "agentkit:GetSessionLogs"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "agentkit:GetSession",
+        "agentkit:PauseSession",
+        "agentkit:ResumeSession",
+        "agentkit:SetSessionTtl",
+        "agentkit:GetSessionLogs"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ToolId",
+    "/properties/SessionId"
+  ],
+  "properties": {
+    "CreatedAt": {
+      "description": "Session creation time recorded by the service.",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "DesiredStatus": {
+      "description": "The target session state after creation or update. 'Paused' calls PauseSession, 'Ready' calls ResumeSession, then confirms the state with GetSession. Not a request parameter for CreateSession. When updating, the state change is processed before the TTL change. Sessions with EFS mounted do not support pause and resume.",
+      "type": "string"
+    },
+    "E2BSandboxId": {
+      "description": "Underlying E2B sandbox ID corresponding to the session.",
+      "type": "string"
+    },
+    "EfsMountConfigs": {
+      "description": "EFS mount configuration for the session, including file space, local path, and read-only option.",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/EfsMountConfig",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "Endpoint": {
+      "description": "Access endpoint for the session.",
+      "type": "string"
+    },
+    "Envs": {
+      "description": "Environment variables injected at session creation.",
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/EnvironmentVariable",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "ExpireAt": {
+      "description": "Current session expiration time recorded by the service.",
+      "type": "string"
+    },
+    "ImageInfo": {
+      "$ref": "#/definitions/ImageInfo",
+      "description": "Image, startup command, and port used to create the session.",
+      "type": "object"
+    },
+    "InternalEndpoint": {
+      "description": "Private network access endpoint for the session.",
+      "type": "string"
+    },
+    "Logs": {
+      "description": "Create/read/update attempts to retrieve the latest 20 log entries when in the final Ready state. This field is not returned if the session is Paused or logs are temporarily unavailable.",
+      "type": "string"
+    },
+    "Metadata": {
+      "description": "Key-value metadata attached at creation, also used for session filtering. The current SDK only supports user metadata.",
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/SessionMetadata",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "SessionId": {
+      "description": "Session ID assigned by AgentKit, used with ToolId to locate the session.",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "SessionMeta": {
+      "$ref": "#/definitions/SessionAccessInfo",
+      "description": "VNC and Web Shell access links for the session.",
+      "type": "object"
+    },
+    "Status": {
+      "description": "Actual status reported by the service, such as Starting, Ready, Paused, Failed, or Terminating.",
+      "semantic": "status",
+      "type": "string"
+    },
+    "ToolId": {
+      "description": "ID of the tool to which the session belongs. Required for creation, reading by identifier, and listing sessions.",
+      "type": "string"
+    },
+    "ToolType": {
+      "description": "Tool type used to create the session.",
+      "type": "string"
+    },
+    "TosMountPoints": {
+      "description": "TOS bucket and mount path used by the session.",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/TosMountPoint",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "Ttl": {
+      "description": "Time-to-live used when creating, adjusting expiration, or restoring a session. Details return the effective expiration time ExpireAt.",
+      "type": "integer"
+    },
+    "TtlUnit": {
+      "description": "The unit for Ttl: 'second' means seconds, 'minute' means minutes. If omitted, the default is seconds. When resuming a paused session, omitting Ttl uses the service default of one hour.",
+      "type": "string"
+    },
+    "UserSessionId": {
+      "description": "Session identifier specified by the user at creation. Supports uppercase and lowercase letters, numbers, hyphens, and underscores, up to 200 characters.",
+      "maxLength": 200,
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/SessionId",
+    "/properties/ToolType",
+    "/properties/Status",
+    "/properties/Endpoint",
+    "/properties/InternalEndpoint",
+    "/properties/E2BSandboxId",
+    "/properties/SessionMeta",
+    "/properties/CreatedAt",
+    "/properties/ExpireAt",
+    "/properties/Logs"
+  ],
+  "required": [
+    "ToolId"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::AgentKit::Session",
+  "writeOnlyProperties": [
+    "/properties/Ttl",
+    "/properties/TtlUnit",
+    "/properties/DesiredStatus",
+    "/properties/Envs",
+    "/properties/ImageInfo",
+    "/properties/Metadata"
+  ]
+}

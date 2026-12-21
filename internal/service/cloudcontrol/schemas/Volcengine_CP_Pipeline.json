@@ -1,0 +1,392 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Caches",
+    "/properties/Description",
+    "/properties/Name",
+    "/properties/Notification",
+    "/properties/Parameters",
+    "/properties/Resources",
+    "/properties/Spec",
+    "/properties/WorkspaceId"
+  ],
+  "definitions": {
+    "EmailNotification": {
+      "description": "Email notification configuration.",
+      "properties": {
+        "Enable": {
+          "description": "Enable notifications\n- true: Enable notifications\n- false: Disable notifications",
+          "type": "boolean"
+        },
+        "Targets": {
+          "description": "Notification recipients\n- Triggerer: Pipeline runner\n- Creator: Pipeline creator",
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        }
+      },
+      "required": [
+        "Enable"
+      ],
+      "type": "object"
+    },
+    "GitConfiguration": {
+      "description": "Git code source configuration",
+      "properties": {
+        "BranchingModel": {
+          "description": "Enable branch mode",
+          "type": "boolean"
+        },
+        "CloneDepth": {
+          "description": "Clone depth",
+          "format": "int32",
+          "type": "integer"
+        },
+        "DefaultBranch": {
+          "description": "Default branch",
+          "type": "string"
+        }
+      },
+      "required": [
+        "DefaultBranch"
+      ],
+      "type": "object"
+    },
+    "PipelineCache": {
+      "description": "Pipeline cache directory configuration",
+      "properties": {
+        "Description": {
+          "description": "Cache directory note",
+          "type": "string"
+        },
+        "Key": {
+          "description": "Cache directory name.",
+          "type": "string"
+        },
+        "Path": {
+          "description": "Cache path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key",
+        "Path"
+      ],
+      "type": "object"
+    },
+    "PipelineCreator": {
+      "description": "Pipeline creator",
+      "properties": {
+        "AccountId": {
+          "description": "Main account ID for pipeline creation",
+          "format": "int64",
+          "type": "integer"
+        },
+        "UserId": {
+          "description": "Sub-user (IAM user) ID",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "PipelineNotification": {
+      "description": "Pipeline notification settings",
+      "properties": {
+        "CustomContent": {
+          "description": "Custom notification content",
+          "type": "string"
+        },
+        "Email": {
+          "$ref": "#/definitions/EmailNotification",
+          "description": "Email notification configuration.",
+          "type": "object"
+        },
+        "EnableSiteLetter": {
+          "description": "Enable in-app notifications\n\n- true: Enable in-app notifications\n- false: Disable in-app notifications",
+          "type": "boolean"
+        },
+        "Events": {
+          "description": "List of events that trigger notifications\n\n- EventPipelineStarted: Pipeline started\n- EventPipelineSucceeded: Pipeline succeeded\n- EventPipelineFailed: Pipeline failed\n- EventPipelineCanceled: Pipeline canceled",
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "Sms": {
+          "$ref": "#/definitions/SmsNotification",
+          "description": "SMS notification configuration",
+          "type": "object"
+        },
+        "Webhook": {
+          "$ref": "#/definitions/WebhookNotification",
+          "description": "Webhook notification configuration",
+          "type": "object"
+        }
+      },
+      "required": [
+        "Events",
+        "EnableSiteLetter"
+      ],
+      "type": "object"
+    },
+    "PipelineParameter": {
+      "description": "Pipeline variable configuration",
+      "properties": {
+        "Description": {
+          "description": "Variable description.",
+          "type": "string"
+        },
+        "Dynamic": {
+          "description": "Enable dynamic variable setting\n- true: The variable is dynamic. You can modify the value when running the pipeline\n- false: The variable is static. The default value is used when running the pipeline",
+          "type": "boolean"
+        },
+        "Key": {
+          "description": "Variable key.",
+          "type": "string"
+        },
+        "OptionValues": {
+          "description": "When optional values are configured, the variable is a single-select value",
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "Secret": {
+          "description": "Hide variable default value. When enabled, the query result does not return this value.",
+          "type": "boolean"
+        },
+        "Value": {
+          "description": "Variable value",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "PipelineResource": {
+      "description": "Pipeline code source and configuration",
+      "properties": {
+        "Configuration": {
+          "$ref": "#/definitions/ResourceConfiguration",
+          "description": "Code source configuration details",
+          "type": "object"
+        },
+        "Id": {
+          "description": "Code source ID.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Id",
+        "Configuration"
+      ],
+      "type": "object"
+    },
+    "ResourceConfiguration": {
+      "description": "Code source configuration details",
+      "properties": {
+        "Git": {
+          "$ref": "#/definitions/GitConfiguration",
+          "description": "Git code source configuration",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "SmsNotification": {
+      "description": "SMS notification configuration",
+      "properties": {
+        "Enable": {
+          "description": "Enable notifications\n- true: Enable notifications\n- false: Disable notifications",
+          "type": "boolean"
+        },
+        "Targets": {
+          "description": "Notification recipients\n- Triggerer: Pipeline runner\n- Creator: Pipeline creator",
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        }
+      },
+      "required": [
+        "Enable"
+      ],
+      "type": "object"
+    },
+    "WebhookNotification": {
+      "description": "Webhook notification configuration",
+      "properties": {
+        "Enable": {
+          "description": "Enable notifications\n- true: Enable notifications\n- false: Disable notifications",
+          "type": "boolean"
+        },
+        "Token": {
+          "description": "Token for invocation.",
+          "type": "string"
+        },
+        "Type": {
+          "description": "Webhook type\n- Lark: Feishu Webhook\n- Common: Generic Webhook",
+          "type": "string"
+        },
+        "Url": {
+          "description": "WebhookURL。",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Enable",
+        "Type",
+        "Url"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "Cloud build pipeline",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/WorkspaceId",
+      "/properties/PipelineId",
+      "/properties/Name"
+    ],
+    "required": [
+      "/properties/WorkspaceId"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "cp:CreatePipeline",
+        "cp:ListPipelines"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "cp:DeletePipeline",
+        "cp:ListPipelines"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "cp:ListPipelines"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "cp:ListPipelines"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/WorkspaceId",
+    "/properties/PipelineId"
+  ],
+  "properties": {
+    "Caches": {
+      "description": "Pipeline cache configuration list",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/PipelineCache",
+        "description": "Pipeline cache directory configuration",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "CreateTime": {
+      "description": "Pipeline creation time",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "Creator": {
+      "$ref": "#/definitions/PipelineCreator",
+      "description": "Pipeline creator",
+      "type": "object"
+    },
+    "Description": {
+      "description": "Pipeline description. Supports any characters, length limit: 0–256 characters",
+      "maxLength": 256,
+      "semantic": "description",
+      "type": "string"
+    },
+    "Name": {
+      "description": "Pipeline name. Supports any characters, length limit: 2–50 characters. Must be unique within the same workspace",
+      "maxLength": 50,
+      "minLength": 2,
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "Notification": {
+      "$ref": "#/definitions/PipelineNotification",
+      "description": "Pipeline notification settings",
+      "type": "object"
+    },
+    "Parameters": {
+      "description": "Pipeline variable list for static replacement of $(parameter.xxx) in orchestration. Up to 100 variables can be configured.",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/PipelineParameter",
+        "description": "Pipeline variable configuration",
+        "type": "object"
+      },
+      "maxItems": 100,
+      "type": "array",
+      "uniqueItems": false
+    },
+    "PipelineId": {
+      "description": "Pipeline ID",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "Resources": {
+      "description": "Pipeline code source list. Only one code source can be configured at this time.",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/PipelineResource",
+        "description": "Pipeline code source and configuration",
+        "type": "object"
+      },
+      "maxItems": 1,
+      "type": "array",
+      "uniqueItems": false
+    },
+    "Spec": {
+      "description": "Pipeline orchestration YAML configuration",
+      "type": "string"
+    },
+    "UpdateTime": {
+      "description": "Pipeline update time",
+      "semantic": "updatedTime",
+      "type": "string"
+    },
+    "WorkspaceId": {
+      "description": "Workspace ID",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/PipelineId",
+    "/properties/Creator",
+    "/properties/CreateTime",
+    "/properties/UpdateTime"
+  ],
+  "required": [
+    "WorkspaceId",
+    "Name"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::CP::Pipeline",
+  "writeOnlyProperties": [
+    "/properties/Notification/Webhook/Token"
+  ]
+}

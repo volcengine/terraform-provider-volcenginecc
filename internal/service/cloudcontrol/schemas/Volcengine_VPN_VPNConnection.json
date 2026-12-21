@@ -171,10 +171,6 @@
     "TunnelBgpInfo": {
       "description": "BGP session information.",
       "properties": {
-        "EnableBgp": {
-          "description": "Enable dynamic route propagation. false (default): No, use static routing mode. true: Yes, use BGP routing mode.",
-          "type": "boolean"
-        },
         "LocalAsn": {
           "description": "The ASN of the VPN gateway.",
           "format": "int64",
@@ -495,7 +491,6 @@
     "/properties/TunnelOptions/*/TunnelBgpInfo/SessionStatus",
     "/properties/TunnelOptions/*/TunnelBgpInfo/LocalAsn",
     "/properties/TunnelOptions/*/TunnelBgpInfo/PeerAsn",
-    "/properties/TunnelOptions/*/TunnelBgpInfo/EnableBgp",
     "/properties/TunnelOptions/*/ConnectStatus"
   ],
   "required": [

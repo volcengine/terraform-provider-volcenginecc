@@ -1,0 +1,379 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ExternalProviderConnectionUid",
+    "/properties/ExternalProviderUserIdentifier",
+    "/properties/UserPoolUid"
+  ],
+  "definitions": {
+    "CustomAttribute": {
+      "description": "User custom attribute value | User custom attribute value",
+      "properties": {
+        "Name": {
+          "description": "Name of the custom attribute | Name of the custom attribute",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Value of the custom attribute | Value of the custom attribute",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Name",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "CustomAttributeUpsert": {
+      "description": "Custom attribute upsert value | Custom attribute write value",
+      "properties": {
+        "Name": {
+          "description": "Custom attribute name | Name of the custom attribute",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Custom attribute value | Custom attribute value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Name"
+      ],
+      "type": "object"
+    },
+    "ExternalIdentity": {
+      "description": "Linked external identity provider identity | Linked identity provider identity",
+      "properties": {
+        "ConnectionType": {
+          "description": "Connection type | Connection type",
+          "type": "string"
+        },
+        "ConnectionUid": {
+          "description": "Unique identifier of the connection | Unique identifier of the connection",
+          "type": "string"
+        },
+        "ExternalProviderUserIdentifier": {
+          "description": "External provider user identifier used with ExternalProviderConnectionUid to construct sub | External user identifier, used with ExternalProviderConnectionUid to construct sub",
+          "type": "string"
+        },
+        "ExternalProviderUserMetadata": {
+          "description": "Identity provider user metadata, external idp user claims | UserMetadata from external identity provider, external identity provider user information",
+          "type": "string"
+        },
+        "LastLoginAt": {
+          "description": "Last successful login time for this external identity (ISO 8601-2:2019 format) | Last successful login time for this external identity (ISO 8601-2:2019 format)",
+          "type": "string"
+        },
+        "LinkSource": {
+          "description": "Link source - admin/user | Link source - admin/user",
+          "type": "string"
+        },
+        "Provider": {
+          "description": "Provider | Provider",
+          "type": "string"
+        },
+        "UpdatedAt": {
+          "description": "External identity update time | External identity update time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ConnectionUid",
+        "ConnectionType",
+        "Provider",
+        "ExternalProviderUserIdentifier",
+        "LinkSource",
+        "UpdatedAt"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "User in the user pool of the Agent identity and access management platform.",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/UserPoolUid",
+      "/properties/UserUid",
+      "/properties/UserConnection",
+      "/properties/Email",
+      "/properties/FamilyName",
+      "/properties/Gender",
+      "/properties/GivenName",
+      "/properties/LatestBrowser",
+      "/properties/LatestLoginMethod",
+      "/properties/Locale",
+      "/properties/MiddleName",
+      "/properties/Name",
+      "/properties/Nickname",
+      "/properties/PhoneNumber",
+      "/properties/PreferredUsername",
+      "/properties/Website"
+    ],
+    "required": [
+      "/properties/UserPoolUid"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "id:CreateUser",
+        "id:UpdateUser",
+        "id:GetUser",
+        "id:GetIdentityProviderOAuth"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "id:DeleteUsers",
+        "id:GetUser"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "id:ListUsers"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "id:GetUser",
+        "id:GetIdentityProviderOAuth"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "id:UpdateUser",
+        "id:GetUser",
+        "id:GetIdentityProviderOAuth"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/UserPoolUid",
+    "/properties/UserUid"
+  ],
+  "properties": {
+    "Birthdate": {
+      "description": "Birthdate parameter.",
+      "type": "string"
+    },
+    "CreateTime": {
+      "description": "CreateTime",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "CustomAttributes": {
+      "description": "User custom attributes keyed by user pool custom attribute definitions | User custom attributes",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/CustomAttribute",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "CustomAttributesToUpsert": {
+      "description": "Custom attributes to set at creation time. | Custom attributes set at creation",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/CustomAttributeUpsert",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "DepartmentUids": {
+      "description": "Department UIDs the user belongs to | List of department UIDs the user belongs to",
+      "insertionOrder": true,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "Email": {
+      "description": "Email parameter.",
+      "type": "string"
+    },
+    "EmailVerified": {
+      "description": "EmailVerified",
+      "type": "boolean"
+    },
+    "ExternalIdentities": {
+      "description": "Linked external identity provider identities | Linked identity provider identities",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/ExternalIdentity",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "ExternalProviderConnectionUid": {
+      "description": "Optional external provider connection UID used with ExternalProviderUserIdentifier to create an external user | Optional ExternalProviderConnectionUid for external user creation mode",
+      "type": "string"
+    },
+    "ExternalProviderUserIdentifier": {
+      "description": "External provider user identifier used with ExternalProviderConnectionUid to construct sub | External user identifier, used with ExternalProviderConnectionUid to construct sub",
+      "type": "string"
+    },
+    "FamilyName": {
+      "description": "FamilyName parameter.",
+      "type": "string"
+    },
+    "Gender": {
+      "description": "Gender parameter.",
+      "type": "string"
+    },
+    "GivenName": {
+      "description": "GivenName parameter.",
+      "type": "string"
+    },
+    "GroupUids": {
+      "description": "Group UIDs the user belongs to | List of user group UIDs the user belongs to",
+      "insertionOrder": true,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "LatestBrowser": {
+      "description": "LatestBrowser parameter.",
+      "type": "string"
+    },
+    "LatestLogin": {
+      "description": "LatestLogin parameter.",
+      "type": "string"
+    },
+    "LatestLoginConnectionName": {
+      "description": "Resolved display name of the concrete connection used by the latest login snapshot; omitted when the latest login is not tied to a resolvable connection row | Display name of the concrete connection corresponding to the latest login snapshot; omitted when the latest login is not associated with a resolvable connection record",
+      "type": "string"
+    },
+    "LatestLoginConnectionProvider": {
+      "description": "Resolved provider of the concrete connection used by the latest login snapshot; omitted when the latest login is not tied to a resolvable connection row | Concrete connection provider corresponding to the latest login snapshot; omitted when the latest login is not associated with a resolvable connection record",
+      "type": "string"
+    },
+    "LatestLoginConnectionType": {
+      "description": "Resolved type of the concrete connection used by the latest login snapshot; omitted when the latest login is not tied to a resolvable connection row | Concrete connection type corresponding to the latest login snapshot; omitted when the latest login is not associated with a resolvable connection record",
+      "type": "string"
+    },
+    "LatestLoginMethod": {
+      "description": "Latest login method for user, enumerate: \"PHONE\", \"EMAIL\", \"USERNAME_PASSWORD\", \"MFA\", \"FEDERATED\" | Latest login method for user, enumerate: \"PHONE\", \"EMAIL\", \"USERNAME_PASSWORD\", \"MFA\", \"FEDERATED\"",
+      "type": "string"
+    },
+    "Locale": {
+      "description": "Locale parameter.",
+      "type": "string"
+    },
+    "MiddleName": {
+      "description": "MiddleName parameter.",
+      "type": "string"
+    },
+    "Name": {
+      "description": "Name parameter.",
+      "type": "string"
+    },
+    "Nickname": {
+      "description": "Nickname",
+      "type": "string"
+    },
+    "NumLogins": {
+      "description": "NumLogins parameter.",
+      "type": "integer"
+    },
+    "Password": {
+      "description": "Initial password for native username-password users. According to the user pool password policy. Maximum length is 64 characters.",
+      "type": "string"
+    },
+    "PhoneNumber": {
+      "description": "PhoneNumber parameter.",
+      "type": "string"
+    },
+    "PhoneNumberVerified": {
+      "description": "PhoneNumberVerified",
+      "type": "boolean"
+    },
+    "Picture": {
+      "description": "Picture parameter.",
+      "type": "string"
+    },
+    "PreferredUsername": {
+      "description": "PreferredUsername parameter.",
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "Profile": {
+      "description": "Profile parameter.",
+      "type": "string"
+    },
+    "Sub": {
+      "description": "Sub parameter.",
+      "type": "string"
+    },
+    "UpdateTime": {
+      "description": "UpdateTime",
+      "semantic": "updatedTime",
+      "type": "string"
+    },
+    "UserConnection": {
+      "description": "Connection parameter.",
+      "type": "string"
+    },
+    "UserMetadata": {
+      "description": "UserMetadata parameter.",
+      "type": "string"
+    },
+    "UserPoolUid": {
+      "description": "UserPoolUid",
+      "type": "string"
+    },
+    "UserState": {
+      "description": "UserState",
+      "semantic": "status",
+      "type": "string"
+    },
+    "UserUid": {
+      "description": "UserUid",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "Website": {
+      "description": "Website parameter.",
+      "type": "string"
+    },
+    "Zoneinfo": {
+      "description": "Zoneinfo",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/UserConnection",
+    "/properties/CreateTime",
+    "/properties/CustomAttributes",
+    "/properties/DepartmentUids",
+    "/properties/ExternalIdentities",
+    "/properties/GroupUids",
+    "/properties/LatestBrowser",
+    "/properties/LatestLogin",
+    "/properties/LatestLoginConnectionName",
+    "/properties/LatestLoginConnectionProvider",
+    "/properties/LatestLoginConnectionType",
+    "/properties/LatestLoginMethod",
+    "/properties/NumLogins",
+    "/properties/Sub",
+    "/properties/UserUid",
+    "/properties/UpdateTime"
+  ],
+  "required": [
+    "UserPoolUid"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::ID::User",
+  "writeOnlyProperties": [
+    "/properties/CustomAttributesToUpsert",
+    "/properties/ExternalProviderConnectionUid",
+    "/properties/ExternalProviderUserIdentifier",
+    "/properties/Password"
+  ]
+}

@@ -1,0 +1,692 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/Comments",
+    "/properties/Credentials",
+    "/properties/CustomRouteConfig",
+    "/properties/FallbackProviderModels",
+    "/properties/ModelGatewayId",
+    "/properties/Protocols",
+    "/properties/ProviderModels",
+    "/properties/ProviderName",
+    "/properties/ProviderSource",
+    "/properties/ProviderSpec",
+    "/properties/ProviderType",
+    "/properties/Tags"
+  ],
+  "definitions": {
+    "ApiKey": {
+      "description": "The name and credential value of the vendor API Key.",
+      "properties": {
+        "Name": {
+          "description": "API Key name. Used to distinguish different credentials under the same provider. Supports Chinese, uppercase and lowercase letters, numbers, underscores (_), periods (.), and hyphens (-). Length must be between 4 and 64 characters.",
+          "type": "string"
+        },
+        "Value": {
+          "description": "API Key value. Length must be between 1 and 4096 characters.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Name",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "CapabilityProfile": {
+      "description": "Model capability support, including streaming response, tool invocation, structured output, and GUI task processing. If left blank, it means not declared; false means not supported. This field only declares model capabilities and does not add request validation.",
+      "properties": {
+        "FunctionCalling": {
+          "description": "Whether to support tool calls. If not, it means undeclared, and false means unsupported.",
+          "type": "boolean"
+        },
+        "GUITaskHandling": {
+          "description": "Whether GUI task processing is supported. If not set, it means not declared. false means not supported.",
+          "type": "boolean"
+        },
+        "Streaming": {
+          "description": "Whether streaming response is supported. If left blank, it is not declared; false means not supported.",
+          "type": "boolean"
+        },
+        "StructureOutput": {
+          "description": "Structured output support. If left blank, it means not declared; false means not supported.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "CreditExpressionConfig": {
+      "description": "Custom credit calculation configuration. Once configured, the above token conversion coefficient is no longer used; the result of the expression is the credit usage for this request.",
+      "properties": {
+        "CreditExpr": {
+          "description": "Credit calculation expression. The result must be a numeric value. The expression is evaluated after the response ends. Available variables include `consumer_name`, `request_api`, `tokens`, `input_tokens`, `cached_tokens`, `output_tokens`, `reasoning_tokens`, `usage` (normalized extended usage mapping, such as media quantity and size, `web_search_requests`, etc.), and `original_usage` (upstream original usage mapping). When reading potentially missing extended fields, it is recommended to use default values (e.g., `usage.output_image_sizes[0].width ?? 0`, `usage.web_search_requests ?? 0`).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "CreditExpr"
+      ],
+      "type": "object"
+    },
+    "CustomRoute": {
+      "description": "Custom passthrough routing, including route name, HTTP request method, and access path.",
+      "properties": {
+        "Method": {
+          "description": "HTTP request method.",
+          "type": "string"
+        },
+        "Name": {
+          "description": "Route name.",
+          "type": "string"
+        },
+        "Path": {
+          "description": "Path relative to the Provider access address. Use `{parameter name}` to match a single-segment path parameter.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Name",
+        "Method",
+        "Path"
+      ],
+      "type": "object"
+    },
+    "CustomRouteConfig": {
+      "description": "Custom passthrough routing configuration. If not filled, custom passthrough routing is not configured.",
+      "properties": {
+        "Routes": {
+          "description": "Custom passthrough routing list.",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/CustomRoute",
+            "description": "Custom passthrough routing, including route name, HTTP request method, and access path.",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        }
+      },
+      "required": [
+        "Routes"
+      ],
+      "type": "object"
+    },
+    "EgressConfig": {
+      "description": "Egress configuration. Use the GetGatewayInstance API to query the gateway instance for the model gateway. If EgressServiceEnabled in the response is true, this field is required.",
+      "properties": {
+        "EgressId": {
+          "description": "Network egress ID. This egress must be associated with the gateway instance belonging to the model gateway.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "EgressId"
+      ],
+      "type": "object"
+    },
+    "FallbackProviderModel": {
+      "description": "Fallback target vendor and model information.",
+      "properties": {
+        "ProviderId": {
+          "description": "Fallback target supplier ID. You can query the supplier ID via ListModelGatewayProviders. The target supplier must belong to the current model gateway.",
+          "type": "string"
+        },
+        "ProviderModelName": {
+          "description": "Fallback target vendor model name. This model must exist in the ProviderModels list of the target vendor.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ProviderId",
+        "ProviderModelName"
+      ],
+      "type": "object"
+    },
+    "LimitPeriod": {
+      "description": "Rate limiting period. - When Type is Token, this parameter is required, and PeriodType only supports Minute. - When Type is Concurrency, do not specify this parameter.",
+      "properties": {
+        "PeriodType": {
+          "description": "Throttling cycle type. Options: - **Minute**: per minute - **Day**: per day, calculated from 00:00 each day (UTC+8) - **Week**: per week, calculated from 00:00 every Monday (UTC+8) - **Month**: per month, calculated from 00:00 on the 1st of each month (UTC+8)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "PeriodType"
+      ],
+      "type": "object"
+    },
+    "ModelApi": {
+      "description": "API identifier supported by the model.",
+      "properties": {
+        "Api": {
+          "description": "API identifier.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Api"
+      ],
+      "type": "object"
+    },
+    "PeakOffPeakCreditConfig": {
+      "description": "Peak and off-peak Token-to-Credit conversion configuration. Required when Mode is PeakOffPeak; not allowed for other modes. The currently effective Credit conversion coefficient is used for both cost routing sorting and Credit usage calculation.",
+      "properties": {
+        "ChinaHolidayEnabled": {
+          "description": "Enable off-peak Credit conversion configuration for statutory holidays in the Chinese mainland. Default is false. When true, holidays are determined by Beijing time, and statutory holidays and adjusted rest days preferentially use OffPeakCredit. When false or not provided, only peak rules are used to select Credit conversion configuration.",
+          "type": "boolean"
+        },
+        "OffPeakCredit": {
+          "$ref": "#/definitions/TokenCreditConfig",
+          "description": "Off-peak Token-to-Credit conversion configuration.",
+          "type": "object"
+        },
+        "PeakCredit": {
+          "$ref": "#/definitions/TokenCreditConfig",
+          "description": "Peak token-to-credit conversion configuration.",
+          "type": "object"
+        },
+        "PeakRules": {
+          "description": "Peak rule list, at least one item required. When ChinaHolidayEnabled is true, Chinese mainland holidays will preferentially use OffPeakCredit. In other cases, if any rule is matched, PeakCredit is used; otherwise, OffPeakCredit is used.",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/PeakRule",
+            "description": "Peak time rules, including applicable days of the week and time windows.",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "Timezone": {
+          "description": "The IANA time zone used by the peak rule, which cannot rely on the local time zone of the service machine.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Timezone",
+        "PeakRules",
+        "PeakCredit",
+        "OffPeakCredit"
+      ],
+      "type": "object"
+    },
+    "PeakRule": {
+      "description": "Peak time rules, including applicable days of the week and time windows.",
+      "properties": {
+        "TimeWindow": {
+          "$ref": "#/definitions/PeakTimeWindow",
+          "description": "Peak time windows applicable for these days of the week. Each rule configures only one window; configure multiple rules for multiple windows. Overlapping rules are processed as a union.",
+          "type": "object"
+        },
+        "Weekdays": {
+          "description": "The list of weeks applicable during the peak period, 1 to 7, respectively, represents Monday to Sunday, at least one item, and cannot be repeated.",
+          "format": "int32",
+          "insertionOrder": true,
+          "items": {
+            "type": "integer"
+          },
+          "type": "array",
+          "uniqueItems": false
+        }
+      },
+      "required": [
+        "Weekdays",
+        "TimeWindow"
+      ],
+      "type": "object"
+    },
+    "PeakTimeWindow": {
+      "description": "Peak time windows applicable for these days of the week. Each rule configures only one window; configure multiple rules for multiple windows. Overlapping rules are processed as a union.",
+      "properties": {
+        "EndTime": {
+          "description": "Window end time for the day, in HH:mm format, range 00:00~24:00, must be later than the start time, does not include this moment. Time windows do not span days.",
+          "type": "string"
+        },
+        "StartTime": {
+          "description": "Window start time for the day, in HH:mm format, ranging from 00:00 to 23:59, inclusive.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "StartTime",
+        "EndTime"
+      ],
+      "type": "object"
+    },
+    "ProviderBaseUrl": {
+      "description": "Supplier's model gateway access address and access type.",
+      "properties": {
+        "BaseUrl": {
+          "description": "Vendor model gateway access address. Composed of the model gateway's public or private domain name and the vendor access path.",
+          "type": "string"
+        },
+        "Type": {
+          "description": "Access address type. Options: - **Public**: Public network access address. - **Private**: Private network access address.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ProviderCredentials": {
+      "description": "Authentication credentials for accessing upstream vendor services. Currently, only APIKey type is supported.",
+      "properties": {
+        "ApiKeys": {
+          "description": "API Key list. Names (Name) and credential values (Value) in the list must be unique.",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/ApiKey",
+            "description": "The name and credential value of the vendor API Key.",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "Type": {
+          "description": "Credential type. Options: - **APIKey**: API Key.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Type"
+      ],
+      "type": "object"
+    },
+    "ProviderModel": {
+      "description": "Provider model information, including model identifier, name, metadata, and rate limiting configuration.",
+      "properties": {
+        "Metadata": {
+          "$ref": "#/definitions/ProviderModelMetadata",
+          "description": "Supplier model metadata. Credit conversion configuration, API, token limit, input/output modalities, reasoning capability, reasoning intensity, and function support are all optional. If not filled, the model metadata will not be configured.",
+          "type": "object"
+        },
+        "ProviderModelName": {
+          "description": "Vendor model name. The name must be unique within the same vendor. Length limit: 1–63 characters.",
+          "type": "string"
+        },
+        "RateLimitConfig": {
+          "$ref": "#/definitions/RateLimitConfig",
+          "description": "Minute-level Token rate limiting configuration. After enabling, you must configure a rule with Type set to Token and Period.PeriodType set to Minute. If not specified, rate limiting is disabled by default.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "ProviderModelName"
+      ],
+      "type": "object"
+    },
+    "ProviderModelMetadata": {
+      "description": "Supplier model metadata. Credit conversion configuration, API, token limit, input/output modalities, reasoning capability, reasoning intensity, and function support are all optional. If not filled, the model metadata will not be configured.",
+      "properties": {
+        "Apis": {
+          "description": "List of APIs supported by the model.",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/ModelApi",
+            "description": "API identifier supported by the model.",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "CapabilityProfile": {
+          "$ref": "#/definitions/CapabilityProfile",
+          "description": "Model capability support, including streaming response, tool invocation, structured output, and GUI task processing. If left blank, it means not declared; false means not supported. This field only declares model capabilities and does not add request validation.",
+          "type": "object"
+        },
+        "ContextWindow": {
+          "description": "Model context window size, i.e., the maximum total number of Tokens shared between input and output. Must be an integer greater than or equal to 0. If left blank, indicates not configured.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "Credit": {
+          "$ref": "#/definitions/TokenCreditConfig",
+          "description": "Token-to-credit conversion configuration for single mode. Used when Mode is Single or empty; not allowed when Mode is PeakOffPeak. Converts different types of token usage to credit usage based on conversion coefficients, and is used for cost routing sorting.",
+          "type": "object"
+        },
+        "InputModalities": {
+          "description": "Supported input modalities for the model. Options: - **Text**: Text - **Image**: Image - **Audio**: Audio - **Video**: Video List items must not repeat. If left blank, indicates not configured.",
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "MaxInputTokens": {
+          "description": "Maximum input Token count per model request. Must be a non-negative integer. If not set, it means not declared. This field only declares model capability and does not add input Token count validation.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "MaxOutputTokens": {
+          "description": "Maximum output Token count per model request. Must be a non-negative integer. If not specified, it is considered undeclared. This field only declares model capability and does not enforce Token count validation.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "Mode": {
+          "description": "Credit conversion mode. Options: - **Single**: single mode. - **PeakOffPeak**: peak/off-peak mode. If not set or left blank, Single is used by default.",
+          "type": "string"
+        },
+        "OutputModalities": {
+          "description": "Supported output modalities for the model. Options: - **Text**: Text - **Image**: Image - **Audio**: Audio - **Video**: Video List items must not repeat. If left blank or an empty list is provided, indicates not declared.",
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        },
+        "PeakOffPeakCredit": {
+          "$ref": "#/definitions/PeakOffPeakCreditConfig",
+          "description": "Peak and off-peak Token-to-Credit conversion configuration. Required when Mode is PeakOffPeak; not allowed for other modes. The currently effective Credit conversion coefficient is used for both cost routing sorting and Credit usage calculation.",
+          "type": "object"
+        },
+        "Reasoning": {
+          "description": "Whether inference (deep reasoning) is supported. If left blank, it is not declared; true means inference is supported (including models that do not support separate inference strength configuration), false means not supported.",
+          "type": "boolean"
+        },
+        "ReasoningEffort": {
+          "description": "List of inference strengths supported by the model. Options: - **None**: Inference disabled. - **Minimal**: Minimal inference strength. - **Low**: Low inference strength. - **Medium**: Medium inference strength. - **High**: High inference strength. - **Xhigh**: Highest inference strength. - **Max**: Maximum inference strength. List items must not be duplicated. If left blank, it means not configured.",
+          "insertionOrder": true,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": false
+        }
+      },
+      "type": "object"
+    },
+    "ProviderNetworkSpec": {
+      "description": "Vendor upstream network configuration. If not set, defaults to public network access. Use the GetGatewayInstance API to query the gateway instance for the model gateway. If EgressServiceEnabled in the response is true, NetworkSpec.EgressConfig must be specified.",
+      "properties": {
+        "EgressConfig": {
+          "$ref": "#/definitions/EgressConfig",
+          "description": "Egress configuration. Use the GetGatewayInstance API to query the gateway instance for the model gateway. If EgressServiceEnabled in the response is true, this field is required.",
+          "type": "object"
+        },
+        "Type": {
+          "description": "Supplier upstream network type, value: - ** Public **: Access the supplier through the public network. - ** Private **: Access the supplier through the private network exit.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "Type"
+      ],
+      "type": "object"
+    },
+    "ProviderSpec": {
+      "description": "Vendor connection configuration. Specify the upstream base address using BaseUrl, and select the network for upstream access using NetworkSpec.",
+      "properties": {
+        "BaseUrl": {
+          "description": "Vendor upstream base address. Must be a complete HTTP or HTTPS URL. User information, query parameters, or URL fragments are not allowed. Length limit: 1–4096 characters. Host must be a valid DNS domain name. If a port is explicitly specified, the port range is 1–65535.",
+          "type": "string"
+        },
+        "NetworkSpec": {
+          "$ref": "#/definitions/ProviderNetworkSpec",
+          "description": "Vendor upstream network configuration. If not set, defaults to public network access. Use the GetGatewayInstance API to query the gateway instance for the model gateway. If EgressServiceEnabled in the response is true, NetworkSpec.EgressConfig must be specified.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "BaseUrl"
+      ],
+      "type": "object"
+    },
+    "RateLimitConfig": {
+      "description": "Minute-level Token rate limiting configuration. After enabling, you must configure a rule with Type set to Token and Period.PeriodType set to Minute. If not specified, rate limiting is disabled by default.",
+      "properties": {
+        "Enable": {
+          "description": "Whether to enable flow control, value: - ** true **: enabled, Rules must be configurated. - ** false **: not enabled, Rules must be null. Default value is false.",
+          "type": "boolean"
+        },
+        "Rules": {
+          "description": "Traffic control rule list. Rules of the same rate limit type cannot be duplicated. - For consumer configuration, supports up to one minute-level token rate limit rule and one concurrent request rate limit rule. - For supplier model configuration, only one minute-level token rate limit rule is supported (Type is Token, Period.PeriodType is Minute).",
+          "insertionOrder": true,
+          "items": {
+            "$ref": "#/definitions/RateLimitRule",
+            "description": "Traffic control rules, including rate limit type, period, and threshold.",
+            "type": "object"
+          },
+          "type": "array",
+          "uniqueItems": false
+        }
+      },
+      "type": "object"
+    },
+    "RateLimitRule": {
+      "description": "Traffic control rules, including rate limit type, period, and threshold.",
+      "properties": {
+        "Period": {
+          "$ref": "#/definitions/LimitPeriod",
+          "description": "Rate limiting period. - When Type is Token, this parameter is required, and PeriodType only supports Minute. - When Type is Concurrency, do not specify this parameter.",
+          "type": "object"
+        },
+        "Type": {
+          "description": "Traffic control type. Options: - **Token**: Token-based rate limiting per minute. Requires Period configuration, and Period.PeriodType only supports Minute. - **Concurrency**: Concurrent request rate limiting. Only supports consumer traffic control; Period configuration is not allowed.",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Limit viewership of threshold. The value must be a positive integer. - When Type is Token, the maximum number of tokens allowed per minute. - When Type is Concurrency, the maximum number of concurrent requests allowed.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "Type",
+        "Value"
+      ],
+      "type": "object"
+    },
+    "Tag": {
+      "description": "Provider tags, including tag keys and tag values.",
+      "properties": {
+        "Key": {
+          "description": "Tag key.",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Tag value.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TokenCreditConfig": {
+      "description": "Token-to-credit conversion configuration. Supports conversion by token type or calculation via custom expression.",
+      "properties": {
+        "CachedToken": {
+          "description": "Conversion coefficient from cached Token to Credit. Unit: Credit per million Tokens. Value range: 0–5000. Supported APIs and corresponding response fields: - OpenAI-compatible Chat Completions API: usage.prompt_tokens_details.cached_tokens. - OpenAI-compatible Responses API: sum of usage.input_tokens_details.cache_write_tokens and usage.input_tokens_details.cached_tokens. - Anthropic-compatible Messages API: sum of usage.cache_creation_input_tokens and usage.cache_read_input_tokens, including tokens for cache creation and cache reading. When this parameter is configured, cached Tokens are calculated separately according to this parameter and are not counted as InputToken. If not set, calculation is based on InputToken. When the conversion coefficient is 0, the Credit usage for the corresponding Tokens is 0.",
+          "format": "double",
+          "type": "number"
+        },
+        "Custom": {
+          "$ref": "#/definitions/CreditExpressionConfig",
+          "description": "Custom credit calculation configuration. Once configured, the above token conversion coefficient is no longer used; the result of the expression is the credit usage for this request.",
+          "type": "object"
+        },
+        "ImageToken": {
+          "description": "Deprecated field. Please use Custom configuration to define a custom Credit calculation expression. Retained only for compatibility with existing configurations. Not involved in Credit calculation, and image Tokens are not deducted from the InputToken calculation base. Unit: Credit per million Tokens. Value range: 0–5000.",
+          "format": "double",
+          "type": "number"
+        },
+        "InputToken": {
+          "description": "Conversion coefficient from input Tokens to Credit. Unit: Credit per million Tokens, value range: 0~5000, default is 0. Supported APIs and corresponding response fields: - OpenAI-compatible Chat Completions API: usage.prompt_tokens - OpenAI-compatible Responses API: usage.input_tokens - OpenAI-compatible Embeddings API: usage.prompt_tokens - OpenAI-compatible Image Generations API: usage.input_tokens - Anthropic-compatible Messages API: sum of usage.input_tokens, usage.cache_creation_input_tokens, and usage.cache_read_input_tokens When CachedTokens are configured, cached Tokens are calculated separately and not included in this parameter; if not configured, calculation is based on InputTokens. When the conversion coefficient is 0, the Credit usage for the corresponding Tokens is 0.",
+          "format": "double",
+          "type": "number"
+        },
+        "OutputToken": {
+          "description": "Conversion coefficient from output Tokens to Credit. Unit: Credit per million Tokens, value range: 0~5000, default is 0. Supported APIs and corresponding response fields: - OpenAI-compatible Chat Completions API: usage.completion_tokens - OpenAI-compatible Responses API: usage.output_tokens - OpenAI-compatible Image Generations API: usage.output_tokens - Anthropic-compatible Messages API: usage.output_tokens - Ark Contents Generations Tasks Query API: usage.completion_tokens When the conversion coefficient is 0, the Credit usage for the corresponding Tokens is 0.",
+          "format": "double",
+          "type": "number"
+        },
+        "TextToken": {
+          "description": "Deprecated field. Please use Custom to configure a custom Credit calculation expression. This is retained only for compatibility with existing configurations; it does not participate in Credit calculation and does not deduct text Tokens from the InputTokens calculation base. Unit: Credit per million Tokens, value range: 0~5000.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "description": "Model vendor under the AgentKit model gateway.",
+  "handlers": {
+    "create": {
+      "permissions": [
+        "agentkit:CreateModelGatewayProvider",
+        "agentkit:GetModelGatewayProvider"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "agentkit:DeleteModelGatewayProvider",
+        "agentkit:GetModelGatewayProvider"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "agentkit:GetModelGatewayProvider"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/ProviderId"
+  ],
+  "properties": {
+    "BaseUrls": {
+      "description": "Provider model gateway access address list. Includes currently available public and private network addresses. Returns an empty list if no domain is available.",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/ProviderBaseUrl",
+        "description": "Supplier's model gateway access address and access type.",
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": false
+    },
+    "Comments": {
+      "description": "Supplier note information. The length limit is 0 to 200 characters. When not filled in, the default is empty.",
+      "maxLength": 200,
+      "semantic": "description",
+      "type": "string"
+    },
+    "CreatedAt": {
+      "description": "Provider creation time. Standard RFC3339 format.",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "Credentials": {
+      "$ref": "#/definitions/ProviderCredentials",
+      "description": "Authentication credentials for accessing upstream vendor services. Currently, only APIKey type is supported.",
+      "type": "object"
+    },
+    "CustomRouteConfig": {
+      "$ref": "#/definitions/CustomRouteConfig",
+      "description": "Custom passthrough routing configuration. If not filled, custom passthrough routing is not configured.",
+      "type": "object"
+    },
+    "FallbackProviderModels": {
+      "description": "Fallback vendor model list. When a request to the current vendor returns an HTTP 400–599 response, fallback is attempted in list order. Gateway authentication failure or consumer rate limit rejection does not trigger fallback. Supports up to 10 models. If left blank, no fallback models are configured.",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/FallbackProviderModel",
+        "description": "Fallback target vendor and model information.",
+        "type": "object"
+      },
+      "maxItems": 10,
+      "type": "array",
+      "uniqueItems": false
+    },
+    "ModelGatewayId": {
+      "description": "Model gateway ID. You can query the model gateway ID via ListModelGateways.",
+      "type": "string"
+    },
+    "Protocols": {
+      "description": "Vendor-compatible API protocol list. Options: `OpenAICompatible`, `AnthropicCompatible`, `Ark`, `MiniMax`, `Bailian`, `Gemini`, `Grok`, and `Kling`. Only one protocol can be configured.",
+      "insertionOrder": true,
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 1,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "ProviderId": {
+      "description": "Vendor ID.",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "ProviderModels": {
+      "description": "List of provider models to be created simultaneously. Supports up to 100 models; model names must be unique. If not specified, no models are created.",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/ProviderModel",
+        "description": "Provider model information, including model identifier, name, metadata, and rate limiting configuration.",
+        "type": "object"
+      },
+      "maxItems": 100,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "ProviderName": {
+      "description": "Provider name. Names must be unique within the same model gateway. Supports Chinese, uppercase and lowercase letters, numbers, underscores (_), periods (.), and hyphens (-), with a length limit of 1–64 characters.",
+      "maxLength": 64,
+      "minLength": 1,
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "ProviderSource": {
+      "description": "Vendor source. Options: - **Domain**: Connect to upstream service via domain name.",
+      "type": "string"
+    },
+    "ProviderSpec": {
+      "$ref": "#/definitions/ProviderSpec",
+      "description": "Vendor connection configuration. Specify the upstream base address using BaseUrl, and select the network for upstream access using NetworkSpec.",
+      "type": "object"
+    },
+    "ProviderType": {
+      "description": "Vendor type. Options: - **Custom**: Custom vendor. - Other options: System preset vendor types. Only one vendor of the same non-Custom type can be created under the same model gateway.",
+      "type": "string"
+    },
+    "Tags": {
+      "description": "Vendor tag list. Supports up to 50 tags. Tag keys must be unique and cannot start with volc: or sys:. Prefix matching is case-insensitive.",
+      "insertionOrder": true,
+      "items": {
+        "$ref": "#/definitions/Tag",
+        "description": "Provider tags, including tag keys and tag values.",
+        "type": "object"
+      },
+      "maxItems": 50,
+      "semantic": "tags",
+      "type": "array",
+      "uniqueItems": true
+    },
+    "UpdatedAt": {
+      "description": "Supplier last update time. Standard RFC3339 format.",
+      "semantic": "updatedTime",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/BaseUrls",
+    "/properties/CreatedAt",
+    "/properties/ProviderId",
+    "/properties/UpdatedAt"
+  ],
+  "required": [
+    "ProviderName",
+    "ModelGatewayId",
+    "ProviderType",
+    "Protocols",
+    "ProviderSource",
+    "ProviderSpec",
+    "Credentials"
+  ],
+  "tagging": {
+    "tagOnCreate": true,
+    "taggable": true
+  },
+  "typeName": "Volcengine::AgentKit::ModelGatewayProvider",
+  "writeOnlyProperties": [
+    "/properties/Credentials"
+  ]
+}

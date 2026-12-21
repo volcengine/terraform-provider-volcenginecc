@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_agentkit_gateway_consumer_api_key.example "consumer_api_key_id"
