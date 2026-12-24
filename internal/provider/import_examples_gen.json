@@ -1793,5 +1793,20 @@
         "resource": "volcenginecc_redis_ssl",
         "identifier": ["InstanceId"],
         "path": "./examples/resources/volcenginecc_redis_ssl/import.sh"
+    },
+    {
+        "resource": "volcenginecc_fwcenter_vpc_fire_wall",
+        "identifier": ["VpcFirewallId"],
+        "path": "./examples/resources/volcenginecc_fwcenter_vpc_fire_wall/import.sh"
+    },
+    {
+        "resource": "volcenginecc_filenas_permission_group",
+        "identifier": ["PermissionGroupId","FileSystemType"],
+        "path": "./examples/resources/volcenginecc_filenas_permission_group/import.sh"
+    },
+    {
+        "resource": "volcenginecc_apig_route",
+        "identifier": ["RouteId"],
+        "path": "./examples/resources/volcenginecc_apig_route/import.sh"
     }
 ]

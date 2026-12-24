@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_fwcenter_vpc_fire_wall.example "vpc_firewall_id"

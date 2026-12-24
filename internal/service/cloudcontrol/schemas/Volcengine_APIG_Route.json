@@ -1,0 +1,624 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/ServiceId"
+  ],
+  "definitions": {
+    "AIProviderSettings": {
+      "description": "AI model configuration",
+      "properties": {
+        "Model": {
+          "description": "Target Model",
+          "type": "string"
+        },
+        "TargetPath": {
+          "description": "Target path",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AdvancedSetting": {
+      "description": "Advanced Settings",
+      "properties": {
+        "CorsPolicySetting": {
+          "$ref": "#/definitions/CorsPolicySetting",
+          "description": "CORS Settings",
+          "type": "object"
+        },
+        "HeaderOperations": {
+          "description": "Edit Request Header. Length limit: 0–5",
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/HeaderOperation"
+          },
+          "maxItems": 5,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "MirrorPolicies": {
+          "description": "Traffic Mirroring. Length limit: 0–1",
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/MirrorPolicy"
+          },
+          "maxItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "RetryPolicySetting": {
+          "$ref": "#/definitions/RetryPolicySetting",
+          "description": "Retry settings",
+          "type": "object"
+        },
+        "TimeoutSetting": {
+          "$ref": "#/definitions/TimeoutSetting",
+          "description": "Timeout settings",
+          "type": "object"
+        },
+        "URLRewriteSetting": {
+          "$ref": "#/definitions/URLRewriteSetting",
+          "description": "URL rewrite settings",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "AllowOrigin": {
+      "description": "Allowed Origin List",
+      "properties": {
+        "MatchType": {
+          "description": "Match Type. Options: exact: exact match; regex: regex match",
+          "type": "string"
+        },
+        "Value": {
+          "description": "CORS List",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "CorsPolicySetting": {
+      "description": "CORS Settings",
+      "properties": {
+        "AllowCredentials": {
+          "default": false,
+          "description": "Send Credentials. Default: false",
+          "type": "boolean"
+        },
+        "AllowHeaders": {
+          "description": "Allowed Non-Simple Request Headers",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "AllowMethods": {
+          "description": "Allowed HTTP methods. Values: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH.",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "AllowOrigins": {
+          "description": "Allowed Origin",
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/AllowOrigin"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "Enable": {
+          "description": "Enable",
+          "type": "boolean"
+        },
+        "ExposeHeaders": {
+          "description": "Non-simple response headers allowed for client access",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "MaxAge": {
+          "description": "Cache duration. Valid cache duration for preflight request results. Unit: seconds.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "CustomDomain": {
+      "description": "Custom Domain Name",
+      "properties": {
+        "Domain": {
+          "description": "Custom Domain Name",
+          "type": "string"
+        },
+        "DomainId": {
+          "description": "Custom Domain Name ID",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Domain": {
+      "description": "Default domain name",
+      "properties": {
+        "Domain": {
+          "description": "Domain Name",
+          "type": "string"
+        },
+        "Type": {
+          "description": "Type. Values: public: public network. private: private network.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "FallbackSetting": {
+      "description": "Fallback configuration",
+      "properties": {
+        "Conditions": {
+          "description": "Fallback conditions. Values: 4xx: Backend server returns a 4xx status code. 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs.",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "Enable": {
+          "description": "Enable",
+          "type": "boolean"
+        },
+        "FallbackUpstreams": {
+          "description": "Fallback Upstream List. Maximum: 1",
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/FallbackUpstream"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "type": "object"
+    },
+    "FallbackUpstream": {
+      "description": "Fallback Upstream。",
+      "properties": {
+        "AIProviderSettings": {
+          "$ref": "#/definitions/AIProviderSettings",
+          "description": "AI model configuration",
+          "type": "object"
+        },
+        "UpstreamId": {
+          "description": "Upstream ID。",
+          "type": "string"
+        },
+        "Version": {
+          "description": "Canary Version",
+          "type": "string"
+        },
+        "Weight": {
+          "description": "Weight. Value range: 1–10000.",
+          "maximum": 10000,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Header": {
+      "description": "Request Header",
+      "properties": {
+        "Key": {
+          "description": "Match Key",
+          "type": "string"
+        },
+        "Value": {
+          "$ref": "#/definitions/Value",
+          "description": "Match Value",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "HeaderOperation": {
+      "description": "Edit Request Header",
+      "properties": {
+        "Key": {
+          "description": "Key. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_). Length limit: 1–256 characters.",
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Operation": {
+          "description": "Operation. Options: set: overwrite; add: append; remove: remove",
+          "type": "string"
+        },
+        "Value": {
+          "description": "Value. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_), length limit: 1–256 characters",
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "MatchRule": {
+      "description": "Match Rule",
+      "properties": {
+        "Header": {
+          "description": "Request headers. Number of headers: 0–5. Supports uppercase and lowercase letters, numbers, hyphens (-), and underscores (_). Length limit: 1–256 characters. Cannot contain spaces.",
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/Header"
+          },
+          "maxItems": 5,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "Method": {
+          "description": "Request Method. Options: GET, POST, PUT, DELETE, HEAD, OPTIONS, CONNECT, PATCH",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "Path": {
+          "$ref": "#/definitions/Path",
+          "description": "Path. Must start with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces",
+          "type": "object"
+        },
+        "QueryString": {
+          "description": "Request Parameter. Supports ASCII printable characters, length limit: 1–256 characters. Cannot contain spaces",
+          "insertionOrder": false,
+          "items": {
+            "$ref": "#/definitions/QueryString"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "type": "object"
+    },
+    "MirrorPolicy": {
+      "description": "Traffic mirroring",
+      "properties": {
+        "Percent": {
+          "$ref": "#/definitions/Percent",
+          "description": "Ratio",
+          "type": "object"
+        },
+        "Upstream": {
+          "$ref": "#/definitions/Upstream",
+          "description": "Upstream。",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "Path": {
+      "description": "Path",
+      "properties": {
+        "MatchContent": {
+          "description": "Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.",
+          "type": "string"
+        },
+        "MatchType": {
+          "description": "Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Percent": {
+      "description": "Ratio",
+      "properties": {
+        "Value": {
+          "description": "Ratio Value. Allowed range: 0–100",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "QueryString": {
+      "description": "Request parameters",
+      "properties": {
+        "Key": {
+          "description": "Match Key",
+          "type": "string"
+        },
+        "Value": {
+          "$ref": "#/definitions/Path",
+          "description": "Match Value",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "RetryPolicySetting": {
+      "description": "Retry settings",
+      "properties": {
+        "Attempts": {
+          "description": "Retry Count",
+          "format": "int64",
+          "type": "integer"
+        },
+        "Enable": {
+          "description": "Enable",
+          "type": "boolean"
+        },
+        "HttpCodes": {
+          "description": "Status code",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "RetryOn": {
+          "description": "Retry conditions. Values: 5xx: Backend server returns a 5xx status code, or a connection disconnect, reset, or read timeout occurs. reset: Connection disconnect, reset, or read timeout occurs. connect-failure: Failed to connect to backend server, request error. refused-stream: Backend service uses REFUSED_STREAM error code to reset the stream. cancelled: gRPC status code in backend service response header is cancelled. deadline-exceeded: gRPC status code in backend service response header is deadline-exceeded. internal: gRPC status code in backend service response header is internal. resource-exhausted: gRPC status code in backend service response header is resource-exhausted. unavailable: gRPC status code in backend service response header is unavailable.",
+          "insertionOrder": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "type": "object"
+    },
+    "TimeoutSetting": {
+      "description": "Timeout settings",
+      "properties": {
+        "Enable": {
+          "description": "Enable",
+          "type": "boolean"
+        },
+        "Timeout": {
+          "description": "Timeout Duration (seconds)",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "URLRewriteSetting": {
+      "description": "URL rewrite settings",
+      "properties": {
+        "Enable": {
+          "description": "Enable",
+          "type": "boolean"
+        },
+        "URLRewrite": {
+          "description": "Rewrite Path. Must start and end with “/”; “/” cannot appear more than 30 times. Supports ASCII printable characters, length limit: 1–256 characters",
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Upstream": {
+      "description": "Upstream。",
+      "properties": {
+        "Type": {
+          "description": "Upstream Type",
+          "type": "string"
+        },
+        "UpstreamId": {
+          "description": "Upstream ID。",
+          "type": "string"
+        },
+        "Version": {
+          "description": "Canary Version",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UpstreamList": {
+      "description": "Upstream Traffic Distribution",
+      "properties": {
+        "AIProviderSettings": {
+          "$ref": "#/definitions/AIProviderSettings",
+          "description": "AI model configuration",
+          "type": "object"
+        },
+        "UpstreamId": {
+          "description": "Upstream ID。",
+          "type": "string"
+        },
+        "Version": {
+          "description": "Canary Version",
+          "type": "string"
+        },
+        "Weight": {
+          "description": "Weight. Value range: 1–10000.",
+          "maximum": 10000,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Value": {
+      "description": "Match Value",
+      "properties": {
+        "MatchContent": {
+          "description": "Match value. Supports printable ASCII characters. Length limit: 1–256 characters. Cannot contain spaces.",
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "MatchType": {
+          "description": "Match Type. Options: Exact: exact match; Prefix: prefix match; Regex: regex match",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "description": "By creating routes, you can distribute requests that meet the rules to multiple target upstreams based on the configured traffic weights, supporting scenarios such as multi-version application management",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/ServiceId",
+      "/properties/UpstreamList/*/UpstreamId",
+      "/properties/Name",
+      "/properties/MatchRule/Path/MatchContent"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "apig:CreateRoute",
+        "apig:GetRoute"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "apig:DeleteRoute",
+        "apig:GetRoute"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "apig:ListRoutes"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "apig:GetRoute"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "apig:UpdateRoute",
+        "apig:GetRoute"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/RouteId"
+  ],
+  "properties": {
+    "AdvancedSetting": {
+      "$ref": "#/definitions/AdvancedSetting",
+      "description": "Advanced Settings",
+      "type": "object"
+    },
+    "CreatedTime": {
+      "description": "Creation Time",
+      "semantic": "createdTime",
+      "type": "string"
+    },
+    "CustomDomains": {
+      "description": "Custom Domain Name",
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/CustomDomain"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Domains": {
+      "description": "Default domain name",
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Domain"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "Enable": {
+      "description": "Enable",
+      "type": "boolean"
+    },
+    "FallbackSetting": {
+      "$ref": "#/definitions/FallbackSetting",
+      "description": "Fallback configuration",
+      "type": "object"
+    },
+    "MatchRule": {
+      "$ref": "#/definitions/MatchRule",
+      "description": "Match Rule",
+      "type": "object"
+    },
+    "Name": {
+      "description": "Route name",
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "Priority": {
+      "description": "Priority",
+      "format": "int64",
+      "type": "integer"
+    },
+    "Reason": {
+      "description": "Unavailable Reason",
+      "type": "string"
+    },
+    "RouteId": {
+      "description": "Route ID",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "ServiceId": {
+      "description": "Service ID",
+      "type": "string"
+    },
+    "ServiceName": {
+      "description": "Service name",
+      "type": "string"
+    },
+    "Status": {
+      "description": "Route Status",
+      "semantic": "status",
+      "type": "string"
+    },
+    "UpdatedTime": {
+      "description": "Update time",
+      "semantic": "updatedTime",
+      "type": "string"
+    },
+    "UpstreamList": {
+      "description": "Upstream Traffic Distribution",
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/UpstreamList"
+      },
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/RouteId",
+    "/properties/CreatedTime",
+    "/properties/Reason",
+    "/properties/ServiceName",
+    "/properties/Status",
+    "/properties/UpdatedTime",
+    "/properties/CustomDomains",
+    "/properties/Domains"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::APIG::Route"
+}

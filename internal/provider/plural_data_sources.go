@@ -360,6 +360,9 @@
 //go:generate go run generators/plural-data-source/main.go -data-source volcenginecc_id_identity_provider_oauths -cctype Volcengine::ID::IdentityProviderOAuth -package id ../volcengine/id/identity_provider_oauth_plural_data_source_gen.go ../volcengine/id/identity_provider_oauth_plural_data_source_gen_test.go
 //go:generate go run generators/plural-data-source/main.go -data-source volcenginecc_id_policies -cctype Volcengine::ID::Policy -package id ../volcengine/id/policy_plural_data_source_gen.go ../volcengine/id/policy_plural_data_source_gen_test.go
 //go:generate go run generators/plural-data-source/main.go -data-source volcenginecc_redis_ssls -cctype Volcengine::Redis::Ssl -package redis ../volcengine/redis/ssl_plural_data_source_gen.go ../volcengine/redis/ssl_plural_data_source_gen_test.go
+//go:generate go run generators/plural-data-source/main.go -data-source volcenginecc_fwcenter_vpc_fire_walls -cctype Volcengine::FWCenter::VpcFirewall -package fwcenter ../volcengine/fwcenter/vpc_fire_wall_plural_data_source_gen.go ../volcengine/fwcenter/vpc_fire_wall_plural_data_source_gen_test.go
+//go:generate go run generators/plural-data-source/main.go -data-source volcenginecc_filenas_permission_groups -cctype Volcengine::FileNAS::PermissionGroup -package filenas ../volcengine/filenas/permission_group_plural_data_source_gen.go ../volcengine/filenas/permission_group_plural_data_source_gen_test.go
+//go:generate go run generators/plural-data-source/main.go -data-source volcenginecc_apig_routes -cctype Volcengine::APIG::Route -package apig ../volcengine/apig/route_plural_data_source_gen.go ../volcengine/apig/route_plural_data_source_gen_test.go
 
 package provider
 

@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_apig_route.example "route_id"
