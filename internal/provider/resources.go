@@ -361,6 +361,9 @@
 //go:generate go run generators/resource/main.go -resource volcenginecc_id_identity_provider_oauth -ccschema ../service/cloudcontrol/schemas/Volcengine_ID_IdentityProviderOAuth.json -package id -- ../volcengine/id/identity_provider_oauth_resource_gen.go ../volcengine/id/identity_provider_oauth_resource_gen_test.go
 //go:generate go run generators/resource/main.go -resource volcenginecc_id_policy -ccschema ../service/cloudcontrol/schemas/Volcengine_ID_Policy.json -package id -- ../volcengine/id/policy_resource_gen.go ../volcengine/id/policy_resource_gen_test.go
 //go:generate go run generators/resource/main.go -resource volcenginecc_redis_ssl -ccschema ../service/cloudcontrol/schemas/Volcengine_Redis_Ssl.json -package redis -- ../volcengine/redis/ssl_resource_gen.go ../volcengine/redis/ssl_resource_gen_test.go
+//go:generate go run generators/resource/main.go -resource volcenginecc_fwcenter_vpc_fire_wall -ccschema ../service/cloudcontrol/schemas/Volcengine_FWCenter_VPCFireWall.json -package fwcenter -- ../volcengine/fwcenter/vpc_fire_wall_resource_gen.go ../volcengine/fwcenter/vpc_fire_wall_resource_gen_test.go
+//go:generate go run generators/resource/main.go -resource volcenginecc_filenas_permission_group -ccschema ../service/cloudcontrol/schemas/Volcengine_FileNAS_PermissionGroup.json -package filenas -- ../volcengine/filenas/permission_group_resource_gen.go ../volcengine/filenas/permission_group_resource_gen_test.go
+//go:generate go run generators/resource/main.go -resource volcenginecc_apig_route -ccschema ../service/cloudcontrol/schemas/Volcengine_APIG_Route.json -package apig -- ../volcengine/apig/route_resource_gen.go ../volcengine/apig/route_resource_gen_test.go
 
 package provider
 

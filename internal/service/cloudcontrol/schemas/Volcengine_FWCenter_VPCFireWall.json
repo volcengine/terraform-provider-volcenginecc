@@ -1,0 +1,276 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/RouteMode",
+    "/properties/CloudFirewallId",
+    "/properties/TransitRouterId",
+    "/properties/ProjectName"
+  ],
+  "definitions": {
+    "Tag": {
+      "description": "Tag information of the VPC edge firewall instance.",
+      "properties": {
+        "Key": {
+          "description": "Tag key, length limit: 1–128 characters.",
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "Value": {
+          "description": "Tag value, length limit: 0–256 characters.",
+          "maxLength": 256,
+          "type": "string"
+        }
+      },
+      "required": [
+        "Key"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "VPC edge firewall instance. Provides security protection and access control for east-west traffic passing through the transit router.",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/FirewallStatus",
+      "/properties/MemberAccountId",
+      "/properties/Region",
+      "/properties/RouteMode",
+      "/properties/RoutePolicyStatus",
+      "/properties/TransitRouterId",
+      "/properties/TransitRouterName",
+      "/properties/VpcFirewallId",
+      "/properties/VpcFirewallName"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "fw_center:CreateVpcFirewall",
+        "fw_center:DescribeVpcFirewallList"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "fw_center:DeleteVpcFirewall",
+        "fw_center:DescribeVpcFirewallList"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "fw_center:DescribeVpcFirewallList"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "fw_center:DescribeVpcFirewallList"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "fw_center:ModifyVpcFirewall",
+        "fw_center:DescribeVpcFirewallList"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/VpcFirewallId"
+  ],
+  "properties": {
+    "AccountId": {
+      "description": "Account ID of the VPC edge firewall instance.",
+      "type": "string"
+    },
+    "Bandwidth": {
+      "description": "Authorized bandwidth of the VPC edge firewall instance, unit: Mbps, range: 100–20000.",
+      "format": "int64",
+      "maximum": 20000,
+      "minimum": 100,
+      "type": "integer"
+    },
+    "BypassStatus": {
+      "description": "Bypass status of the VPC edge firewall. Example value: false.",
+      "type": "string"
+    },
+    "CloudFirewallId": {
+      "description": "Cloud firewall instance ID.",
+      "type": "string"
+    },
+    "EnableIpv6": {
+      "description": "Whether IPv6 is enabled for the VPC edge firewall. true: enabled; false: not enabled.",
+      "type": "boolean"
+    },
+    "ErrMessage": {
+      "description": "Error information of the VPC edge firewall instance.",
+      "type": "string"
+    },
+    "FirewallStatus": {
+      "description": "Status of the VPC edge firewall instance. creating: creating; deleting: deleting; opened: created; closed: not created; error: error; updating: upgrading.",
+      "semantic": "status",
+      "type": "string"
+    },
+    "FirewallSubnetCidr": {
+      "description": "Subnet 1 CIDR block of the VPC, used for management and data interfaces. CIDR format.",
+      "type": "string"
+    },
+    "FirewallVpcCidr": {
+      "description": "VPC CIDR block of the VPC edge firewall. CIDR format.",
+      "type": "string"
+    },
+    "InstanceType": {
+      "description": "Instance type. 1: Standard instance; 2: High availability instance; 3: GWLB instance; 4: Hybrid instance.",
+      "format": "int32",
+      "type": "integer"
+    },
+    "MemberAccountId": {
+      "description": "Member account ID.",
+      "type": "string"
+    },
+    "MemberAccountName": {
+      "description": "Member account name.",
+      "type": "string"
+    },
+    "PeakTrafficWithin7Day": {
+      "description": "Peak traffic in the past 7 days, unit: bps.",
+      "format": "int64",
+      "type": "integer"
+    },
+    "ProjectName": {
+      "description": "Project name. Default value: default.",
+      "semantic": "projectName",
+      "type": "string"
+    },
+    "ProjectNameForTr": {
+      "description": "Project name of the associated transit router.",
+      "type": "string"
+    },
+    "Region": {
+      "description": "Region of the VPC edge firewall instance.",
+      "type": "string"
+    },
+    "RouteMode": {
+      "description": "Routing mode. manual: manual mode; auto: automatic mode.",
+      "enum": [
+        "manual",
+        "auto"
+      ],
+      "type": "string"
+    },
+    "RoutePolicyStatus": {
+      "description": "Traffic diversion status of the VPC edge firewall. opened: enabled; closed: disabled; pending: configuring.",
+      "type": "string"
+    },
+    "ScheduleEndTime": {
+      "description": "End time of the scheduled upgrade plan, Unix timestamp.",
+      "format": "int64",
+      "type": "integer"
+    },
+    "ScheduleStartTime": {
+      "description": "Start time of the scheduled upgrade plan, Unix timestamp.",
+      "format": "int64",
+      "type": "integer"
+    },
+    "Tags": {
+      "description": "Tag list. Specify only during creation; cannot be modified after creation.",
+      "insertionOrder": false,
+      "items": {
+        "$ref": "#/definitions/Tag"
+      },
+      "semantic": "tags",
+      "type": "array",
+      "uniqueItems": true
+    },
+    "TrAttachmentMasterCidr": {
+      "description": "Subnet 2 CIDR block of the VPC, used for binding the transit router. CIDR format.",
+      "type": "string"
+    },
+    "TrAttachmentSlaveCidr": {
+      "description": "Subnet 3 CIDR block of the VPC, used for binding the transit router. CIDR format.",
+      "type": "string"
+    },
+    "TransitRouterDescription": {
+      "description": "Description of the associated transit router.",
+      "type": "string"
+    },
+    "TransitRouterId": {
+      "description": "Transit router instance ID. Cannot be modified after creation.",
+      "type": "string"
+    },
+    "TransitRouterName": {
+      "description": "Instance name of the associated transit router.",
+      "type": "string"
+    },
+    "UpgradeProgress": {
+      "description": "Upgrade progress. Example value: 0.5.",
+      "type": "number"
+    },
+    "UpgradeStatus": {
+      "description": "Upgrade status. FAILED: upgrade failed; RUNNING: running; UPDATING: upgrading; PENDING: waiting for scheduled upgrade.",
+      "type": "string"
+    },
+    "UpgradeVersionCode": {
+      "description": "Version number to be upgraded.",
+      "type": "string"
+    },
+    "VersionCode": {
+      "description": "Current version number.",
+      "type": "string"
+    },
+    "VpcFirewallId": {
+      "description": "VPC edge firewall instance ID.",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "VpcFirewallName": {
+      "description": "VPC edge firewall instance name.",
+      "semantic": "resourceName",
+      "type": "string"
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/AccountId",
+    "/properties/BypassStatus",
+    "/properties/EnableIpv6",
+    "/properties/ErrMessage",
+    "/properties/FirewallStatus",
+    "/properties/InstanceType",
+    "/properties/MemberAccountId",
+    "/properties/MemberAccountName",
+    "/properties/PeakTrafficWithin7Day",
+    "/properties/ProjectNameForTr",
+    "/properties/Region",
+    "/properties/RoutePolicyStatus",
+    "/properties/ScheduleEndTime",
+    "/properties/ScheduleStartTime",
+    "/properties/TransitRouterDescription",
+    "/properties/TransitRouterName",
+    "/properties/UpgradeProgress",
+    "/properties/UpgradeStatus",
+    "/properties/UpgradeVersionCode",
+    "/properties/VersionCode",
+    "/properties/VpcFirewallId"
+  ],
+  "required": [
+    "Bandwidth",
+    "FirewallSubnetCidr",
+    "FirewallVpcCidr",
+    "RouteMode",
+    "TrAttachmentMasterCidr",
+    "TrAttachmentSlaveCidr",
+    "TransitRouterId",
+    "VpcFirewallName"
+  ],
+  "tagging": {
+    "tagOnCreate": true,
+    "taggable": true
+  },
+  "typeName": "Volcengine::FWCenter::VpcFirewall",
+  "writeOnlyProperties": [
+    "/properties/Tags",
+    "/properties/CloudFirewallId",
+    "/properties/FirewallSubnetCidr",
+    "/properties/FirewallVpcCidr",
+    "/properties/ProjectName",
+    "/properties/TrAttachmentMasterCidr",
+    "/properties/TrAttachmentSlaveCidr"
+  ]
+}

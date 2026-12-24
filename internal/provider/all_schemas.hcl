@@ -1451,3 +1451,15 @@ resource_schema "volcengine_id_policy" {
 resource_schema "volcengine_redis_ssl" {
   cloudcontrol_type_name = "Volcengine::Redis::Ssl"
 }
+
+resource_schema "volcengine_fwcenter_vpc_fire_wall" {
+  cloudcontrol_type_name = "Volcengine::FWCenter::VPCFireWall"
+}
+
+resource_schema "volcengine_filenas_permission_group" {
+  cloudcontrol_type_name = "Volcengine::FileNAS::PermissionGroup"
+}
+
+resource_schema "volcengine_apig_route" {
+  cloudcontrol_type_name = "Volcengine::APIG::Route"
+}

@@ -1,0 +1,1 @@
+$ terraform import volcenginecc_filenas_permission_group.example "permission_group_id|file_system_type"

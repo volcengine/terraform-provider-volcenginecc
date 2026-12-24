@@ -1,0 +1,118 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/FileSystemType"
+  ],
+  "description": "FileNAS permission groups and all their access rules. Supports creating, querying, updating, deleting, and paginated listing of permission groups by type.",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/FileSystemType",
+      "/properties/PermissionGroupId",
+      "/properties/PermissionGroupName"
+    ],
+    "required": [
+      "/properties/FileSystemType"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "FileNAS:CreatePermissionGroup",
+        "FileNAS:DescribePermissionGroups",
+        "FileNAS:DescribePermissionRules",
+        "FileNAS:UpdatePermissionRule"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "FileNAS:DeletePermissionGroup",
+        "FileNAS:DescribePermissionGroups"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "FileNAS:DescribePermissionGroups"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "FileNAS:DescribePermissionGroups",
+        "FileNAS:DescribePermissionRules"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "FileNAS:DescribePermissionGroups",
+        "FileNAS:DescribePermissionRules",
+        "FileNAS:UpdatePermissionGroup",
+        "FileNAS:UpdatePermissionRule"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/PermissionGroupId",
+    "/properties/FileSystemType"
+  ],
+  "properties": {
+    "Description": {
+      "description": "Description of the permission group, 0–120 characters in length. Optional.",
+      "semantic": "description",
+      "type": "string"
+    },
+    "FileSystemType": {
+      "description": "File system type associated with the permission group. Extreme indicates NAS Extreme, Capacity indicates NAS Capacity, and Cache indicates NAS Cache.",
+      "type": "string"
+    },
+    "PermissionGroupId": {
+      "description": "Permission group ID, assigned by the system when the group is created. Identifies the permission group together with FileSystemType.",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "PermissionGroupName": {
+      "description": "Permission group name, 1–128 characters in length. Can only contain Chinese characters, letters, numbers, underscores (_), and hyphens (-), and cannot start with a number or hyphen.",
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "PermissionRules": {
+      "description": "Complete list of access rules for the permission group. Must include at least one rule, and rules cannot be duplicated. Each rule specifies the authorized address, access permission, and user mapping mode.",
+      "insertionOrder": false,
+      "items": {
+        "properties": {
+          "CidrIp": {
+            "description": "Client IP addresses or CIDR ranges allowed to access the file system, such as 192.0.2.1 or 192.0.2.0/24.",
+            "type": "string"
+          },
+          "RwMode": {
+            "description": "Access permissions for the authorized address to the file system. RW indicates read-write, RO indicates read-only.",
+            "type": "string"
+          },
+          "UserMode": {
+            "description": "User mapping mode. No_root_squash retains root identity, Root_squash maps the root user to an anonymous user, and All_squash maps all users to anonymous users.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "CidrIp",
+          "RwMode",
+          "UserMode"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/PermissionGroupId"
+  ],
+  "required": [
+    "FileSystemType",
+    "PermissionGroupName",
+    "PermissionRules"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::FileNAS::PermissionGroup"
+}
