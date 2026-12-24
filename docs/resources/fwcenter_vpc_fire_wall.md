@@ -12,7 +12,7 @@ VPC edge firewall instance. Provides security protection and access control for 
 ## Example Usage
 
 ```terraform
-resource "volcenginecc_fwcenter_vpc_firewall" "Example" {
+resource "volcenginecc_fwcenter_vpc_fire_wall" "Example" {
   vpc_firewall_name         = "test-vpc-firewall"
   transit_router_id         = "tr-2kjia09nfllhc6n1xxxxxx"
   route_mode                = "manual"
