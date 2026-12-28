@@ -364,6 +364,7 @@
 //go:generate go run generators/singular-data-source/main.go -data-source volcenginecc_fwcenter_vpc_fire_wall -ccschema ../service/cloudcontrol/schemas/Volcengine_FWCenter_VPCFireWall.json -package fwcenter ../volcengine/fwcenter/vpc_fire_wall_singular_data_source_gen.go ../volcengine/fwcenter/vpc_fire_wall_singular_data_source_gen_test.go
 //go:generate go run generators/singular-data-source/main.go -data-source volcenginecc_filenas_permission_group -ccschema ../service/cloudcontrol/schemas/Volcengine_FileNAS_PermissionGroup.json -package filenas ../volcengine/filenas/permission_group_singular_data_source_gen.go ../volcengine/filenas/permission_group_singular_data_source_gen_test.go
 //go:generate go run generators/singular-data-source/main.go -data-source volcenginecc_apig_route -ccschema ../service/cloudcontrol/schemas/Volcengine_APIG_Route.json -package apig ../volcengine/apig/route_singular_data_source_gen.go ../volcengine/apig/route_singular_data_source_gen_test.go
+//go:generate go run generators/singular-data-source/main.go -data-source volcenginecc_hbase_allow_list -ccschema ../service/cloudcontrol/schemas/Volcengine_HBase_AllowList.json -package hbase ../volcengine/hbase/allow_list_singular_data_source_gen.go ../volcengine/hbase/allow_list_singular_data_source_gen_test.go
 
 package provider
 

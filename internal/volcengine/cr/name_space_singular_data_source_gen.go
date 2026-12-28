@@ -71,6 +71,17 @@ func nameSpaceDataSource(ctx context.Context) (datasource.DataSource, error) {
 			Description: "Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
+		// Property: RepositoryDefaultAccessLevel
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Default access level for artifact repository, only set when creating a namespace",
+		//	  "type": "string"
+		//	}
+		"repository_default_access_level": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "Default access level for artifact repository, only set when creating a namespace",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
 	} /*END SCHEMA*/
 
 	attributes["id"] = schema.StringAttribute{
@@ -88,10 +99,11 @@ func nameSpaceDataSource(ctx context.Context) (datasource.DataSource, error) {
 	opts = opts.WithCloudControlTypeName("Volcengine::CR::NameSpace").WithTerraformTypeName("volcenginecc_cr_name_space")
 	opts = opts.WithTerraformSchema(schema)
 	opts = opts.WithAttributeNameMap(map[string]string{
-		"created_time": "CreatedTime",
-		"name":         "Name",
-		"project":      "Project",
-		"registry":     "Registry",
+		"created_time":                    "CreatedTime",
+		"name":                            "Name",
+		"project":                         "Project",
+		"registry":                        "Registry",
+		"repository_default_access_level": "RepositoryDefaultAccessLevel",
 	})
 
 	v, err := generic.NewSingularDataSource(ctx, opts...)

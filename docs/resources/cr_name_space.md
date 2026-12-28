@@ -13,9 +13,10 @@ A namespace is a collection of OCI artifact repositories that share related attr
 
 ```terraform
 resource "volcenginecc_cr_name_space" "NamespaceDemo" {
-  registry = "test"
-  name     = "testnamespace"
-  project  = "default"
+  registry                        = "demo-registry"
+  name                            = "demo-namespace"
+  project                         = "default"
+  repository_default_access_level = "Private"
 }
 ```
 
@@ -30,6 +31,7 @@ resource "volcenginecc_cr_name_space" "NamespaceDemo" {
 ### Optional
 
 - `project` (String) Name of the project to which the namespace belongs. This parameter is case-sensitive and must not exceed 64 characters. If the parameter is empty, the namespace is associated with the default project.
+- `repository_default_access_level` (String) Default access level for artifact repository, only set when creating a namespace
 
 ### Read-Only
 

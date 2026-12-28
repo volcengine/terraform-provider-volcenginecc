@@ -67,6 +67,20 @@ func dBAccountResource(ctx context.Context) (resource.Resource, error) {
 				stringplanmodifier.UseStateForUnknown(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
+		// Property: AccountStatus
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Account Status. Unavailable: Not Available. Available: Available.",
+		//	  "type": "string"
+		//	}
+		"account_status": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "Account Status. Unavailable: Not Available. Available: Available.",
+			Computed:    true,
+			PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
+				stringplanmodifier.UseStateForUnknown(),
+			}, /*END PLAN MODIFIERS*/
+		}, /*END ATTRIBUTE*/
 		// Property: AccountType
 		// Cloud Control resource type schema:
 		//
@@ -90,11 +104,9 @@ func dBAccountResource(ctx context.Context) (resource.Resource, error) {
 		//	}
 		"instance_id": schema.StringAttribute{ /*START ATTRIBUTE*/
 			Description: "Instance ID",
-			Optional:    true,
-			Computed:    true,
+			Required:    true,
 			PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
-				stringplanmodifier.UseStateForUnknown(),
-				stringplanmodifier.RequiresReplaceIfConfigured(),
+				stringplanmodifier.RequiresReplace(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
 		// Property: NotAllowPrivileges
@@ -144,6 +156,7 @@ func dBAccountResource(ctx context.Context) (resource.Resource, error) {
 		"account_name":         "AccountName",
 		"account_password":     "AccountPassword",
 		"account_privileges":   "AccountPrivileges",
+		"account_status":       "AccountStatus",
 		"account_type":         "AccountType",
 		"instance_id":          "InstanceId",
 		"not_allow_privileges": "NotAllowPrivileges",
@@ -151,6 +164,10 @@ func dBAccountResource(ctx context.Context) (resource.Resource, error) {
 
 	opts = opts.WithWriteOnlyPropertyPaths([]string{
 		"/properties/AccountPassword",
+	})
+
+	opts = opts.WithReadOnlyPropertyPaths([]string{
+		"/properties/AccountStatus",
 	})
 
 	opts = opts.WithCreateOnlyPropertyPaths([]string{

@@ -1,0 +1,107 @@
+{
+  "additionalProperties": false,
+  "createOnlyProperties": [
+    "/properties/AllowListType"
+  ],
+  "description": "HBase Allowlist and all its instances are bound together. When deleting, unbind all current instances first, then delete the allowlist and keep the instances.",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/AllowListId",
+      "/properties/AllowListName"
+    ]
+  },
+  "handlers": {
+    "create": {
+      "permissions": [
+        "hbase:AssociateAllowList",
+        "hbase:CreateAllowList",
+        "hbase:DescribeAllowListDetail"
+      ]
+    },
+    "delete": {
+      "permissions": [
+        "hbase:DeleteAllowList",
+        "hbase:DescribeAllowListDetail",
+        "hbase:DescribeAllowLists",
+        "hbase:DisassociateAllowList"
+      ]
+    },
+    "list": {
+      "permissions": [
+        "hbase:DescribeAllowLists"
+      ]
+    },
+    "read": {
+      "permissions": [
+        "hbase:DescribeAllowListDetail"
+      ]
+    },
+    "update": {
+      "permissions": [
+        "hbase:AssociateAllowList",
+        "hbase:DescribeAllowListDetail",
+        "hbase:DisassociateAllowList",
+        "hbase:ModifyAllowList"
+      ]
+    }
+  },
+  "primaryIdentifier": [
+    "/properties/AllowListId"
+  ],
+  "properties": {
+    "AllowList": {
+      "description": "Allows access to the IPv4 address or CIDR address segment of the associated HBase instance, up to 300, non-repeatable. Multiple records are separated by commas, such as 10.1.1.1, 10.2.3.0/24. Set to 127.0.0.1 means all address access is prohibited. Forbid setting 0.0.0.0/0.",
+      "type": "string"
+    },
+    "AllowListDescription": {
+      "description": "Allowlist note, used to describe the purpose of the allowlist, up to 200 characters",
+      "semantic": "description",
+      "type": "string"
+    },
+    "AllowListId": {
+      "description": "The unique identifier returned by HBase when creating an allowlist. You can query the allowlist ID for a specific region using DescribeAllowLists.",
+      "semantic": "resourceId",
+      "type": "string"
+    },
+    "AllowListIpNum": {
+      "description": "Total number of IPv4 addresses and CIDR address ranges in the allowlist. Each address range is counted as one entry.",
+      "type": "integer"
+    },
+    "AllowListName": {
+      "description": "Allowlist name can be edited and must not duplicate an existing allowlist name. Length must be 1–32 characters. Only Chinese characters, letters, numbers, underscores (_) and hyphens (-) are supported. The name cannot start with a number or a hyphen.",
+      "semantic": "resourceName",
+      "type": "string"
+    },
+    "AllowListType": {
+      "description": "IP address type in the Allowlist. Only IPv4 is currently supported; the default is IPv4 and cannot be changed after creation.",
+      "type": "string"
+    },
+    "AssociatedInstanceNum": {
+      "description": "Current number of HBase instances bound to this allowlist. Modifying IP addresses or address ranges in the allowlist will affect access permissions for these instances.",
+      "type": "integer"
+    },
+    "InstanceIds": {
+      "description": "List of all HBase instance IDs associated with this Allowlist. When updated, newly added instances will be bound to this Allowlist, and removed instances will be unbound. Before unbinding, make sure any IP addresses that still need access to the instance are included in other allowlists bound to that instance.",
+      "insertionOrder": false,
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "readOnlyProperties": [
+    "/properties/AllowListId",
+    "/properties/AssociatedInstanceNum",
+    "/properties/AllowListIpNum"
+  ],
+  "required": [
+    "AllowListName",
+    "AllowList",
+    "AllowListType"
+  ],
+  "tagging": {
+    "taggable": false
+  },
+  "typeName": "Volcengine::HBase::AllowList"
+}

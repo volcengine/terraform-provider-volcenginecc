@@ -1463,3 +1463,7 @@ resource_schema "volcengine_filenas_permission_group" {
 resource_schema "volcengine_apig_route" {
   cloudcontrol_type_name = "Volcengine::APIG::Route"
 }
+
+resource_schema "volcengine_hbase_allow_list" {
+  cloudcontrol_type_name = "Volcengine::HBase::AllowList"
+}

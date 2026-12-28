@@ -97,6 +97,22 @@ func nameSpaceResource(ctx context.Context) (resource.Resource, error) {
 				stringplanmodifier.RequiresReplace(),
 			}, /*END PLAN MODIFIERS*/
 		}, /*END ATTRIBUTE*/
+		// Property: RepositoryDefaultAccessLevel
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Default access level for artifact repository, only set when creating a namespace",
+		//	  "type": "string"
+		//	}
+		"repository_default_access_level": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "Default access level for artifact repository, only set when creating a namespace",
+			Optional:    true,
+			Computed:    true,
+			PlanModifiers: []planmodifier.String{ /*START PLAN MODIFIERS*/
+				stringplanmodifier.UseStateForUnknown(),
+				stringplanmodifier.RequiresReplaceIfConfigured(),
+			}, /*END PLAN MODIFIERS*/
+		}, /*END ATTRIBUTE*/
 	} /*END SCHEMA*/
 
 	// Corresponds to Cloud Control primaryIdentifier.
@@ -119,10 +135,11 @@ func nameSpaceResource(ctx context.Context) (resource.Resource, error) {
 	opts = opts.WithCloudControlTypeName("Volcengine::CR::NameSpace").WithTerraformTypeName("volcenginecc_cr_name_space")
 	opts = opts.WithTerraformSchema(schema)
 	opts = opts.WithAttributeNameMap(map[string]string{
-		"created_time": "CreatedTime",
-		"name":         "Name",
-		"project":      "Project",
-		"registry":     "Registry",
+		"created_time":                    "CreatedTime",
+		"name":                            "Name",
+		"project":                         "Project",
+		"registry":                        "Registry",
+		"repository_default_access_level": "RepositoryDefaultAccessLevel",
 	})
 
 	opts = opts.IsImmutableType(true)
@@ -135,6 +152,7 @@ func nameSpaceResource(ctx context.Context) (resource.Resource, error) {
 		"/properties/Name",
 		"/properties/Registry",
 		"/properties/Project",
+		"/properties/RepositoryDefaultAccessLevel",
 	})
 	opts = opts.WithCreateTimeoutInMinutes(0).WithDeleteTimeoutInMinutes(0)
 
