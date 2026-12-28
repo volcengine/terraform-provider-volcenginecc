@@ -10,6 +10,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/volcengine/terraform-provider-volcenginecc/internal/generic"
 	"github.com/volcengine/terraform-provider-volcenginecc/internal/registry"
 )
@@ -36,6 +37,7 @@ func bucketDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	      "description": "Root node for object access control permissions",
 		//	      "insertionOrder": false,
 		//	      "items": {
+		//	        "description": "Single access control grant information",
 		//	        "properties": {
 		//	          "Grantee": {
 		//	            "description": "Authorized user information",
@@ -175,6 +177,7 @@ func bucketDataSource(ctx context.Context) (datasource.DataSource, error) {
 		// Cloud Control resource type schema:
 		//
 		//	{
+		//	  "description": "Access control grant configuration for the bucket",
 		//	  "properties": {
 		//	    "ACL": {
 		//	      "description": "Bucket access permissions. Includes private, public-read, public-read-write, authenticated-read, bucket-owner-read, bucket-owner-full-control, log-delivery-write, bucket-owner-entrusted, default.",
@@ -247,7 +250,8 @@ func bucketDataSource(ctx context.Context) (datasource.DataSource, error) {
 					Computed:    true,
 				}, /*END ATTRIBUTE*/
 			}, /*END SCHEMA*/
-			Computed: true,
+			Description: "Access control grant configuration for the bucket",
+			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: AzRedundancy
 		// Cloud Control resource type schema:
@@ -277,6 +281,107 @@ func bucketDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	}
 		"bucket_type": schema.StringAttribute{ /*START ATTRIBUTE*/
 			Description: "Bucket type. Includes hns: hierarchical bucket type, fns: flat bucket type",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
+		// Property: CorsRules
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Bucket cross-origin access rules",
+		//	  "insertionOrder": false,
+		//	  "items": {
+		//	    "description": "Bucket cross-origin access rules",
+		//	    "properties": {
+		//	      "AllowedHeaders": {
+		//	        "description": "Request headers allowed in cross-origin requests",
+		//	        "insertionOrder": false,
+		//	        "items": {
+		//	          "type": "string"
+		//	        },
+		//	        "type": "array",
+		//	        "uniqueItems": true
+		//	      },
+		//	      "AllowedMethods": {
+		//	        "description": "Allowed cross-origin request methods",
+		//	        "insertionOrder": false,
+		//	        "items": {
+		//	          "type": "string"
+		//	        },
+		//	        "type": "array",
+		//	        "uniqueItems": true
+		//	      },
+		//	      "AllowedOrigins": {
+		//	        "description": "Allowed origins for cross-origin requests",
+		//	        "insertionOrder": false,
+		//	        "items": {
+		//	          "type": "string"
+		//	        },
+		//	        "type": "array",
+		//	        "uniqueItems": true
+		//	      },
+		//	      "ExposeHeaders": {
+		//	        "description": "CORS response headers allowed for client access",
+		//	        "insertionOrder": false,
+		//	        "items": {
+		//	          "type": "string"
+		//	        },
+		//	        "type": "array",
+		//	        "uniqueItems": true
+		//	      },
+		//	      "MaxAgeSeconds": {
+		//	        "description": "Time for client to cache OPTIONS preflight request results, in seconds",
+		//	        "type": "integer"
+		//	      },
+		//	      "ResponseVary": {
+		//	        "description": "Whether to return the Vary: Origin response header",
+		//	        "type": "boolean"
+		//	      }
+		//	    },
+		//	    "type": "object"
+		//	  },
+		//	  "type": "array",
+		//	  "uniqueItems": true
+		//	}
+		"cors_rules": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
+				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+					// Property: AllowedHeaders
+					"allowed_headers": schema.SetAttribute{ /*START ATTRIBUTE*/
+						ElementType: types.StringType,
+						Description: "Request headers allowed in cross-origin requests",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: AllowedMethods
+					"allowed_methods": schema.SetAttribute{ /*START ATTRIBUTE*/
+						ElementType: types.StringType,
+						Description: "Allowed cross-origin request methods",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: AllowedOrigins
+					"allowed_origins": schema.SetAttribute{ /*START ATTRIBUTE*/
+						ElementType: types.StringType,
+						Description: "Allowed origins for cross-origin requests",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: ExposeHeaders
+					"expose_headers": schema.SetAttribute{ /*START ATTRIBUTE*/
+						ElementType: types.StringType,
+						Description: "CORS response headers allowed for client access",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: MaxAgeSeconds
+					"max_age_seconds": schema.Int64Attribute{ /*START ATTRIBUTE*/
+						Description: "Time for client to cache OPTIONS preflight request results, in seconds",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: ResponseVary
+					"response_vary": schema.BoolAttribute{ /*START ATTRIBUTE*/
+						Description: "Whether to return the Vary: Origin response header",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+				}, /*END SCHEMA*/
+			}, /*END NESTED OBJECT*/
+			Description: "Bucket cross-origin access rules",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
 		// Property: CreationDate
@@ -327,6 +432,219 @@ func bucketDataSource(ctx context.Context) (datasource.DataSource, error) {
 			Description: "Private network access domain name for the bucket's TOS protocol",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
+		// Property: InventoryConfigurations
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "All inventory configurations for the bucket",
+		//	  "insertionOrder": false,
+		//	  "items": {
+		//	    "description": "Single inventory configuration for the bucket",
+		//	    "properties": {
+		//	      "Destination": {
+		//	        "description": "Storage target for inventory files",
+		//	        "properties": {
+		//	          "TOSBucketDestination": {
+		//	            "description": "TOS bucket and file configuration for saving inventory files",
+		//	            "properties": {
+		//	              "AccountId": {
+		//	                "description": "Account ID of the target bucket owner",
+		//	                "type": "string"
+		//	              },
+		//	              "Bucket": {
+		//	                "description": "Destination bucket for saving inventory files",
+		//	                "type": "string"
+		//	              },
+		//	              "Format": {
+		//	                "description": "Inventory file format, such as CSV",
+		//	                "type": "string"
+		//	              },
+		//	              "Prefix": {
+		//	                "description": "Storage path prefix for inventory files in the target bucket",
+		//	                "type": "string"
+		//	              },
+		//	              "Role": {
+		//	                "description": "Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket",
+		//	                "type": "string"
+		//	              }
+		//	            },
+		//	            "type": "object"
+		//	          }
+		//	        },
+		//	        "type": "object"
+		//	      },
+		//	      "Filter": {
+		//	        "description": "Filter conditions for inventory objects",
+		//	        "properties": {
+		//	          "Prefix": {
+		//	            "description": "Name prefix for exported objects; if not set, exports all objects in the bucket",
+		//	            "type": "string"
+		//	          }
+		//	        },
+		//	        "type": "object"
+		//	      },
+		//	      "IncludedObjectVersions": {
+		//	        "description": "Exported object versions. All: all versions; Current: current version",
+		//	        "type": "string"
+		//	      },
+		//	      "InventoryId": {
+		//	        "description": "Inventory name for the bucket, unique within the current bucket",
+		//	        "type": "string"
+		//	      },
+		//	      "IsEnabled": {
+		//	        "description": "Whether to enable this bucket inventory configuration",
+		//	        "type": "boolean"
+		//	      },
+		//	      "IsUnCompressed": {
+		//	        "description": "Whether inventory files are not compressed",
+		//	        "type": "boolean"
+		//	      },
+		//	      "OptionalFields": {
+		//	        "description": "Additional object attributes exported in inventory files",
+		//	        "properties": {
+		//	          "Field": {
+		//	            "description": "List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass",
+		//	            "insertionOrder": false,
+		//	            "items": {
+		//	              "type": "string"
+		//	            },
+		//	            "type": "array",
+		//	            "uniqueItems": true
+		//	          }
+		//	        },
+		//	        "type": "object"
+		//	      },
+		//	      "Schedule": {
+		//	        "description": "Export interval for inventory files",
+		//	        "properties": {
+		//	          "Frequency": {
+		//	            "description": "Export interval. Daily: every day; Weekly: every week; Once: one-time export",
+		//	            "type": "string"
+		//	          }
+		//	        },
+		//	        "type": "object"
+		//	      }
+		//	    },
+		//	    "type": "object"
+		//	  },
+		//	  "type": "array",
+		//	  "uniqueItems": true
+		//	}
+		"inventory_configurations": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
+				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+					// Property: Destination
+					"destination": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
+						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+							// Property: TOSBucketDestination
+							"tos_bucket_destination": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
+								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+									// Property: AccountId
+									"account_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+										Description: "Account ID of the target bucket owner",
+										Computed:    true,
+									}, /*END ATTRIBUTE*/
+									// Property: Bucket
+									"bucket": schema.StringAttribute{ /*START ATTRIBUTE*/
+										Description: "Destination bucket for saving inventory files",
+										Computed:    true,
+									}, /*END ATTRIBUTE*/
+									// Property: Format
+									"format": schema.StringAttribute{ /*START ATTRIBUTE*/
+										Description: "Inventory file format, such as CSV",
+										Computed:    true,
+									}, /*END ATTRIBUTE*/
+									// Property: Prefix
+									"prefix": schema.StringAttribute{ /*START ATTRIBUTE*/
+										Description: "Storage path prefix for inventory files in the target bucket",
+										Computed:    true,
+									}, /*END ATTRIBUTE*/
+									// Property: Role
+									"role": schema.StringAttribute{ /*START ATTRIBUTE*/
+										Description: "Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket",
+										Computed:    true,
+									}, /*END ATTRIBUTE*/
+								}, /*END SCHEMA*/
+								Description: "TOS bucket and file configuration for saving inventory files",
+								Computed:    true,
+							}, /*END ATTRIBUTE*/
+						}, /*END SCHEMA*/
+						Description: "Storage target for inventory files",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: Filter
+					"filter": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
+						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+							// Property: Prefix
+							"prefix": schema.StringAttribute{ /*START ATTRIBUTE*/
+								Description: "Name prefix for exported objects; if not set, exports all objects in the bucket",
+								Computed:    true,
+							}, /*END ATTRIBUTE*/
+						}, /*END SCHEMA*/
+						Description: "Filter conditions for inventory objects",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: IncludedObjectVersions
+					"included_object_versions": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Exported object versions. All: all versions; Current: current version",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: InventoryId
+					"inventory_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Inventory name for the bucket, unique within the current bucket",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: IsEnabled
+					"is_enabled": schema.BoolAttribute{ /*START ATTRIBUTE*/
+						Description: "Whether to enable this bucket inventory configuration",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: IsUnCompressed
+					"is_un_compressed": schema.BoolAttribute{ /*START ATTRIBUTE*/
+						Description: "Whether inventory files are not compressed",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: OptionalFields
+					"optional_fields": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
+						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+							// Property: Field
+							"field": schema.SetAttribute{ /*START ATTRIBUTE*/
+								ElementType: types.StringType,
+								Description: "List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass",
+								Computed:    true,
+							}, /*END ATTRIBUTE*/
+						}, /*END SCHEMA*/
+						Description: "Additional object attributes exported in inventory files",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: Schedule
+					"schedule": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
+						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+							// Property: Frequency
+							"frequency": schema.StringAttribute{ /*START ATTRIBUTE*/
+								Description: "Export interval. Daily: every day; Weekly: every week; Once: one-time export",
+								Computed:    true,
+							}, /*END ATTRIBUTE*/
+						}, /*END SCHEMA*/
+						Description: "Export interval for inventory files",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+				}, /*END SCHEMA*/
+			}, /*END NESTED OBJECT*/
+			Description: "All inventory configurations for the bucket",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
+		// Property: KMSMasterKeyId
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "KMS master key ID used for default server-side encryption of the bucket",
+		//	  "type": "string"
+		//	}
+		"kms_master_key_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "KMS master key ID used for default server-side encryption of the bucket",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
 		// Property: Lifecycle
 		// Cloud Control resource type schema:
 		//
@@ -334,6 +652,7 @@ func bucketDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "description": "Bucket lifecycle",
 		//	  "insertionOrder": false,
 		//	  "items": {
+		//	    "description": "Single lifecycle rule for the bucket",
 		//	    "properties": {
 		//	      "AbortInCompleteMultipartUpload": {
 		//	        "description": "Specify expiration attributes for unmerged multipart tasks (fragments)",
@@ -396,6 +715,7 @@ func bucketDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "type": "string"
 		//	      },
 		//	      "NoCurrentVersionExpiration": {
+		//	        "description": "Expiration and deletion configuration for historical version objects",
 		//	        "properties": {
 		//	          "NonCurrentDate": {
 		//	            "description": "Specific date for deleting historical version objects in the lifecycle rule based on last modified time",
@@ -412,6 +732,7 @@ func bucketDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "description": "Expiration attribute for transitioning historical version objects in the lifecycle rule based on last modified time",
 		//	        "insertionOrder": false,
 		//	        "items": {
+		//	          "description": "Storage class conversion configuration for historical version objects",
 		//	          "properties": {
 		//	            "NonCurrentDate": {
 		//	              "description": "Specific date for historical version object transition in lifecycle rules based on last modified time",
@@ -456,6 +777,7 @@ func bucketDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "description": "Tag",
 		//	        "insertionOrder": false,
 		//	        "items": {
+		//	          "description": "Resource tag key-value pairs",
 		//	          "properties": {
 		//	            "Key": {
 		//	              "description": "Tag key",
@@ -479,6 +801,7 @@ func bucketDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	        "description": "Expiration attribute for transitioning the latest version object in the lifecycle rule based on last modified time",
 		//	        "insertionOrder": false,
 		//	        "items": {
+		//	          "description": "Storage class conversion configuration for current version objects",
 		//	          "properties": {
 		//	            "Date": {
 		//	              "description": "Specific date for latest version object transition in lifecycle rules based on last modified time",
@@ -591,7 +914,8 @@ func bucketDataSource(ctx context.Context) (datasource.DataSource, error) {
 								Computed:    true,
 							}, /*END ATTRIBUTE*/
 						}, /*END SCHEMA*/
-						Computed: true,
+						Description: "Expiration and deletion configuration for historical version objects",
+						Computed:    true,
 					}, /*END ATTRIBUTE*/
 					// Property: NonCurrentVersionTransitions
 					"non_current_version_transitions": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
@@ -699,6 +1023,284 @@ func bucketDataSource(ctx context.Context) (datasource.DataSource, error) {
 			Description: "Bucket name",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
+		// Property: NotificationRules
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Bucket event notification rules",
+		//	  "insertionOrder": false,
+		//	  "items": {
+		//	    "description": "Event notification rules for the bucket",
+		//	    "properties": {
+		//	      "Destination": {
+		//	        "description": "Push target for event notifications",
+		//	        "properties": {
+		//	          "Kafka": {
+		//	            "description": "Event delivery target list for Kafka message queue",
+		//	            "insertionOrder": false,
+		//	            "items": {
+		//	              "description": "Event delivery target for Kafka message queue",
+		//	              "properties": {
+		//	                "InstanceId": {
+		//	                  "description": "Kafka instance ID",
+		//	                  "type": "string"
+		//	                },
+		//	                "Region": {
+		//	                  "description": "Region where the Kafka instance is located",
+		//	                  "type": "string"
+		//	                },
+		//	                "Role": {
+		//	                  "description": "Role TRN authorized for TOS to access Kafka service",
+		//	                  "type": "string"
+		//	                },
+		//	                "Topic": {
+		//	                  "description": "Name of the Kafka topic receiving event notifications",
+		//	                  "type": "string"
+		//	                },
+		//	                "User": {
+		//	                  "description": "Kafka username",
+		//	                  "type": "string"
+		//	                }
+		//	              },
+		//	              "type": "object"
+		//	            },
+		//	            "type": "array",
+		//	            "uniqueItems": true
+		//	          },
+		//	          "RocketMQ": {
+		//	            "description": "Event delivery target list for RocketMQ message queue",
+		//	            "insertionOrder": false,
+		//	            "items": {
+		//	              "description": "Event delivery target for RocketMQ message queue",
+		//	              "properties": {
+		//	                "AccessKeyId": {
+		//	                  "description": "AccessKey used to access RocketMQ",
+		//	                  "type": "string"
+		//	                },
+		//	                "InstanceId": {
+		//	                  "description": "RocketMQ instance ID",
+		//	                  "type": "string"
+		//	                },
+		//	                "Role": {
+		//	                  "description": "Role TRN that authorizes TOS to access RocketMQ service",
+		//	                  "type": "string"
+		//	                },
+		//	                "Topic": {
+		//	                  "description": "RocketMQ Topic name for receiving event notifications",
+		//	                  "type": "string"
+		//	                }
+		//	              },
+		//	              "type": "object"
+		//	            },
+		//	            "type": "array",
+		//	            "uniqueItems": true
+		//	          },
+		//	          "VeFaaS": {
+		//	            "description": "Event delivery target list for function service",
+		//	            "insertionOrder": false,
+		//	            "items": {
+		//	              "description": "Event delivery target for function service",
+		//	              "properties": {
+		//	                "FunctionId": {
+		//	                  "description": "Function ID receiving event notifications",
+		//	                  "type": "string"
+		//	                }
+		//	              },
+		//	              "type": "object"
+		//	            },
+		//	            "type": "array",
+		//	            "uniqueItems": true
+		//	          }
+		//	        },
+		//	        "type": "object"
+		//	      },
+		//	      "Events": {
+		//	        "description": "List of TOS event types for triggering notifications",
+		//	        "insertionOrder": false,
+		//	        "items": {
+		//	          "type": "string"
+		//	        },
+		//	        "type": "array",
+		//	        "uniqueItems": true
+		//	      },
+		//	      "Filter": {
+		//	        "description": "Object filter conditions for triggering notifications",
+		//	        "properties": {
+		//	          "TOSKey": {
+		//	            "description": "Filter information for object names",
+		//	            "properties": {
+		//	              "FilterRules": {
+		//	                "description": "List of filter rules that object names must match",
+		//	                "insertionOrder": false,
+		//	                "items": {
+		//	                  "description": "Filter rule that object names must match",
+		//	                  "properties": {
+		//	                    "Name": {
+		//	                      "description": "Matching conditions. prefix: prefix; suffix: suffix",
+		//	                      "type": "string"
+		//	                    },
+		//	                    "Value": {
+		//	                      "description": "Object name prefix or suffix to match",
+		//	                      "type": "string"
+		//	                    }
+		//	                  },
+		//	                  "type": "object"
+		//	                },
+		//	                "type": "array",
+		//	                "uniqueItems": true
+		//	              }
+		//	            },
+		//	            "type": "object"
+		//	          }
+		//	        },
+		//	        "type": "object"
+		//	      },
+		//	      "RuleId": {
+		//	        "description": "Unique event notification rule name within the bucket",
+		//	        "type": "string"
+		//	      }
+		//	    },
+		//	    "type": "object"
+		//	  },
+		//	  "type": "array",
+		//	  "uniqueItems": true
+		//	}
+		"notification_rules": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+			NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
+				Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+					// Property: Destination
+					"destination": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
+						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+							// Property: Kafka
+							"kafka": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
+									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+										// Property: InstanceId
+										"instance_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+											Description: "Kafka instance ID",
+											Computed:    true,
+										}, /*END ATTRIBUTE*/
+										// Property: Region
+										"region": schema.StringAttribute{ /*START ATTRIBUTE*/
+											Description: "Region where the Kafka instance is located",
+											Computed:    true,
+										}, /*END ATTRIBUTE*/
+										// Property: Role
+										"role": schema.StringAttribute{ /*START ATTRIBUTE*/
+											Description: "Role TRN authorized for TOS to access Kafka service",
+											Computed:    true,
+										}, /*END ATTRIBUTE*/
+										// Property: Topic
+										"topic": schema.StringAttribute{ /*START ATTRIBUTE*/
+											Description: "Name of the Kafka topic receiving event notifications",
+											Computed:    true,
+										}, /*END ATTRIBUTE*/
+										// Property: User
+										"user": schema.StringAttribute{ /*START ATTRIBUTE*/
+											Description: "Kafka username",
+											Computed:    true,
+										}, /*END ATTRIBUTE*/
+									}, /*END SCHEMA*/
+								}, /*END NESTED OBJECT*/
+								Description: "Event delivery target list for Kafka message queue",
+								Computed:    true,
+							}, /*END ATTRIBUTE*/
+							// Property: RocketMQ
+							"rocket_mq": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
+									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+										// Property: AccessKeyId
+										"access_key_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+											Description: "AccessKey used to access RocketMQ",
+											Computed:    true,
+										}, /*END ATTRIBUTE*/
+										// Property: InstanceId
+										"instance_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+											Description: "RocketMQ instance ID",
+											Computed:    true,
+										}, /*END ATTRIBUTE*/
+										// Property: Role
+										"role": schema.StringAttribute{ /*START ATTRIBUTE*/
+											Description: "Role TRN that authorizes TOS to access RocketMQ service",
+											Computed:    true,
+										}, /*END ATTRIBUTE*/
+										// Property: Topic
+										"topic": schema.StringAttribute{ /*START ATTRIBUTE*/
+											Description: "RocketMQ Topic name for receiving event notifications",
+											Computed:    true,
+										}, /*END ATTRIBUTE*/
+									}, /*END SCHEMA*/
+								}, /*END NESTED OBJECT*/
+								Description: "Event delivery target list for RocketMQ message queue",
+								Computed:    true,
+							}, /*END ATTRIBUTE*/
+							// Property: VeFaaS
+							"ve_faa_s": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+								NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
+									Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+										// Property: FunctionId
+										"function_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+											Description: "Function ID receiving event notifications",
+											Computed:    true,
+										}, /*END ATTRIBUTE*/
+									}, /*END SCHEMA*/
+								}, /*END NESTED OBJECT*/
+								Description: "Event delivery target list for function service",
+								Computed:    true,
+							}, /*END ATTRIBUTE*/
+						}, /*END SCHEMA*/
+						Description: "Push target for event notifications",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: Events
+					"events": schema.SetAttribute{ /*START ATTRIBUTE*/
+						ElementType: types.StringType,
+						Description: "List of TOS event types for triggering notifications",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: Filter
+					"filter": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
+						Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+							// Property: TOSKey
+							"tos_key": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
+								Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+									// Property: FilterRules
+									"filter_rules": schema.SetNestedAttribute{ /*START ATTRIBUTE*/
+										NestedObject: schema.NestedAttributeObject{ /*START NESTED OBJECT*/
+											Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+												// Property: Name
+												"name": schema.StringAttribute{ /*START ATTRIBUTE*/
+													Description: "Matching conditions. prefix: prefix; suffix: suffix",
+													Computed:    true,
+												}, /*END ATTRIBUTE*/
+												// Property: Value
+												"value": schema.StringAttribute{ /*START ATTRIBUTE*/
+													Description: "Object name prefix or suffix to match",
+													Computed:    true,
+												}, /*END ATTRIBUTE*/
+											}, /*END SCHEMA*/
+										}, /*END NESTED OBJECT*/
+										Description: "List of filter rules that object names must match",
+										Computed:    true,
+									}, /*END ATTRIBUTE*/
+								}, /*END SCHEMA*/
+								Description: "Filter information for object names",
+								Computed:    true,
+							}, /*END ATTRIBUTE*/
+						}, /*END SCHEMA*/
+						Description: "Object filter conditions for triggering notifications",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+					// Property: RuleId
+					"rule_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+						Description: "Unique event notification rule name within the bucket",
+						Computed:    true,
+					}, /*END ATTRIBUTE*/
+				}, /*END SCHEMA*/
+			}, /*END NESTED OBJECT*/
+			Description: "Bucket event notification rules",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
 		// Property: ObjectLockConfiguration
 		// Cloud Control resource type schema:
 		//
@@ -800,6 +1402,79 @@ func bucketDataSource(ctx context.Context) (datasource.DataSource, error) {
 			Description: "Project associated with the bucket",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
+		// Property: RealTimeLog
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Bucket real-time log analysis configuration",
+		//	  "properties": {
+		//	    "Role": {
+		//	      "description": "Role name granting TOS permission to create log projects, log topics, and write TLS logs",
+		//	      "type": "string"
+		//	    },
+		//	    "TLSProjectId": {
+		//	      "description": "Log Service TLS log project ID",
+		//	      "type": "string"
+		//	    },
+		//	    "TLSTopicId": {
+		//	      "description": "Log Service TLS log topic ID",
+		//	      "type": "string"
+		//	    },
+		//	    "UseServiceTopic": {
+		//	      "description": "Whether to use log topics created by TOS service",
+		//	      "type": "boolean"
+		//	    }
+		//	  },
+		//	  "type": "object"
+		//	}
+		"real_time_log": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
+			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+				// Property: Role
+				"role": schema.StringAttribute{ /*START ATTRIBUTE*/
+					Description: "Role name granting TOS permission to create log projects, log topics, and write TLS logs",
+					Computed:    true,
+				}, /*END ATTRIBUTE*/
+				// Property: TLSProjectId
+				"tls_project_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+					Description: "Log Service TLS log project ID",
+					Computed:    true,
+				}, /*END ATTRIBUTE*/
+				// Property: TLSTopicId
+				"tls_topic_id": schema.StringAttribute{ /*START ATTRIBUTE*/
+					Description: "Log Service TLS log topic ID",
+					Computed:    true,
+				}, /*END ATTRIBUTE*/
+				// Property: UseServiceTopic
+				"use_service_topic": schema.BoolAttribute{ /*START ATTRIBUTE*/
+					Description: "Whether to use log topics created by TOS service",
+					Computed:    true,
+				}, /*END ATTRIBUTE*/
+			}, /*END SCHEMA*/
+			Description: "Bucket real-time log analysis configuration",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
+		// Property: SSEAlgorithm
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Default server-side encryption algorithm for the bucket",
+		//	  "type": "string"
+		//	}
+		"sse_algorithm": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "Default server-side encryption algorithm for the bucket",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
+		// Property: Status
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Bucket access tracking status",
+		//	  "type": "string"
+		//	}
+		"status": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "Bucket access tracking status",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
 		// Property: StorageClass
 		// Cloud Control resource type schema:
 		//
@@ -820,6 +1495,60 @@ func bucketDataSource(ctx context.Context) (datasource.DataSource, error) {
 			Description: "Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT_TIERING: Intelligent tiering storage. ARCHIVE_FR: Archive flashback storage. ARCHIVE: Archive storage. COLD_ARCHIVE: Cold archive storage. DEEP_COLD_ARCHIVE: Deep cold archive storage",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
+		// Property: TLSConfig
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Bucket TLS version configuration feature.",
+		//	  "properties": {
+		//	    "Enable": {
+		//	      "description": "Status of the TLS version setting feature. Value description: true: enabled, false: disabled.",
+		//	      "type": "boolean"
+		//	    },
+		//	    "MaxTLSVersion": {
+		//	      "description": "Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3",
+		//	      "enum": [
+		//	        "TLSv1.0",
+		//	        "TLSv1.1",
+		//	        "TLSv1.2",
+		//	        "TLSv1.3"
+		//	      ],
+		//	      "type": "string"
+		//	    },
+		//	    "MinTLSVersion": {
+		//	      "description": "Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3",
+		//	      "enum": [
+		//	        "TLSv1.0",
+		//	        "TLSv1.1",
+		//	        "TLSv1.2",
+		//	        "TLSv1.3"
+		//	      ],
+		//	      "type": "string"
+		//	    }
+		//	  },
+		//	  "type": "object"
+		//	}
+		"tls_config": schema.SingleNestedAttribute{ /*START ATTRIBUTE*/
+			Attributes: map[string]schema.Attribute{ /*START SCHEMA*/
+				// Property: Enable
+				"enable": schema.BoolAttribute{ /*START ATTRIBUTE*/
+					Description: "Status of the TLS version setting feature. Value description: true: enabled, false: disabled.",
+					Computed:    true,
+				}, /*END ATTRIBUTE*/
+				// Property: MaxTLSVersion
+				"max_tls_version": schema.StringAttribute{ /*START ATTRIBUTE*/
+					Description: "Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3",
+					Computed:    true,
+				}, /*END ATTRIBUTE*/
+				// Property: MinTLSVersion
+				"min_tls_version": schema.StringAttribute{ /*START ATTRIBUTE*/
+					Description: "Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3",
+					Computed:    true,
+				}, /*END ATTRIBUTE*/
+			}, /*END SCHEMA*/
+			Description: "Bucket TLS version configuration feature.",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
 		// Property: Tags
 		// Cloud Control resource type schema:
 		//
@@ -827,6 +1556,7 @@ func bucketDataSource(ctx context.Context) (datasource.DataSource, error) {
 		//	  "description": "Bucket tag information",
 		//	  "insertionOrder": false,
 		//	  "items": {
+		//	    "description": "Resource tag key-value pairs",
 		//	    "properties": {
 		//	      "Key": {
 		//	        "description": "Tag key",
@@ -882,22 +1612,38 @@ func bucketDataSource(ctx context.Context) (datasource.DataSource, error) {
 	opts = opts.WithTerraformSchema(schema)
 	opts = opts.WithAttributeNameMap(map[string]string{
 		"abort_in_complete_multipart_upload": "AbortInCompleteMultipartUpload",
+		"access_key_id":                      "AccessKeyId",
+		"account_id":                         "AccountId",
 		"acl":                                "ACL",
 		"acl_grant":                          "ACLGrant",
+		"allowed_headers":                    "AllowedHeaders",
+		"allowed_methods":                    "AllowedMethods",
+		"allowed_origins":                    "AllowedOrigins",
 		"az_redundancy":                      "AzRedundancy",
+		"bucket":                             "Bucket",
 		"bucket_acl_delivered":               "BucketACLDelivered",
 		"bucket_type":                        "BucketType",
 		"canned":                             "Canned",
+		"cors_rules":                         "CorsRules",
 		"creation_date":                      "CreationDate",
 		"date":                               "Date",
 		"days":                               "Days",
 		"days_after_initiation":              "DaysAfterInitiation",
 		"default_retention":                  "DefaultRetention",
+		"destination":                        "Destination",
 		"display_name":                       "DisplayName",
+		"enable":                             "Enable",
 		"enable_version_status":              "EnableVersionStatus",
+		"events":                             "Events",
 		"expiration":                         "Expiration",
+		"expose_headers":                     "ExposeHeaders",
 		"extranet_endpoint":                  "ExtranetEndpoint",
+		"field":                              "Field",
 		"filter":                             "Filter",
+		"filter_rules":                       "FilterRules",
+		"format":                             "Format",
+		"frequency":                          "Frequency",
+		"function_id":                        "FunctionId",
 		"grant_full_control":                 "GrantFullControl",
 		"grant_read":                         "GrantRead",
 		"grant_read_acp":                     "GrantReadAcp",
@@ -907,35 +1653,65 @@ func bucketDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"grantee_id":                         "GranteeId",
 		"grants":                             "Grants",
 		"greater_than_include_equal":         "GreaterThanIncludeEqual",
+		"included_object_versions":           "IncludedObjectVersions",
+		"instance_id":                        "InstanceId",
 		"intranet_endpoint":                  "IntranetEndpoint",
+		"inventory_configurations":           "InventoryConfigurations",
+		"inventory_id":                       "InventoryId",
+		"is_enabled":                         "IsEnabled",
+		"is_un_compressed":                   "IsUnCompressed",
+		"kafka":                              "Kafka",
 		"key":                                "Key",
+		"kms_master_key_id":                  "KMSMasterKeyId",
 		"less_than_include_equal":            "LessThanIncludeEqual",
 		"lifecycle_config":                   "Lifecycle",
 		"lifecycle_rule_id":                  "LifecycleRuleId",
 		"location":                           "Location",
+		"max_age_seconds":                    "MaxAgeSeconds",
+		"max_tls_version":                    "MaxTLSVersion",
+		"min_tls_version":                    "MinTLSVersion",
 		"mode":                               "Mode",
 		"name":                               "Name",
 		"no_current_version_expiration":      "NoCurrentVersionExpiration",
 		"non_current_date":                   "NonCurrentDate",
 		"non_current_days":                   "NonCurrentDays",
 		"non_current_version_transitions":    "NonCurrentVersionTransitions",
+		"notification_rules":                 "NotificationRules",
 		"object_lock_configuration":          "ObjectLockConfiguration",
 		"object_lock_enabled":                "ObjectLockEnabled",
 		"object_size_greater_than":           "ObjectSizeGreaterThan",
 		"object_size_less_than":              "ObjectSizeLessThan",
+		"optional_fields":                    "OptionalFields",
 		"owner":                              "Owner",
 		"owner_id":                           "OwnerId",
 		"permission":                         "Permission",
 		"policy":                             "Policy",
 		"prefix":                             "Prefix",
 		"project_name":                       "ProjectName",
+		"real_time_log":                      "RealTimeLog",
+		"region":                             "Region",
+		"response_vary":                      "ResponseVary",
+		"rocket_mq":                          "RocketMQ",
+		"role":                               "Role",
 		"rule":                               "Rule",
+		"rule_id":                            "RuleId",
+		"schedule":                           "Schedule",
+		"sse_algorithm":                      "SSEAlgorithm",
 		"status":                             "Status",
 		"storage_class":                      "StorageClass",
 		"tags":                               "Tags",
+		"tls_config":                         "TLSConfig",
+		"tls_project_id":                     "TLSProjectId",
+		"tls_topic_id":                       "TLSTopicId",
+		"topic":                              "Topic",
+		"tos_bucket_destination":             "TOSBucketDestination",
+		"tos_key":                            "TOSKey",
 		"transitions":                        "Transitions",
 		"type":                               "Type",
+		"use_service_topic":                  "UseServiceTopic",
+		"user":                               "User",
 		"value":                              "Value",
+		"ve_faa_s":                           "VeFaaS",
 		"years":                              "Years",
 	})
 

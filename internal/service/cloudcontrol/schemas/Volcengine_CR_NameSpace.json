@@ -3,7 +3,8 @@
   "createOnlyProperties": [
     "/properties/Name",
     "/properties/Registry",
-    "/properties/Project"
+    "/properties/Project",
+    "/properties/RepositoryDefaultAccessLevel"
   ],
   "description": "A namespace is a collection of OCI artifact repositories that share related attributes. Namespace names are typically organization team names, product project names, or custom names within an enterprise.",
   "filterProperties": {
@@ -67,6 +68,10 @@
     },
     "Registry": {
       "description": "Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.",
+      "type": "string"
+    },
+    "RepositoryDefaultAccessLevel": {
+      "description": "Default access level for artifact repository, only set when creating a namespace",
       "type": "string"
     }
   },

@@ -363,6 +363,7 @@
 //go:generate go run generators/plural-data-source/main.go -data-source volcenginecc_fwcenter_vpc_fire_walls -cctype Volcengine::FWCenter::VpcFirewall -package fwcenter ../volcengine/fwcenter/vpc_fire_wall_plural_data_source_gen.go ../volcengine/fwcenter/vpc_fire_wall_plural_data_source_gen_test.go
 //go:generate go run generators/plural-data-source/main.go -data-source volcenginecc_filenas_permission_groups -cctype Volcengine::FileNAS::PermissionGroup -package filenas ../volcengine/filenas/permission_group_plural_data_source_gen.go ../volcengine/filenas/permission_group_plural_data_source_gen_test.go
 //go:generate go run generators/plural-data-source/main.go -data-source volcenginecc_apig_routes -cctype Volcengine::APIG::Route -package apig ../volcengine/apig/route_plural_data_source_gen.go ../volcengine/apig/route_plural_data_source_gen_test.go
+//go:generate go run generators/plural-data-source/main.go -data-source volcenginecc_hbase_allow_lists -cctype Volcengine::HBase::AllowList -package hbase ../volcengine/hbase/allow_list_plural_data_source_gen.go ../volcengine/hbase/allow_list_plural_data_source_gen_test.go
 
 package provider
 

@@ -364,6 +364,7 @@
 //go:generate go run generators/resource/main.go -resource volcenginecc_fwcenter_vpc_fire_wall -ccschema ../service/cloudcontrol/schemas/Volcengine_FWCenter_VPCFireWall.json -package fwcenter -- ../volcengine/fwcenter/vpc_fire_wall_resource_gen.go ../volcengine/fwcenter/vpc_fire_wall_resource_gen_test.go
 //go:generate go run generators/resource/main.go -resource volcenginecc_filenas_permission_group -ccschema ../service/cloudcontrol/schemas/Volcengine_FileNAS_PermissionGroup.json -package filenas -- ../volcengine/filenas/permission_group_resource_gen.go ../volcengine/filenas/permission_group_resource_gen_test.go
 //go:generate go run generators/resource/main.go -resource volcenginecc_apig_route -ccschema ../service/cloudcontrol/schemas/Volcengine_APIG_Route.json -package apig -- ../volcengine/apig/route_resource_gen.go ../volcengine/apig/route_resource_gen_test.go
+//go:generate go run generators/resource/main.go -resource volcenginecc_hbase_allow_list -ccschema ../service/cloudcontrol/schemas/Volcengine_HBase_AllowList.json -package hbase -- ../volcengine/hbase/allow_list_resource_gen.go ../volcengine/hbase/allow_list_resource_gen_test.go
 
 package provider
 

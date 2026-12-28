@@ -611,7 +611,7 @@
     },
     {
         "resource": "volcenginecc_redis_endpoint_public_address",
-        "identifier": ["InstanceId","EipId"],
+        "identifier": ["InstanceId"],
         "path": "./examples/resources/volcenginecc_redis_endpoint_public_address/import.sh"
     },
     {
@@ -1808,5 +1808,10 @@
         "resource": "volcenginecc_apig_route",
         "identifier": ["RouteId"],
         "path": "./examples/resources/volcenginecc_apig_route/import.sh"
+    },
+    {
+        "resource": "volcenginecc_hbase_allow_list",
+        "identifier": ["AllowListId"],
+        "path": "./examples/resources/volcenginecc_hbase_allow_list/import.sh"
     }
 ]

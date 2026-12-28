@@ -22,21 +22,29 @@ Data Source schema for Volcengine::TOS::Bucket
 ### Read-Only
 
 - `acl` (Attributes) Bucket access control permissions (see [below for nested schema](#nestedatt--acl))
-- `acl_grant` (Attributes) (see [below for nested schema](#nestedatt--acl_grant))
+- `acl_grant` (Attributes) Access control grant configuration for the bucket (see [below for nested schema](#nestedatt--acl_grant))
 - `az_redundancy` (String) Bucket availability zone redundancy type. Includes single-az: single availability zone redundancy, multi-az: multi availability zone redundancy
 - `bucket_type` (String) Bucket type. Includes hns: hierarchical bucket type, fns: flat bucket type
+- `cors_rules` (Attributes Set) Bucket cross-origin access rules (see [below for nested schema](#nestedatt--cors_rules))
 - `creation_date` (String) Bucket creation time
 - `enable_version_status` (String) Bucket versioning status. Enabled: Enable versioning. Suspended: Suspend versioning
 - `extranet_endpoint` (String) TOS protocol public access domain name for the bucket
 - `intranet_endpoint` (String) Private network access domain name for the bucket's TOS protocol
+- `inventory_configurations` (Attributes Set) All inventory configurations for the bucket (see [below for nested schema](#nestedatt--inventory_configurations))
+- `kms_master_key_id` (String) KMS master key ID used for default server-side encryption of the bucket
 - `lifecycle_config` (Attributes Set) Bucket lifecycle (see [below for nested schema](#nestedatt--lifecycle_config))
 - `location` (String) Bucket region
 - `name` (String) Bucket name
+- `notification_rules` (Attributes Set) Bucket event notification rules (see [below for nested schema](#nestedatt--notification_rules))
 - `object_lock_configuration` (Attributes) Bucket object lock (WORM retention policy) configuration. After configuring the bucket retention policy, if no object retention time is specified when uploading an object, the newly uploaded object will inherit the bucket retention time (see [below for nested schema](#nestedatt--object_lock_configuration))
 - `policy` (String) String in JSON format containing bucket policy information. The total size of all bucket policy JSONs for a single bucket must not exceed 20KB
 - `project_name` (String) Project associated with the bucket
+- `real_time_log` (Attributes) Bucket real-time log analysis configuration (see [below for nested schema](#nestedatt--real_time_log))
+- `sse_algorithm` (String) Default server-side encryption algorithm for the bucket
+- `status` (String) Bucket access tracking status
 - `storage_class` (String) Default storage class for the bucket. Includes STANDARD: Standard storage. IA: Infrequent access storage. INTELLIGENT_TIERING: Intelligent tiering storage. ARCHIVE_FR: Archive flashback storage. ARCHIVE: Archive storage. COLD_ARCHIVE: Cold archive storage. DEEP_COLD_ARCHIVE: Deep cold archive storage
 - `tags` (Attributes Set) Bucket tag information (see [below for nested schema](#nestedatt--tags))
+- `tls_config` (Attributes) Bucket TLS version configuration feature. (see [below for nested schema](#nestedatt--tls_config))
 
 <a id="nestedatt--acl"></a>
 ### Nested Schema for `acl`
@@ -90,6 +98,78 @@ Read-Only:
 - `grant_write_acp` (String) Grant permission to the specified user to modify and delete bucket ACL
 
 
+<a id="nestedatt--cors_rules"></a>
+### Nested Schema for `cors_rules`
+
+Read-Only:
+
+- `allowed_headers` (Set of String) Request headers allowed in cross-origin requests
+- `allowed_methods` (Set of String) Allowed cross-origin request methods
+- `allowed_origins` (Set of String) Allowed origins for cross-origin requests
+- `expose_headers` (Set of String) CORS response headers allowed for client access
+- `max_age_seconds` (Number) Time for client to cache OPTIONS preflight request results, in seconds
+- `response_vary` (Boolean) Whether to return the Vary: Origin response header
+
+
+<a id="nestedatt--inventory_configurations"></a>
+### Nested Schema for `inventory_configurations`
+
+Read-Only:
+
+- `destination` (Attributes) Storage target for inventory files (see [below for nested schema](#nestedatt--inventory_configurations--destination))
+- `filter` (Attributes) Filter conditions for inventory objects (see [below for nested schema](#nestedatt--inventory_configurations--filter))
+- `included_object_versions` (String) Exported object versions. All: all versions; Current: current version
+- `inventory_id` (String) Inventory name for the bucket, unique within the current bucket
+- `is_enabled` (Boolean) Whether to enable this bucket inventory configuration
+- `is_un_compressed` (Boolean) Whether inventory files are not compressed
+- `optional_fields` (Attributes) Additional object attributes exported in inventory files (see [below for nested schema](#nestedatt--inventory_configurations--optional_fields))
+- `schedule` (Attributes) Export interval for inventory files (see [below for nested schema](#nestedatt--inventory_configurations--schedule))
+
+<a id="nestedatt--inventory_configurations--destination"></a>
+### Nested Schema for `inventory_configurations.destination`
+
+Read-Only:
+
+- `tos_bucket_destination` (Attributes) TOS bucket and file configuration for saving inventory files (see [below for nested schema](#nestedatt--inventory_configurations--destination--tos_bucket_destination))
+
+<a id="nestedatt--inventory_configurations--destination--tos_bucket_destination"></a>
+### Nested Schema for `inventory_configurations.destination.tos_bucket_destination`
+
+Read-Only:
+
+- `account_id` (String) Account ID of the target bucket owner
+- `bucket` (String) Destination bucket for saving inventory files
+- `format` (String) Inventory file format, such as CSV
+- `prefix` (String) Storage path prefix for inventory files in the target bucket
+- `role` (String) Role name granting TOS permission to read source bucket objects and write inventory files to the destination bucket
+
+
+
+<a id="nestedatt--inventory_configurations--filter"></a>
+### Nested Schema for `inventory_configurations.filter`
+
+Read-Only:
+
+- `prefix` (String) Name prefix for exported objects; if not set, exports all objects in the bucket
+
+
+<a id="nestedatt--inventory_configurations--optional_fields"></a>
+### Nested Schema for `inventory_configurations.optional_fields`
+
+Read-Only:
+
+- `field` (Set of String) List of additional exported object attributes, such as Size, LastModifiedDate, ETag, StorageClass
+
+
+<a id="nestedatt--inventory_configurations--schedule"></a>
+### Nested Schema for `inventory_configurations.schedule`
+
+Read-Only:
+
+- `frequency` (String) Export interval. Daily: every day; Weekly: every week; Once: one-time export
+
+
+
 <a id="nestedatt--lifecycle_config"></a>
 ### Nested Schema for `lifecycle_config`
 
@@ -99,7 +179,7 @@ Read-Only:
 - `expiration` (Attributes) Expiration attribute for deleting the latest version object in the lifecycle rule based on last modified time (see [below for nested schema](#nestedatt--lifecycle_config--expiration))
 - `filter` (Attributes) Filter conditions for applying the rule (see [below for nested schema](#nestedatt--lifecycle_config--filter))
 - `lifecycle_rule_id` (String) Rule ID
-- `no_current_version_expiration` (Attributes) (see [below for nested schema](#nestedatt--lifecycle_config--no_current_version_expiration))
+- `no_current_version_expiration` (Attributes) Expiration and deletion configuration for historical version objects (see [below for nested schema](#nestedatt--lifecycle_config--no_current_version_expiration))
 - `non_current_version_transitions` (Attributes Set) Expiration attribute for transitioning historical version objects in the lifecycle rule based on last modified time (see [below for nested schema](#nestedatt--lifecycle_config--non_current_version_transitions))
 - `prefix` (String) Prefix to which the rule applies
 - `status` (String) Enable rule. Includes Enabled, Disabled.
@@ -173,6 +253,83 @@ Read-Only:
 
 
 
+<a id="nestedatt--notification_rules"></a>
+### Nested Schema for `notification_rules`
+
+Read-Only:
+
+- `destination` (Attributes) Push target for event notifications (see [below for nested schema](#nestedatt--notification_rules--destination))
+- `events` (Set of String) List of TOS event types for triggering notifications
+- `filter` (Attributes) Object filter conditions for triggering notifications (see [below for nested schema](#nestedatt--notification_rules--filter))
+- `rule_id` (String) Unique event notification rule name within the bucket
+
+<a id="nestedatt--notification_rules--destination"></a>
+### Nested Schema for `notification_rules.destination`
+
+Read-Only:
+
+- `kafka` (Attributes Set) Event delivery target list for Kafka message queue (see [below for nested schema](#nestedatt--notification_rules--destination--kafka))
+- `rocket_mq` (Attributes Set) Event delivery target list for RocketMQ message queue (see [below for nested schema](#nestedatt--notification_rules--destination--rocket_mq))
+- `ve_faa_s` (Attributes Set) Event delivery target list for function service (see [below for nested schema](#nestedatt--notification_rules--destination--ve_faa_s))
+
+<a id="nestedatt--notification_rules--destination--kafka"></a>
+### Nested Schema for `notification_rules.destination.kafka`
+
+Read-Only:
+
+- `instance_id` (String) Kafka instance ID
+- `region` (String) Region where the Kafka instance is located
+- `role` (String) Role TRN authorized for TOS to access Kafka service
+- `topic` (String) Name of the Kafka topic receiving event notifications
+- `user` (String) Kafka username
+
+
+<a id="nestedatt--notification_rules--destination--rocket_mq"></a>
+### Nested Schema for `notification_rules.destination.rocket_mq`
+
+Read-Only:
+
+- `access_key_id` (String) AccessKey used to access RocketMQ
+- `instance_id` (String) RocketMQ instance ID
+- `role` (String) Role TRN that authorizes TOS to access RocketMQ service
+- `topic` (String) RocketMQ Topic name for receiving event notifications
+
+
+<a id="nestedatt--notification_rules--destination--ve_faa_s"></a>
+### Nested Schema for `notification_rules.destination.ve_faa_s`
+
+Read-Only:
+
+- `function_id` (String) Function ID receiving event notifications
+
+
+
+<a id="nestedatt--notification_rules--filter"></a>
+### Nested Schema for `notification_rules.filter`
+
+Read-Only:
+
+- `tos_key` (Attributes) Filter information for object names (see [below for nested schema](#nestedatt--notification_rules--filter--tos_key))
+
+<a id="nestedatt--notification_rules--filter--tos_key"></a>
+### Nested Schema for `notification_rules.filter.tos_key`
+
+Read-Only:
+
+- `filter_rules` (Attributes Set) List of filter rules that object names must match (see [below for nested schema](#nestedatt--notification_rules--filter--tos_key--filter_rules))
+
+<a id="nestedatt--notification_rules--filter--tos_key--filter_rules"></a>
+### Nested Schema for `notification_rules.filter.tos_key.filter_rules`
+
+Read-Only:
+
+- `name` (String) Matching conditions. prefix: prefix; suffix: suffix
+- `value` (String) Object name prefix or suffix to match
+
+
+
+
+
 <a id="nestedatt--object_lock_configuration"></a>
 ### Nested Schema for `object_lock_configuration`
 
@@ -200,6 +357,17 @@ Read-Only:
 
 
 
+<a id="nestedatt--real_time_log"></a>
+### Nested Schema for `real_time_log`
+
+Read-Only:
+
+- `role` (String) Role name granting TOS permission to create log projects, log topics, and write TLS logs
+- `tls_project_id` (String) Log Service TLS log project ID
+- `tls_topic_id` (String) Log Service TLS log topic ID
+- `use_service_topic` (Boolean) Whether to use log topics created by TOS service
+
+
 <a id="nestedatt--tags"></a>
 ### Nested Schema for `tags`
 
@@ -207,3 +375,13 @@ Read-Only:
 
 - `key` (String) Tag key
 - `value` (String) Tag value
+
+
+<a id="nestedatt--tls_config"></a>
+### Nested Schema for `tls_config`
+
+Read-Only:
+
+- `enable` (Boolean) Status of the TLS version setting feature. Value description: true: enabled, false: disabled.
+- `max_tls_version` (String) Maximum TLS version. Available values: TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3
+- `min_tls_version` (String) Minimum TLS version; available values are TLSv1.0, TLSv1.1, TLSv1.2, and TLSv1.3

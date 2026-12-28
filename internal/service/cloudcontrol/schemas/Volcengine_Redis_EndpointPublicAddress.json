@@ -5,6 +5,14 @@
     "/properties/InstanceId"
   ],
   "description": "Enable public network access so that devices outside the VPC can access the Redis instance.",
+  "filterProperties": {
+    "filterableProperties": [
+      "/properties/InstanceId"
+    ],
+    "required": [
+      "/properties/InstanceId"
+    ]
+  },
   "handlers": {
     "create": {
       "permissions": [
@@ -15,6 +23,11 @@
     "delete": {
       "permissions": [
         "Redis:DeleteDBEndpointPublicAddress",
+        "Redis:DescribeDBInstanceDetail"
+      ]
+    },
+    "list": {
+      "permissions": [
         "Redis:DescribeDBInstanceDetail"
       ]
     },
@@ -31,8 +44,7 @@
     }
   },
   "primaryIdentifier": [
-    "/properties/InstanceId",
-    "/properties/EipId"
+    "/properties/InstanceId"
   ],
   "properties": {
     "AddrType": {

@@ -13,9 +13,9 @@ Enable public network access so that devices outside the VPC can access the Redi
 
 ```terraform
 resource "volcenginecc_redis_endpoint_public_address" "RedisEndpointPublicAddressDemo" {
-  instance_id = "redis-cnlfii2cw1xxxxxx"
+  instance_id = "redis-example"
   port        = 6379
-  eip_id      = "eip-w08rcc38bsw0865yxxxxx"
+  eip_id      = "eip-example"
 }
 ```
 
@@ -46,5 +46,5 @@ resource "volcenginecc_redis_endpoint_public_address" "RedisEndpointPublicAddres
 Import is supported using the following syntax:
 
 ```shell
-$ terraform import volcenginecc_redis_endpoint_public_address.example "instance_id|eip_id"
+$ terraform import volcenginecc_redis_endpoint_public_address.example "instance_id"
 ```

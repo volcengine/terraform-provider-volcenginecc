@@ -56,6 +56,17 @@ func dBAccountDataSource(ctx context.Context) (datasource.DataSource, error) {
 			Description: "Account permission information. Separate multiple permissions with commas (,). Valid values: Login: Login permission. Inherit: Inherit permission. CreateRole: Create role permission. CreateDB: Create database permission. Note: If the account type is high privilege, you do not need to provide this parameter; all permissions are supported by default. If the account type is normal, you can provide this parameter; the default values are Login and Inherit. If the account type is instance read-only, that is, AccountType is set to InstanceReadOnly, this parameter is not supported.",
 			Computed:    true,
 		}, /*END ATTRIBUTE*/
+		// Property: AccountStatus
+		// Cloud Control resource type schema:
+		//
+		//	{
+		//	  "description": "Account Status. Unavailable: Not Available. Available: Available.",
+		//	  "type": "string"
+		//	}
+		"account_status": schema.StringAttribute{ /*START ATTRIBUTE*/
+			Description: "Account Status. Unavailable: Not Available. Available: Available.",
+			Computed:    true,
+		}, /*END ATTRIBUTE*/
 		// Property: AccountType
 		// Cloud Control resource type schema:
 		//
@@ -115,6 +126,7 @@ func dBAccountDataSource(ctx context.Context) (datasource.DataSource, error) {
 		"account_name":         "AccountName",
 		"account_password":     "AccountPassword",
 		"account_privileges":   "AccountPrivileges",
+		"account_status":       "AccountStatus",
 		"account_type":         "AccountType",
 		"instance_id":          "InstanceId",
 		"not_allow_privileges": "NotAllowPrivileges",

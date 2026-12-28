@@ -64,6 +64,11 @@
       "description": "Account permission information. Separate multiple permissions with commas (,). Valid values: Login: Login permission. Inherit: Inherit permission. CreateRole: Create role permission. CreateDB: Create database permission. Note: If the account type is high privilege, you do not need to provide this parameter; all permissions are supported by default. If the account type is normal, you can provide this parameter; the default values are Login and Inherit. If the account type is instance read-only, that is, AccountType is set to InstanceReadOnly, this parameter is not supported.",
       "type": "string"
     },
+    "AccountStatus": {
+      "description": "Account Status. Unavailable: Not Available. Available: Available.",
+      "semantic": "status",
+      "type": "string"
+    },
     "AccountType": {
       "description": "Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.",
       "type": "string"
@@ -83,7 +88,11 @@
       "uniqueItems": true
     }
   },
+  "readOnlyProperties": [
+    "/properties/AccountStatus"
+  ],
   "required": [
+    "InstanceId",
     "AccountName",
     "AccountPassword",
     "AccountType"
